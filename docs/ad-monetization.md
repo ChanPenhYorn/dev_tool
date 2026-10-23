@@ -2,7 +2,7 @@
 
 Date checked: 2026-10-23. Owner: research track (spec section 7).
 
-**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `ad-frame/public/index.html`, served from `ads.yornchanpenh.com`. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
+**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `ad-frame/public/index.html`, served from `ads.yornchanpenh.com`, which was also added to Adsterra as a website and approved (adult ads off). The owner saw the 300×250 banner fill on a tool page on an iPhone on 2026-10-23. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
 
 Facts below are marked **[verified]** with the official URL. Items that could not be confirmed on an official page are marked **[unconfirmed]**.
 
@@ -143,7 +143,8 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 ### Open questions
 
-- Whether Adsterra fills units whose frame is on `ads.yornchanpenh.com` while the site is registered as `tool.yornchanpenh.com` **[unconfirmed]**. If units stay blank, add `ads.yornchanpenh.com` as a website in Adsterra.
+- Fill of the 728×90 banner (desktop) and the Native Banner (guides) from `ads.yornchanpenh.com` **[unconfirmed]**. The 300×250 banner was seen filling on mobile on 2026-10-23, using the original unit codes.
+- Ad quality: creatives seen on 2026-10-23 included a fake "DOWNLOAD" button and a "WATCH NOW!" clickbait banner. Whether Adsterra lets publishers block such categories **[unconfirmed]**; ask Adsterra support. AdSense reviews the whole site, including other networks' ads.
 - Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
 - Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.
 - No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap.

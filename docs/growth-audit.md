@@ -119,7 +119,7 @@ Rejected for now: regex, cron, cURL converter, JSONPath/jq, YAML, UUID, hash, HT
 
 They are ranked by demand evidence, competitive gap, effort and monetization fit. All three are client-side only and need no new paid dependency.
 
-1. **JSON → Dart model generator** (`/tools/json-to-dart/`). Effort **M**.
+1. **JSON → Dart model generator** (`/tools/json-to-dart/`). Effort **M**. Built 2026-10-23 with plain and `json_serializable` output; `freezed` not yet. Generated code for 13 test payloads passed `dart analyze` (recommended lints) and a round trip on Dart 3.13.5. Not yet deployed.
    - Output: null-safe classes with `fromJson`/`toJson`, array item types merged, reserved words renamed, and an optional `json_serializable`/`freezed` mode.
    - Write it in `src/lib/tools/jsonToDart.ts` with tests.
    - Run `dart analyze` on generated samples before publishing.

@@ -21,6 +21,7 @@ Research (market-research.md) recommends **privacy-first JSON and API-payload de
 | `/tools/jwt-decoder/` | Header, claims, time status, warnings | Done |
 | `/tools/url-encoder/` | Component, URI and form encoding; URL parser | Done |
 | `/tools/timestamp-converter/` | s/ms/µs/ns to date, ISO to timestamp, live clock | Done |
+| `/tools/json-to-dart/` | Null-safe Dart classes, plain or json_serializable, Flutter log repair | Done 2026-10-23 (growth-audit.md §6 #1) |
 | `/guides/` + 3 guides | JWT verification, JSON errors, Unix timestamps | Done |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Required pages | Done (contact address pending) |
 | `/sitemap.xml`, `/robots.txt`, `404.html` | Technical SEO | Done |

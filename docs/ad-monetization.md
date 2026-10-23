@@ -1,0 +1,146 @@
+# Ad Monetization
+
+Date checked: 2026-10-23. Owner: research track (spec section 7).
+
+**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `public/ads/frame/index.html`. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
+
+Facts below are marked **[verified]** with the official URL. Items that could not be confirmed on an official page are marked **[unconfirmed]**.
+
+## 1. Google AdSense
+
+### Eligibility [verified] — https://support.google.com/adsense/answer/9724
+
+- You need your own content that meets AdSense policies, and you must be **18 or over**.
+- "Your content must be high-quality, original, and attract an audience."
+- You must be able to access the HTML source of the submitted site.
+- The site must comply with the Program policies before you sign up.
+
+### Program policies relevant to a tool site [verified] — https://support.google.com/adsense/answer/48182
+
+- **No invalid traffic.** Never click your own ads "for any reason". No bots or paid-to-click traffic.
+- **No encouraging clicks.** No calls to action, arrows or misleading images near ads.
+- **Accurate labels only.** Use "Advertisements" or "Sponsored Links". Labels such as "resources" or "helpful links" are not allowed.
+- **No ads on non-content pages** or pages built mainly to show ads.
+- **No pop-ups or floating ads.** Ads must not be mistaken for navigation, menus or download links, and must not blend into content.
+- **Publisher responsibility.** The site may not redirect users, change preferences or show interfering pop-ups. The publisher is responsible for affiliates and ad networks not doing this either.
+
+### Accidental clicks and placement [verified] — https://support.google.com/adsense/answer/1346295
+
+- Be careful placing ads near links, play buttons, download buttons or navigation buttons. "Even if the layout unintentionally leads to accidental clicks, publishers may still receive a violation notification."
+- No auto-refresh of ads or pages without a user request.
+- **Implication for DevPenh:** the tool area is full of buttons (Format, Copy, Reset, Compare). Ads must sit **outside and clearly separated from** the tool card, never between an input and its output, and never next to a Copy button.
+
+### Required privacy disclosures [verified] — https://support.google.com/adsense/answer/1348695
+
+The privacy policy must disclose that:
+
+- Google and third-party vendors use cookies to serve ads based on prior visits;
+- users can opt out of personalised ads (Google Ads Settings or aboutads.info);
+- any other ad networks used are named and linked, with their opt-out options.
+
+### EEA / UK / Switzerland consent [verified]
+
+- **Disclosures and consent are required** for users in the EEA, UK and Switzerland. Publishers may use "the Google CMP, a third-party CMP, or create your own consent dialog" (https://support.google.com/adsense/answer/7670013).
+- **A certified CMP is needed for personalised ads.** A Google-certified CMP integrated with IAB TCF has been required since **16 January 2024** (EEA, UK) and **31 July 2024** (Switzerland). "Only traffic from a certified CMP is eligible for personalized ads". Non-certified traffic may get only non-personalised or limited ads (https://support.google.com/adsense/answer/13554116).
+- **Lowest-cost option:** Google's own CMP (Privacy & messaging in AdSense). It is free to use [unconfirmed beyond the page stating it is an option].
+
+### Supported language [verified] — https://support.google.com/adsense/answer/9727
+
+- Pages must be primarily in a supported language. **English is supported.**
+- Khmer did not appear in the language list returned by search. This is irrelevant for an English site, but do not add Khmer-language pages with ads.
+
+### Payments for a Cambodia-based publisher [verified]
+
+- **Thresholds** (https://support.google.com/adsense/answer/1709871):
+  - payment threshold: **USD 100**
+  - identity verification threshold: **USD 0**
+  - address verification (PIN by post): **USD 10**
+- **PIN by post.** The PIN can take 2–3 weeks to arrive and must be entered within 4 months (https://support.google.com/adsense/answer/1709858).
+- **Methods for Cambodia** (https://support.google.com/adsense/answer/1714397, APAC table): **Check: Yes, EFT: No, Wire: Yes, Hyperwallet: No.**
+- **Practical note:** plan on **wire transfer** to a Cambodian bank account that accepts international USD wires. Bank fees for incoming wires are **[unconfirmed]**; check with your bank.
+- **Country eligibility to apply:** no official page explicitly listing Cambodia as an eligible applicant country was found **[unconfirmed]**. The presence of Cambodia in the official payment-methods table strongly suggests Cambodian publishers are supported.
+
+## 2. Alternatives
+
+| Network | Accepting new publishers? | Requirements | Revenue terms | Payouts | Cambodia notes |
+|---|---|---|---|---|---|
+| **EthicalAds** — https://www.ethicalads.io/publishers/ | "Invite-only"; application form exists [verified]. Whether new publishers are currently accepted: **[unconfirmed]** | "developer-focused sites doing **50k+ pageviews per month**"; below that is "Not a fit yet" [verified] | **70% revenue share** (https://www.ethicalads.io/publisher-policy/) [verified]. Publisher page says "Generally publishers see around $2.50 per 1,000 pageviews (CPM), assuming most of your traffic is from the EU & North America" (vendor's own statement, not a guarantee) | Monthly, **$50 minimum**; Stripe Connect (bank), PayPal, OpenCollective, GitHub Sponsors [verified] | Stripe does **not** list Cambodia as a supported country (https://stripe.com/global) [verified], so Stripe payout is likely unavailable. PayPal Cambodia page states accounts can "send and receive money" (https://www.paypal.com/kh/webapps/mpp/home) [verified at page level; withdrawal to local bank unconfirmed]. |
+| **EthicalAds placement rules** [verified] | — | One EthicalAds ad per page; no competing network on the same page view; above the fold; beside, above or below content, not within it; ≥0.1% CTR target | — | — | — |
+| **Carbon Ads** — https://www.carbonads.net/join | Application form ("Submit your site…"); manual review [verified]. Acceptance status, traffic minimum and timeline: **[unconfirmed]** (not published) | Not published | Not published **[unconfirmed]** | Not published **[unconfirmed]** | Unknown |
+| **BuySellAds** — https://www.buysellads.com/publishers | Publisher form exists; the page did not state requirements and appears to route to Carbon **[unconfirmed]** | Not published | Not published | Not published | Unknown |
+
+**Interpretation:**
+
+- **EthicalAds** is the best fit for a developer audience, but is out of reach until the site sustainably exceeds 50k pageviews per month.
+- **Carbon** may accept smaller sites, but nothing is published to confirm that.
+- **AdSense** is the realistic first network. Apply only once the site has original content beyond the tools (see the checklist).
+
+## 3. Placement rules for DevPenh (house rules)
+
+1. **Never** place ads inside, between or overlapping the input editor, output panel, error messages, or the Copy, Reset and Format controls.
+2. **Tool pages:** at most one ad unit, below the tool card and its explanation, or in a desktop sidebar. Keep at least one full section of content between the tool controls and any ad. **No ads on mobile above the tool.**
+3. **Guide pages:** at most two in-content units, placed between sections. Never inside code blocks.
+4. **No ads** on `/privacy`, `/terms`, `/contact`, 404 or other non-content pages.
+5. **Labels:** label every unit "Advertisements" (one of the two labels AdSense allows). No sticky, floating, pop-up or auto-refreshing units.
+6. **Reserve space** for each unit (fixed min-height) to avoid layout shift and protect Core Web Vitals.
+7. **Feature flag:** load the ad script only after consent where required, and only when an `ADS_ENABLED`-style build flag is on. The default is off.
+8. **Never fill a slot with an affiliate banner styled to look like an ad,** or the reverse.
+
+## 4. Privacy and consent requirements to prepare before enabling ads
+
+- `/privacy` must describe:
+  - local tool processing (no tool input is sent anywhere);
+  - analytics, if any;
+  - ad cookies (Google and third-party vendors);
+  - opt-out links;
+  - a contact method.
+- Add a CMP (Google's certified CMP or another certified CMP) before serving ads to EEA, UK or Swiss users.
+- Add an affiliate disclosure policy (see [affiliate-research.md](affiliate-research.md)).
+- Keep tool inputs out of analytics events. Never send pasted content, tokens or URLs as event parameters.
+- If the site uses `localStorage` for preferences, disclose it.
+
+## 5. AdSense application checklist (do not submit without owner approval)
+
+- [ ] Custom domain live over HTTPS (no free subdomain), owner has HTML access.
+- [ ] All five tools work. No placeholder or "coming soon" pages are indexed.
+- [ ] At least 6–10 original, tested guides published (see [content-calendar.md](content-calendar.md)). This is an internal target, not a Google rule.
+- [ ] `/about`, `/contact` (working method), `/privacy` (with ad-cookie disclosures), `/terms` published and linked from the footer.
+- [ ] Clear navigation, sitemap submitted in Search Console, pages indexed, no crawl errors.
+- [ ] Some organic traffic visible in Search Console. Google publishes no minimum. Real usage reduces "low value content" risk [assumption].
+- [ ] Ad slots designed per section 3 and reviewed on mobile.
+- [ ] CMP configured for EEA, UK and Switzerland.
+- [ ] `ads.txt` prepared (served from the site root) for after approval.
+- [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
+- [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
+
+## 6. Adsterra integration
+
+Account: https://beta.publishers.adsterra.com/websites (owner's publisher account).
+
+### Formats
+
+- **Used:** Banner 728×90 (tool pages, wide screens), Banner 300×250 (tool pages, narrow screens), Native Banner (guide pages, after the article).
+- **Not used:** Popunder, Social Bar, interstitials and in-page push. They are pop-up or floating formats and break the house rules in section 3.
+
+### How it works
+
+- `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` (`src/lib/ads.ts`).
+- The slot is placed at the bottom of `ToolPage` (after the docs and sidebar) and after the article in `GuideLayout`. Legal, contact and 404 pages have none.
+- Each unit loads `public/ads/frame/index.html?unit=<name>` in an iframe sandboxed **without** `allow-same-origin`. Ad code runs in an opaque origin, so it cannot read tool input, the parent DOM or `localStorage` (checked in Chrome with a stub script on 2026-10-23). The parent page CSP does not change: `default-src 'self'` already permits the same-site frame.
+- `public/_headers` replaces `X-Frame-Options: DENY` with `SAMEORIGIN` for `/ads/frame/` only, using Cloudflare's `! Header` detach syntax (https://developers.cloudflare.com/workers/static-assets/headers/) [verified].
+- Native units report their height to the parent with `postMessage`. The parent accepts messages only from its own frame and clamps the height to 600px.
+- The frame has no `color-scheme` set, so in dark mode it has an opaque white background. Ad creatives are designed for light backgrounds, so this is left as is.
+
+### Turning ads on
+
+1. Done: site added and units created in Adsterra.
+2. Done: keys and script URLs copied into `UNITS` in `public/ads/frame/index.html`.
+3. Build with `NEXT_PUBLIC_ADS_ENABLED=true` (add it to the `deploy` script). `/privacy/` switches to its advertising text automatically.
+4. Adsterra's script host returns HTTP 503 for requests from `localhost` (checked 2026-10-23), so fill can only be checked on the production domain after deploying.
+
+### Open questions
+
+- Whether Adsterra fills or counts impressions from a sandboxed iframe **[unconfirmed]**. Test after step 2. If units stay blank, add `allow-same-origin` only after reconsidering the isolation trade-off, since that removes the protection above.
+- Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
+- Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.
+- No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap.

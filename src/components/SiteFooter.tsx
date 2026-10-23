@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { GUIDES, SITE_NAME, TOOLS } from "@/lib/site";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-16 border-t border-border bg-bg-subtle text-sm">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+        <div>
+          <p className="font-semibold">{SITE_NAME}</p>
+          <p className="mt-2 text-fg-muted">
+            Tools run entirely in your browser. Your input is not uploaded or
+            stored by this site.
+          </p>
+        </div>
+        <FooterList
+          title="Tools"
+          items={TOOLS.map((t) => ({
+            href: `/tools/${t.slug}/`,
+            label: t.name,
+          }))}
+        />
+        <FooterList
+          title="Site"
+          items={[
+            { href: "/guides/", label: `Guides (${GUIDES.length})` },
+            { href: "/about/", label: "About" },
+            { href: "/contact/", label: "Contact" },
+            { href: "/privacy/", label: "Privacy" },
+            { href: "/terms/", label: "Terms" },
+          ]}
+        />
+      </div>
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-fg-muted">
+          © {new Date().getFullYear()} {SITE_NAME}. Provided as is, without
+          warranty.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function FooterList({
+  title,
+  items,
+}: {
+  title: string;
+  items: { href: string; label: string }[];
+}) {
+  return (
+    <div>
+      <p className="font-semibold">{title}</p>
+      <ul className="mt-2 space-y-1.5">
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-fg-muted hover:text-fg">
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Advertisement</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // Loaded by src/components/AdSlot.tsx in a sandboxed iframe as
+      // /ads/frame/?unit=<name>. Units come from Adsterra > Websites >
+      // GET CODE (key and script URL); keys are public. Banner sizes must
+      // match AD_SIZES in src/lib/ads.ts. A null unit renders nothing.
+      var UNITS = {
+        leaderboard: {
+          key: "df89aa1b99bd93d78a3617772fd2454c",
+          src: "https://bauval.org/22/df89aa1b99bd93d78a3617772fd2454c",
+          width: 728,
+          height: 90,
+        },
+        rectangle: {
+          key: "4665212797f8bc3a5343a07a6064435a",
+          src: "https://bauval.org/22/4665212797f8bc3a5343a07a6064435a",
+          width: 300,
+          height: 250,
+        },
+        native: {
+          key: "3715d538c7cb2914ffdddba132b5592a",
+          src: "https://bauval.org/21/3715d538c7cb2914ffdddba132b5592a",
+        },
+      };
+
+      // Tells the slot whether the ad script loaded, so it can hide itself
+      // when the script is blocked or fails instead of showing an empty box.
+      var parentOrigin = new URL(location.href).origin;
+      function reportStatus(status) {
+        if (window.parent === window) return;
+        parent.postMessage(
+          { type: "devpenh-ad-status", status: status },
+          parentOrigin,
+        );
+      }
+      var handlers =
+        " onload=\"reportStatus('loaded')\" onerror=\"reportStatus('failed')\"";
+
+      var name = new URLSearchParams(location.search).get("unit");
+      var unit = Object.prototype.hasOwnProperty.call(UNITS, name)
+        ? UNITS[name]
+        : null;
+
+      // document.write keeps the scripts parser-inserted, exactly as the
+      // pasted Adsterra snippets would be.
+      if (unit && unit.width) {
+        window.atOptions = {
+          key: unit.key,
+          format: "iframe",
+          height: unit.height,
+          width: unit.width,
+          params: {},
+        };
+        document.write(
+          '<script src="' + unit.src + '"' + handlers + "><\/script>",
+        );
+      } else if (unit) {
+        document.write(
+          '<script async data-cfasync="false" src="' +
+            unit.src +
+            '"' +
+            handlers +
+            '><\/script><div id="container-' +
+            unit.key +
+            '"></div>',
+        );
+      }
+
+      if (!unit) reportStatus("failed");
+
+      // Native ads have no fixed height; report it so the slot can resize.
+      if (unit && window.parent !== window) {
+        new ResizeObserver(function () {
+          parent.postMessage(
+            {
+              type: "devpenh-ad-height",
+              height: document.body.scrollHeight,
+            },
+            parentOrigin,
+          );
+        }).observe(document.body);
+      }
+    </script>
+  </body>
+</html>

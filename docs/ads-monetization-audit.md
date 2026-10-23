@@ -1,0 +1,67 @@
+# Ads Monetization Audit
+
+Date: 2026-10-23. Scope: the advertising setup in this repository and on https://tool.yornchanpenh.com, checked against Google AdSense policies. **No account was registered and no application was submitted.** Nothing here claims AdSense approval.
+
+## 1. Current advertising implementation (verified in code and on the live site)
+
+| Item | Finding | Evidence |
+|---|---|---|
+| Network | Adsterra only. Three units: Banner 728×90, Banner 300×250, Native Banner. | `public/ads/frame/index.html` (`UNITS`) |
+| Popunders | **None found.** No popunder, Social Bar, interstitial, `window.open`, redirect or click handler exists in the code. The brief's premise of "Adsterra popunder ads" does not match the repository. | `grep` for `window.open`, `location.href =`, `popunder` in `src/` and `public/` returned no matches |
+| Live site | Page HTML loads no third-party script. The only Adsterra host (`bauval.org`) is referenced from `/ads/frame/`. | `curl` of `/tools/json-formatter/` and `/ads/frame/` on 2026-10-23 |
+| Isolation | Each unit loads in an iframe sandboxed **without** `allow-same-origin`, so ad code cannot read tool input, the parent DOM or `localStorage`. The frame cannot navigate the top page (no `allow-top-navigation`). `allow-popups` is kept so that a click on an ad can open the advertiser's page. | `src/components/AdSlot.tsx` |
+| Placement | One unit per page: at the bottom of tool pages (after the docs and sidebar), and after the article on guides. None on legal, contact or 404 pages. | `ToolPage.tsx`, `GuideLayout.tsx` |
+| Switch | `NEXT_PUBLIC_ADS_ENABLED=true` turns ads on. Default is off. `/privacy/` switches its text automatically. | `src/lib/ads.ts`, `src/app/privacy/page.tsx` |
+| AdSense | Site-ownership meta tag `google-adsense-account` and `public/ads.txt` were added for publisher `ca-pub-2113285548164234`, which the owner supplied. No AdSense ad code runs. **Not yet deployed:** live `/ads.txt` returned 404 on 2026-10-23. | `src/app/layout.tsx`, `public/ads.txt` |
+| Consent | No CMP. | `docs/ad-monetization.md` §6 |
+| Contact | `/contact/` has no address because `NEXT_PUBLIC_CONTACT_EMAIL` is unset. | `src/app/contact/page.tsx` |
+
+## 2. Policy and user-experience risks
+
+1. **AdSense cannot use the current sandboxed-frame design.** The AdSense policy FAQ says it violates policy to place ads on iframe pages: "you're not allowed to place ads in a frame within another page" (https://support.google.com/adsense/answer/3394713) [verified]. AdSense code must therefore run in the page itself, where it could in principle read tool input. That conflicts with the site's privacy promise and needs an owner decision (section 5).
+2. **Running both networks.** AdSense makes the publisher responsible for every network on the site: "It is your responsibility to ensure that no ad network or affiliate uses such methods" (https://support.google.com/adsense/answer/48182). Google ads are not allowed on sites that "contain or trigger pop-unders" (https://support.google.com/adsense/answer/1346295) [verified]. Whether Adsterra's banner or native units ever trigger pop-unders is **[unconfirmed]**. None were observed, but Adsterra's script host returns 503 to `localhost`, so live fill could not be tested here. No official Adsterra page on exclusivity or ads.txt was found **[unconfirmed]**.
+3. **Ad label.** AdSense allows only "Advertisements" or "Sponsored Links" as a label (https://support.google.com/adsense/answer/1346295) [verified]. The visible label said "Advertisement". **Fixed** (section 4).
+4. **Empty ad boxes.** When a content blocker or a network error stopped the ad, the slot showed an "Advertisement" label over an empty 90–250px box. **Fixed** (section 4).
+5. **No contact address.** AdSense reviewers and affiliate programs look for a working contact method [assumption]. Owner action required.
+6. **No CMP** for EEA, UK and Swiss visitors. Google requires a certified CMP for personalised ads in those regions (https://support.google.com/adsense/answer/13554116, cited in `ad-monetization.md`). Google's own CMP is set up inside AdSense after approval.
+7. **Content volume.** The site has 5 tools and 6 guides. Google publishes no minimum. Approval is not guaranteed.
+
+## 3. Recommended placements
+
+The current placement already meets the house rules in `ad-monetization.md` §3 and the brief: one unit below each tool interface, well away from its controls, and one after each guide article. **No mid-article unit was added.** Guides are short (one to two screens), so a second unit would sit close to code blocks and add little revenue relative to the cost in readability. Revisit this when guides get longer.
+
+## 4. Changes made
+
+| File | Change | Why |
+|---|---|---|
+| `public/ads/frame/index.html` | The frame posts `devpenh-ad-status` (`loaded` or `failed`) to the parent when the ad script loads or errors. | Lets the slot know whether an ad can appear. |
+| `src/components/AdSlot.tsx` | The slot hides itself on `failed`, or if no status arrives within 8 s of the frame loading (for example, a blocked frame). Visible label changed to "Advertisements". | No broken or empty ad boxes; label matches AdSense's allowed wording. |
+| `src/lib/ads.ts`, `src/lib/ads.test.ts` | `adStatusFromMessage`, `AD_STATUS_TIMEOUT_MS` and tests. Adds `ADSENSE_PUBLISHER_ID`. | Message parsing stays pure and tested. |
+| `src/app/layout.tsx`, `public/ads.txt` | AdSense ownership meta tag and ads.txt line. | Owner request (AdSense site verification). |
+| `package.json` | `deploy` now honours `NEXT_PUBLIC_ADS_ENABLED` from the environment and still defaults to `true`. | One switch to turn Adsterra off without editing files. |
+| `src/app/privacy/page.tsx`, `docs/ad-monetization.md` | Label wording and status updated. | Keep the docs accurate. |
+
+Verified in Chrome against a local build with ads on (2026-10-23):
+
+- **Failure path:** Adsterra's host refused `localhost`, and the slot was removed from the page.
+- **Success path:** with the leaderboard script replaced by a local stub, the slot and its frame stayed visible for 12 s, past the 8 s timeout.
+
+## 5. Decisions for the owner
+
+1. **Which network?** Recommendation: **run one network at a time.**
+   - **Stay on Adsterra** (current setup). Ad code stays isolated from tool input.
+   - **Switch to AdSense after approval.** Deploy with `NEXT_PUBLIC_ADS_ENABLED=false` to turn Adsterra off. The AdSense script must then run in the page, and the privacy page and CSP must change to say so. Integrate it only with the ad-unit IDs from your approved account.
+
+   Because of risk 2, consider turning Adsterra off while AdSense reviews the site. This is a judgement call, not a documented Google rule.
+2. **Contact email:** set `NEXT_PUBLIC_CONTACT_EMAIL` before applying.
+3. **Deploy:** needed for Google to see the meta tag and `/ads.txt`.
+
+## 6. Affiliates
+
+Covered in `docs/affiliate-research.md` (checked 2026-10-23): UptimeRobot, Better Stack, DigitalOcean and others, with commissions quoted only from official pages and Cambodia eligibility marked unconfirmed. No affiliate links were added in this change. Add them only to relevant guides, with a disclosure next to each link, and apply only with owner approval.
+
+## 7. Rollback
+
+- **Turn all ads off:** `NEXT_PUBLIC_ADS_ENABLED=false npm run deploy`.
+- **Undo the code changes:** `git revert` the commit that adds this file. The slot then reverts to showing an empty labelled box when an ad fails.
+- **Remove AdSense verification:** delete `public/ads.txt` and the `other` metadata entry in `src/app/layout.tsx`.

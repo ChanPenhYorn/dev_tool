@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ADSENSE_PUBLISHER_ID } from "@/lib/ads";
+import { AD_FRAME_ORIGIN, ADS_ENABLED, ADSENSE_PUBLISHER_ID } from "@/lib/ads";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -58,6 +58,8 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
+  // Ad units load in a frame on their own origin (src/lib/ads.ts).
+  ...(ADS_ENABLED ? [`frame-src ${AD_FRAME_ORIGIN}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

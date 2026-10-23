@@ -18,7 +18,10 @@ export default function Page() {
           The tools process your input locally in your browser. It is not
           uploaded to or stored on our servers.
         </li>
-        <li>The site has no accounts and sets no cookies of its own.</li>
+        <li>
+          The site has no accounts and the tool pages set no cookies.
+          {ADS_ENABLED && " Ad code may set cookies in the ad frame."}
+        </li>
         {ADS_ENABLED ? (
           <li>
             Tool and guide pages show ads from Adsterra in an isolated frame
@@ -107,15 +110,17 @@ export default function Page() {
             not shown on this page or on the terms and contact pages.
           </p>
           <p>
-            Each ad loads in a separate, sandboxed frame. Code in that frame
-            cannot read the page around it, so it cannot see anything you paste
-            or type into a tool, and it cannot read this site&apos;s local
-            storage. Your browser does contact Adsterra and the advertisers it
-            works with to display the ad. They may receive your IP address,
-            browser and device details and the address of the page, and may use
-            cookies or similar technologies to deliver ads, limit how often you
-            see them and measure clicks. Their own privacy policies apply to
-            that processing.
+            Each ad loads in a frame served from a separate address,{" "}
+            <code>ads.yornchanpenh.com</code>. Your browser keeps code from that
+            address apart from the tool pages, so ad code cannot see anything
+            you paste or type into a tool, and it cannot read the tool
+            pages&apos; local storage. Ad code may set cookies and use storage
+            within the ad frame. Your browser does contact Adsterra and the
+            advertisers it works with to display the ad. They may receive your
+            IP address, browser and device details and the address of the page,
+            and may use cookies or similar technologies to deliver ads, limit
+            how often you see them and measure clicks. Their own privacy
+            policies apply to that processing.
           </p>
           <p>
             You can limit this by blocking third-party cookies in your browser

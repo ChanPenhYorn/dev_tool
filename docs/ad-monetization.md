@@ -2,7 +2,7 @@
 
 Date checked: 2026-10-23. Owner: research track (spec section 7).
 
-**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `public/ads/frame/index.html`. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
+**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `ad-frame/public/index.html`, served from `ads.yornchanpenh.com`. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
 
 Facts below are marked **[verified]** with the official URL. Items that could not be confirmed on an official page are marked **[unconfirmed]**.
 
@@ -124,23 +124,26 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 ### How it works
 
-- `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` (`src/lib/ads.ts`).
+- `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (`src/lib/ads.ts`).
 - The slot is placed at the bottom of `ToolPage` (after the docs and sidebar) and after the article in `GuideLayout`. Legal, contact and 404 pages have none.
-- Each unit loads `public/ads/frame/index.html?unit=<name>` in an iframe sandboxed **without** `allow-same-origin`. Ad code runs in an opaque origin, so it cannot read tool input, the parent DOM or `localStorage` (checked in Chrome with a stub script on 2026-10-23). The parent page CSP does not change: `default-src 'self'` already permits the same-site frame.
-- `public/_headers` replaces `X-Frame-Options: DENY` with `SAMEORIGIN` for `/ads/frame/` only, using Cloudflare's `! Header` detach syntax (https://developers.cloudflare.com/workers/static-assets/headers/) [verified].
-- Native units report their height to the parent with `postMessage`. The parent accepts messages only from its own frame and clamps the height to 600px.
+- Each unit loads `https://ads.yornchanpenh.com/?unit=<name>` in an iframe. The frame is a separate Worker (`ad-frame/wrangler.jsonc`, static file `ad-frame/public/index.html`). Because it is a different origin, the same-origin policy keeps ad code away from tool input, the parent DOM and the tool pages' `localStorage`. The sandbox includes `allow-same-origin`, so the frame keeps its own cookies and storage and Adsterra can fill normally. The slot refuses to load if the frame origin equals the page origin (`isSeparateAdOrigin`).
+- Before 2026-10-23 the frame was same-origin (`/ads/frame/`) and sandboxed without `allow-same-origin`. Its opaque origin made `document.cookie` throw, and the Adsterra scripts read cookies without catching errors, which plausibly explains empty slots. The cookie error is verified from the script source; that it stopped ads is **[unconfirmed]**.
+- The parent CSP adds `frame-src <frame origin>` only when ads are on. The frame sends `Content-Security-Policy: frame-ancestors https://tool.yornchanpenh.com http://localhost:3000` (`ad-frame/public/_headers`), and posts messages only to those origins.
+- The frame reports `loaded` once its page has at least 20px of visible content, or `failed` if the script errors or nothing renders within 10 s. The slot hides on `failed`, or if no report arrives within 15 s of the frame loading. So blocked or unfilled units leave no empty box.
+- Native units report their height to the parent with `postMessage`. The parent accepts messages only from the frame origin and its own iframe, and clamps the height to 600px.
+- Local test: build with `NEXT_PUBLIC_ADS_ENABLED=true NEXT_PUBLIC_AD_FRAME_ORIGIN=http://localhost:8788`, serve `out/` on port 3000 and `ad-frame/public/` on port 8788. Checked 2026-10-23 with a stub ad script: the stub rendered and could use cookies and `localStorage` but not the parent DOM; an empty stub hid the slot after 10 s.
 - The frame has no `color-scheme` set, so in dark mode it has an opaque white background. Ad creatives are designed for light backgrounds, so this is left as is.
 
 ### Turning ads on
 
 1. Done: site added and units created in Adsterra.
-2. Done: keys and script URLs copied into `UNITS` in `public/ads/frame/index.html`.
+2. Done: keys and script URLs copied into `UNITS` in `ad-frame/public/index.html`.
 3. Build with `NEXT_PUBLIC_ADS_ENABLED=true` (add it to the `deploy` script). `/privacy/` switches to its advertising text automatically.
 4. Adsterra's script host returns HTTP 503 for requests from `localhost` (checked 2026-10-23), so fill can only be checked on the production domain after deploying.
 
 ### Open questions
 
-- Whether Adsterra fills or counts impressions from a sandboxed iframe **[unconfirmed]**. Test after step 2. If units stay blank, add `allow-same-origin` only after reconsidering the isolation trade-off, since that removes the protection above.
+- Whether Adsterra fills units whose frame is on `ads.yornchanpenh.com` while the site is registered as `tool.yornchanpenh.com` **[unconfirmed]**. If units stay blank, add `ads.yornchanpenh.com` as a website in Adsterra.
 - Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
 - Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.
 - No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap.

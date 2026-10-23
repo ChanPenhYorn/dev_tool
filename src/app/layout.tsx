@@ -50,14 +50,15 @@ export const viewport: Viewport = {
 // Delivered as a <meta> tag so it works on any static host and applies only
 // to documents. 'unsafe-inline' is required for Next.js's inline hydration
 // payload and the theme script. frame-ancestors cannot be set via <meta>;
-// public/_headers sends X-Frame-Options for that.
+// public/_headers sends X-Frame-Options for that. The cloudflareinsights hosts
+// let Cloudflare's injected Web Analytics beacon load and report page views.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   // Ad units load in a frame on their own origin (src/lib/ads.ts).
   ...(ADS_ENABLED ? [`frame-src ${AD_FRAME_ORIGIN}`] : []),
   "object-src 'none'",

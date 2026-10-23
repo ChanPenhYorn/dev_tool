@@ -13,12 +13,12 @@ export const SITE_NAME = "DevPenh";
 export const SITE_TAGLINE =
   "Fast, private developer tools that run in your browser";
 export const SITE_DESCRIPTION =
-  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
+  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
 
 /** Optional public contact address. Leave empty until one exists. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
-export type ToolCategory = "JSON" | "Encoding" | "Auth" | "Time";
+export type ToolCategory = "JSON" | "Text" | "Encoding" | "Auth" | "Time";
 
 export interface ToolMeta {
   slug: string;
@@ -97,6 +97,24 @@ export const TOOLS: ToolMeta[] = [
       "jwt parser",
       "jwt viewer",
       "json web token",
+    ],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    title: "Regex Tester – Test JavaScript Regular Expressions Online",
+    description:
+      "Test JavaScript regular expressions with live match highlighting, capture groups, flags and a replace preview. Runs in your browser; nothing is uploaded.",
+    summary:
+      "Test a JavaScript regex with highlighted matches, groups and replace.",
+    category: "Text",
+    keywords: [
+      "regex tester",
+      "regular expression tester",
+      "javascript regex",
+      "regex replace",
+      "capture groups",
+      "regexp",
     ],
   },
   {

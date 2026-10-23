@@ -42,6 +42,7 @@ Playwright was not added. Downloading browser binaries is heavy, and manual brow
 - **BigInt for µs/ns timestamps**, so 19-digit values keep exact precision until they are divided down to milliseconds.
 - **ISO 8601 only for date input.** `Date.parse` for other formats depends on the implementation.
 - **Theme** uses a class on `<html>`, set by a tiny inline script before first paint. Only the `theme` key is stored in `localStorage`.
+- **Regex tester in a Web Worker** (added 2026-10-23). Native `RegExp` cannot be interrupted, so each run goes to a same-origin worker (`new Worker(new URL(...), { type: "module" })`, bundled by Turbopack) that is terminated after 2 seconds. No dependency was added, and the existing CSP allows the worker. See regex-tester.md.
 - **CSP in a `<meta>` tag** rather than a header. See deployment-guide.md.
 
 ## Hosting

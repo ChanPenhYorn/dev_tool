@@ -22,6 +22,7 @@ Research (market-research.md) recommends **privacy-first JSON and API-payload de
 | `/tools/url-encoder/` | Component, URI and form encoding; URL parser | Done |
 | `/tools/timestamp-converter/` | s/ms/µs/ns to date, ISO to timestamp, live clock | Done |
 | `/tools/json-to-dart/` | Null-safe Dart classes, plain or json_serializable, Flutter log repair | Done 2026-10-23 (growth-audit.md §6 #1) |
+| `/tools/regex-tester/` | JavaScript regex: highlights, groups, replace preview, worker with 2 s time limit | Done 2026-10-23 at the owner's request, not yet deployed (see regex-tester.md) |
 | `/guides/` + 3 guides | JWT verification, JSON errors, Unix timestamps | Done |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Required pages | Done (contact address pending) |
 | `/sitemap.xml`, `/robots.txt`, `404.html` | Technical SEO | Done |
@@ -38,7 +39,7 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 4. **Publish more guides** from content-calendar.md, focused on API debugging. Done so far: pillar "How to Debug API Responses" (2026-10-23), JSON errors, JWT decode vs verify, Unix timestamps. Compare JSON files (2026-10-23). URL encoding explained (2026-10-23). Next: per content-calendar.md (#2 format Next: URL encoding explained. validate JSON, #9 timestamps to UTC, #10 API monitoring once affiliates are approved).
 5. **JSON tool depth:** JSONPath query, optional "ignore array order" diff mode, a Web Worker for very large inputs.
 6. **Monetization:** Adsterra was chosen as the ad network. Sandboxed ad slots are built behind `NEXT_PUBLIC_ADS_ENABLED` but stay off until the site is added in Adsterra and unit codes are filled in (ad-monetization.md, section 6). AdSense remains an option once there is content and some traffic. Add affiliate links only in relevant guides, with disclosures. Update the privacy policy and add a consent tool before any ad script goes live.
-7. **Later tools** (Base64, then possibly cron and regex) only after the first five show real usage. Research shows regex, cron and cURL conversion are dominated by strong incumbents.
+7. **Later tools** (Base64, then possibly cron) only after the first five show real usage. Research shows regex, cron and cURL conversion are dominated by strong incumbents. The regex tester was nevertheless built on 2026-10-23 at the owner's request (regex-tester.md).
 
 ## Risks
 

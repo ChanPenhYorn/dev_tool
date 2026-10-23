@@ -113,7 +113,7 @@ Google Trends returned HTTP 400. All observations were made on 2026-10-23. Earli
 | JSON compare ignoring order | Autocomplete: "json compare ignore order", "…ignore array order", "…ignore fields", "json diff ignore array order", "compare json responses". | Small new entrants. jsondiff.com documents no such option. DevPenh's diff compares arrays by index. |
 | API monitoring | "api monitoring tools", "…free", "…open-source" | Vendor blogs only (UptimeRobot, LoadFocus, Gravitee, notifier.so). No neutral comparison was found. |
 
-Rejected for now: regex, cron, cURL converter, JSONPath/jq, YAML, UUID, hash, HTTP status codes. Each has a dominant incumbent or a commodity results page. Base64/Base64URL has clear demand but a crowded results page; it is a cheap later add-on next to the JWT decoder.
+Rejected for now (the regex tester was later built anyway at the owner's request, 2026-10-23; see regex-tester.md): regex, cron, cURL converter, JSONPath/jq, YAML, UUID, hash, HTTP status codes. Each has a dominant incumbent or a commodity results page. Base64/Base64URL has clear demand but a crowded results page; it is a cheap later add-on next to the JWT decoder.
 
 ## 6. Next three things to build
 

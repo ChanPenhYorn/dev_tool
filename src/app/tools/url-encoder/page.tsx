@@ -1,0 +1,126 @@
+import { UrlEncoder } from "@/components/tools/UrlEncoder";
+import { ToolPage } from "@/components/ToolPage";
+import { toolMetadata } from "@/lib/metadata";
+import { getTool } from "@/lib/site";
+
+export const metadata = toolMetadata("url-encoder");
+
+export default function Page() {
+  return (
+    <ToolPage
+      tool={getTool("url-encoder")}
+      intro={
+        <p>
+          Percent-encode or decode text using the same rules as
+          JavaScript&apos;s built-in functions, and break a URL into its parts
+          with every query parameter decoded.
+        </p>
+      }
+      privacy={
+        <p>
+          Encoding, decoding and URL parsing run in your browser using standard
+          JavaScript APIs. Nothing you enter is uploaded, logged or stored by
+          this site, and the URL parser never requests the URL.
+        </p>
+      }
+      docs={
+        <>
+          <h2>What URL encoding is</h2>
+          <p>
+            URLs may only contain a limited set of ASCII characters, and some
+            characters such as <code>?</code>, <code>&amp;</code>,{" "}
+            <code>=</code> and <code>#</code> have structural meaning.
+            Percent-encoding (RFC 3986) represents any other byte as{" "}
+            <code>%</code> followed by two hexadecimal digits. Text is first
+            converted to UTF-8, so a non-ASCII character becomes several
+            escapes: <code>é</code> → <code>%C3%A9</code>.
+          </p>
+
+          <h2>Which mode should I use?</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Use it for</th>
+                <th>
+                  Example: <code>a b&amp;c/é</code>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Component</td>
+                <td>A single query value, path segment or fragment.</td>
+                <td>
+                  <code>a%20b%26c%2F%C3%A9</code>
+                </td>
+              </tr>
+              <tr>
+                <td>Full URI</td>
+                <td>
+                  A complete URL that already has the right structure but
+                  contains spaces or non-ASCII text.
+                </td>
+                <td>
+                  <code>a%20b&amp;c/%C3%A9</code>
+                </td>
+              </tr>
+              <tr>
+                <td>Form (+)</td>
+                <td>
+                  HTML form bodies and query strings built with{" "}
+                  <code>URLSearchParams</code> (
+                  <code>application/x-www-form-urlencoded</code>).
+                </td>
+                <td>
+                  <code>a+b%26c%2F%C3%A9</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The most common bug is using the full-URI mode (or{" "}
+            <code>encodeURI</code>) on a query value: characters like{" "}
+            <code>&amp;</code> and <code>=</code> are left alone and break the
+            query string. Encode each value separately with the component mode,
+            then assemble the URL.
+          </p>
+
+          <h2>Plus signs and spaces</h2>
+          <p>
+            In form encoding a space is written as <code>+</code>, and a literal
+            plus sign as <code>%2B</code>. In ordinary percent-encoding{" "}
+            <code>+</code> is just a plus sign. If decoded text shows{" "}
+            <code>+</code> where you expected spaces, switch to the Form mode;
+            if real plus signs turn into spaces (a common problem with phone
+            numbers and base64 values in query strings), the sender used the
+            wrong encoding.
+          </p>
+
+          <h2>Decoding errors</h2>
+          <p>
+            Decoding fails when a <code>%</code> is not followed by two hex
+            digits, or when the escaped bytes are not valid UTF-8 (for example a
+            lone <code>%C3</code>). The tool shows where the first bad sequence
+            is. Strings encoded in a legacy charset such as Latin-1 cannot be
+            decoded as UTF-8.
+          </p>
+
+          <h2>Encoding in code</h2>
+          <pre>
+            <code>{`// JavaScript
+encodeURIComponent("a b&c");             // "a%20b%26c"
+new URLSearchParams({ q: "a b&c" }).toString(); // "q=a+b%26c"
+
+# Python
+from urllib.parse import quote, urlencode
+quote("a b&c", safe="")                  # 'a%20b%26c'
+urlencode({"q": "a b&c"})                # 'q=a+b%26c'`}</code>
+          </pre>
+        </>
+      }
+    >
+      <UrlEncoder />
+    </ToolPage>
+  );
+}

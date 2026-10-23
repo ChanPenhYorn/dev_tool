@@ -1,0 +1,19 @@
+# Security headers for hosts that read a _headers file (Cloudflare Pages,
+# Netlify). Next.js static export cannot set headers itself. The
+# Content-Security-Policy is set by a <meta> tag in src/app/layout.tsx.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+
+# Sandboxed ad frame (src/components/AdSlot.tsx). Only this site may frame it.
+/ads/frame/
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  X-Robots-Tag: noindex

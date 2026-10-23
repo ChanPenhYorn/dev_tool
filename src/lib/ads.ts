@@ -1,0 +1,59 @@
+/**
+ * Adsterra display ads. Off unless the build sets NEXT_PUBLIC_ADS_ENABLED=true.
+ *
+ * Ad code never runs in the site's own pages. Each unit loads in a sandboxed
+ * iframe (public/ads/frame/index.html) without allow-same-origin, so ad
+ * scripts cannot read tool input, storage or the parent DOM, and the parent
+ * CSP stays unchanged. The unit keys live in that frame file.
+ */
+export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
+
+/**
+ * Google AdSense publisher ID. Used only for the site-ownership meta tag in
+ * layout.tsx and the matching line in public/ads.txt; no AdSense script runs.
+ */
+export const ADSENSE_PUBLISHER_ID = "ca-pub-2113285548164234";
+
+export const AD_FRAME_PATH = "/ads/frame/";
+
+export type AdUnitName = "leaderboard" | "rectangle" | "native";
+
+/** Initial frame size. Banner sizes must match the units in the frame file. */
+export const AD_SIZES: Record<AdUnitName, { width?: number; height: number }> =
+  {
+    leaderboard: { width: 728, height: 90 },
+    rectangle: { width: 300, height: 250 },
+    native: { height: 250 },
+  };
+
+export const MAX_AD_HEIGHT = 600;
+
+/**
+ * Height reported by the frame's resize message, clamped to MAX_AD_HEIGHT, or
+ * null if the message is not one.
+ */
+export function adHeightFromMessage(data: unknown): number | null {
+  if (typeof data !== "object" || data === null) return null;
+  const { type, height } = data as { type?: unknown; height?: unknown };
+  if (type !== "devpenh-ad-height" || typeof height !== "number") return null;
+  if (!Number.isFinite(height) || height < 0) return null;
+  return Math.min(Math.ceil(height), MAX_AD_HEIGHT);
+}
+
+/**
+ * Time the slot waits, after its frame loads, for the frame to report whether
+ * the ad script loaded. Without a report (for example, a content blocker
+ * stopped the frame) the slot hides itself instead of showing an empty box.
+ */
+export const AD_STATUS_TIMEOUT_MS = 8000;
+
+/**
+ * "loaded" or "failed" from the frame's status message, or null if the
+ * message is not one.
+ */
+export function adStatusFromMessage(data: unknown): "loaded" | "failed" | null {
+  if (typeof data !== "object" || data === null) return null;
+  const { type, status } = data as { type?: unknown; status?: unknown };
+  if (type !== "devpenh-ad-status") return null;
+  return status === "loaded" || status === "failed" ? status : null;
+}

@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { ProsePage } from "@/components/ProsePage";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE_NAME } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "About",
+  description: `${SITE_NAME} is a small set of free developer tools that run entirely in your browser.`,
+  path: "/about/",
+});
+
+export default function Page() {
+  return (
+    <ProsePage title={`About ${SITE_NAME}`}>
+      <p>
+        {SITE_NAME} is a small collection of free utilities for everyday
+        development work: formatting and comparing JSON, inspecting JWTs, URL
+        encoding and converting timestamps. It is built and maintained by an
+        independent developer.
+      </p>
+      <h2>Principles</h2>
+      <ul>
+        <li>
+          <strong>Local processing.</strong> Tools run in your browser. Input is
+          not sent to a server operated by this site.
+        </li>
+        <li>
+          <strong>Correctness over features.</strong> Each tool documents its
+          exact behaviour and limitations, such as how arrays are compared or
+          when numbers lose precision.
+        </li>
+        <li>
+          <strong>No accounts.</strong> There is nothing to sign up for.
+        </li>
+        <li>
+          <strong>Open-source foundations.</strong> The site is built with
+          open-source software including Next.js, React, Tailwind CSS and Lucide
+          icons.
+        </li>
+      </ul>
+      <h2>Funding</h2>
+      <p>
+        The site may in future show clearly labelled advertising or recommend
+        relevant products through affiliate links to cover its costs. Any such
+        placements will be disclosed and kept away from tool input and output.
+        See the <Link href="/privacy/">privacy policy</Link> for details.
+      </p>
+      <h2>Feedback</h2>
+      <p>
+        Found a bug or an incorrect explanation? Please{" "}
+        <Link href="/contact/">get in touch</Link>.
+      </p>
+    </ProsePage>
+  );
+}

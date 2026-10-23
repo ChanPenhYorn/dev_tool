@@ -1,0 +1,155 @@
+import { ProsePage } from "@/components/ProsePage";
+import { ADS_ENABLED } from "@/lib/ads";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE_NAME } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: `What data ${SITE_NAME} collects, how the browser-based tools handle your input, and your choices.`,
+  path: "/privacy/",
+});
+
+export default function Page() {
+  return (
+    <ProsePage title="Privacy Policy" updated="2026-10-23">
+      <h2>Summary</h2>
+      <ul>
+        <li>
+          The tools process your input locally in your browser. It is not
+          uploaded to or stored on our servers.
+        </li>
+        <li>The site has no accounts and sets no cookies of its own.</li>
+        {ADS_ENABLED ? (
+          <li>
+            Tool and guide pages show ads from Adsterra in an isolated frame
+            that cannot read what you type.
+          </li>
+        ) : (
+          <li>
+            No advertising scripts are currently enabled. This policy will be
+            updated before any are.
+          </li>
+        )}
+        <li>
+          Our host, Cloudflare, measures page views and load times with
+          Cloudflare Web Analytics. It never receives tool input.
+        </li>
+      </ul>
+
+      <h2>Tool input</h2>
+      <p>
+        Text you paste or type into a tool — JSON, tokens, URLs, timestamps — is
+        processed by JavaScript running on your device. This site does not
+        transmit that input to any server, does not log it and does not store
+        it. Closing or reloading the page discards it.
+      </p>
+      <p>
+        Local processing limits who can see your data, but it does not make
+        sensitive data safe in every situation. Browser extensions, shared
+        computers and your own clipboard can still expose it. Avoid pasting live
+        credentials or personal data into any website, including this one.
+      </p>
+
+      <h2>Data stored in your browser</h2>
+      <p>
+        If you switch between light and dark themes, your choice is saved in
+        your browser&apos;s local storage under the key <code>theme</code>. It
+        never leaves your device and you can clear it at any time through your
+        browser settings.
+      </p>
+
+      <h2>Hosting and server logs</h2>
+      <p>
+        Like any website, the pages are delivered by a hosting provider. When
+        your browser requests a page, the provider may automatically process
+        technical information such as your IP address, browser user agent, the
+        URL requested and the time of the request, for security and to operate
+        the service. These requests contain the page address only — never what
+        you type into a tool. The hosting provider&apos;s own privacy policy
+        applies to that processing.
+      </p>
+      <p>
+        Fonts and all other assets are served from the same site. Apart from the
+        analytics{ADS_ENABLED ? " and advertising" : ""} described below, no
+        third-party font or script services are contacted.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        The site is hosted on Cloudflare, which has{" "}
+        <a href="https://developers.cloudflare.com/web-analytics/about/">
+          Cloudflare Web Analytics
+        </a>{" "}
+        enabled for this domain. For visitors outside the European Union,
+        Cloudflare adds a measurement script from{" "}
+        <code>static.cloudflareinsights.com</code> to pages. It reports
+        page-load timings along with the page address and referrer, your
+        country, and your device type, browser and operating system. Cloudflare
+        states that Web Analytics &quot;does not collect or use your
+        visitors&apos; personal data&quot;.
+      </p>
+      <p>
+        This site&apos;s Content Security Policy stops that script from running
+        on its own pages
+        {ADS_ENABLED
+          ? ", so in practice it runs only inside the separate ad frame described below, which cannot read what you type into a tool."
+          : ", so in practice it does not run."}{" "}
+        A content blocker will also stop it.
+      </p>
+
+      <h2>Advertising</h2>
+      {ADS_ENABLED ? (
+        <>
+          <p>
+            Tool and guide pages show one ad unit, labelled
+            &quot;Advertisements&quot;, served by{" "}
+            <a href="https://adsterra.com/privacy-policy/">Adsterra</a>. Ads are
+            not shown on this page or on the terms and contact pages.
+          </p>
+          <p>
+            Each ad loads in a separate, sandboxed frame. Code in that frame
+            cannot read the page around it, so it cannot see anything you paste
+            or type into a tool, and it cannot read this site&apos;s local
+            storage. Your browser does contact Adsterra and the advertisers it
+            works with to display the ad. They may receive your IP address,
+            browser and device details and the address of the page, and may use
+            cookies or similar technologies to deliver ads, limit how often you
+            see them and measure clicks. Their own privacy policies apply to
+            that processing.
+          </p>
+          <p>
+            You can limit this by blocking third-party cookies in your browser
+            settings or by using a content blocker. The tools keep working
+            either way.
+          </p>
+        </>
+      ) : (
+        <p>
+          No advertising scripts are currently used. If that changes, this page
+          will be updated before they are enabled to name the providers,
+          describe what they collect, and explain how to consent or opt out
+          where the law requires it.
+        </p>
+      )}
+
+      <h2>Affiliate links</h2>
+      <p>
+        Some guides may in future contain affiliate links, meaning the site may
+        earn a commission if you buy a product after following the link, at no
+        extra cost to you. Such links will be disclosed where they appear.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        This site is intended for software developers and is not directed at
+        children.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        Material changes to this policy will be reflected on this page with a
+        new &quot;last updated&quot; date.
+      </p>
+    </ProsePage>
+  );
+}

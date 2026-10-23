@@ -1,0 +1,46 @@
+# Implementation Plan
+
+Date: 2026-10-23. Status column reflects the repository at that date.
+
+## Scope decision
+
+Research (market-research.md) recommends **privacy-first JSON and API-payload debugging** as the niche. JSON Formatter and JSON Diff lead, and JWT, URL and timestamp tools act as companions in the same "debug an API call" workflow. The five MVP tools in the spec are kept. Changes from the spec:
+
+- **API Response Formatter** is folded into the JSON Formatter instead of becoming a separate, near-duplicate page.
+- **No variant landing pages** (`/tools/json-validator`, `/tools/url-decoder`), to avoid thin duplicate content.
+- **No "load from URL" feature**, so "input never leaves the page" stays literally true.
+
+## Routes
+
+| Route | Purpose | Status |
+|---|---|---|
+| `/` | Value proposition, searchable tool directory, guides, privacy note | Done |
+| `/tools/` | Tool directory | Done |
+| `/tools/json-formatter/` | Format, minify, validate, sort keys, precision warning | Done |
+| `/tools/json-diff/` | Structural diff by path, filters, copyable report | Done |
+| `/tools/jwt-decoder/` | Header, claims, time status, warnings | Done |
+| `/tools/url-encoder/` | Component, URI and form encoding; URL parser | Done |
+| `/tools/timestamp-converter/` | s/ms/µs/ns to date, ISO to timestamp, live clock | Done |
+| `/guides/` + 3 guides | JWT verification, JSON errors, Unix timestamps | Done |
+| `/about/`, `/contact/`, `/privacy/`, `/terms/` | Required pages | Done (contact address pending) |
+| `/sitemap.xml`, `/robots.txt`, `404.html` | Technical SEO | Done |
+
+## Acceptance criteria (per tool)
+
+Example input, clear/reset, copy, live validation with specific errors, keyboard-reachable controls with visible focus, responsive layout at 375 px, light and dark themes, an on-page privacy statement, documentation with limitations, and unit tests for the core logic. All five tools meet these (see testing-report.md).
+
+## Remaining work, by expected impact
+
+1. ~~Choose a brand~~ Done 2026-10-23: **DevPenh** (a web search found no existing product with that name). A dedicated domain is optional; the site runs on tool.yornchanpenh.com.
+2. ~~Deploy~~ Done 2026-10-23: live at https://tool.yornchanpenh.com (Cloudflare Workers static assets).
+3. ~~Search Console~~ Done 2026-10-23: domain property verified, sitemap submitted.
+4. **Publish more guides** from content-calendar.md, focused on API debugging. Done so far: pillar "How to Debug API Responses" (2026-10-23), JSON errors, JWT decode vs verify, Unix timestamps. Compare JSON files (2026-10-23). URL encoding explained (2026-10-23). Next: per content-calendar.md (#2 format Next: URL encoding explained. validate JSON, #9 timestamps to UTC, #10 API monitoring once affiliates are approved).
+5. **JSON tool depth:** JSONPath query, optional "ignore array order" diff mode, a Web Worker for very large inputs.
+6. **Monetization:** Adsterra was chosen as the ad network. Sandboxed ad slots are built behind `NEXT_PUBLIC_ADS_ENABLED` but stay off until the site is added in Adsterra and unit codes are filled in (ad-monetization.md, section 6). AdSense remains an option once there is content and some traffic. Add affiliate links only in relevant guides, with disclosures. Update the privacy policy and add a consent tool before any ad script goes live.
+7. **Later tools** (Base64, then possibly cron and regex) only after the first five show real usage. Research shows regex, cron and cURL conversion are dominated by strong incumbents.
+
+## Risks
+
+- Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.
+- AdSense approval for a Cambodia-based publisher is not confirmed on an official eligibility page (ad-monetization.md).
+- Free hosting terms can change; the static export can move between hosts without code changes.

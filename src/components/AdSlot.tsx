@@ -2,20 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  AD_FRAME_PATH,
+  AD_FRAME_ORIGIN,
   AD_SIZES,
   AD_STATUS_TIMEOUT_MS,
   ADS_ENABLED,
   adHeightFromMessage,
   adStatusFromMessage,
+  isSeparateAdOrigin,
   type AdUnitName,
 } from "@/lib/ads";
 
 /**
  * A labelled ad unit. "tool" shows a 728x90 banner on wide screens and a
  * 300x250 one on narrow screens; "guide" shows a native unit. Renders nothing
- * unless ads are enabled for the build, and hides itself if the ad script
- * fails or never reports back, so a blocked ad leaves no empty box. Place
+ * unless ads are enabled for the build, and hides itself if no ad renders or
+ * the frame never reports back, so a blocked or unfilled ad leaves no empty
+ * box. The frame is served from AD_FRAME_ORIGIN, never this site's origin. Place
  * only outside tool controls (docs/ad-monetization.md, section 3).
  */
 export function AdSlot({ placement }: { placement: "tool" | "guide" }) {
@@ -32,7 +34,11 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
   const [status, setStatus] = useState<"loaded" | "failed" | null>(null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- unit depends on viewport width
+    if (!isSeparateAdOrigin(AD_FRAME_ORIGIN, location.origin)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- origin is known only in the browser
+      setStatus("failed");
+      return;
+    }
     setUnit(
       placement === "guide"
         ? "native"
@@ -45,6 +51,7 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
   useEffect(() => {
     if (!unit) return;
     const onMessage = (e: MessageEvent) => {
+      if (e.origin !== AD_FRAME_ORIGIN) return;
       if (e.source !== ref.current?.contentWindow) return;
       const s = adStatusFromMessage(e.data);
       if (s) setStatus((prev) => (prev === "failed" ? prev : s));
@@ -77,8 +84,8 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
           <iframe
             ref={ref}
             title="Advertisement"
-            src={`${AD_FRAME_PATH}?unit=${unit}`}
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            src={`${AD_FRAME_ORIGIN}/?unit=${unit}`}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             width={size.width}

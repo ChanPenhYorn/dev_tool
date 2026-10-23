@@ -10,10 +10,3 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-
-
-# Sandboxed ad frame (src/components/AdSlot.tsx). Only this site may frame it.
-/ads/frame/
-  ! X-Frame-Options
-  X-Frame-Options: SAMEORIGIN
-  X-Robots-Tag: noindex

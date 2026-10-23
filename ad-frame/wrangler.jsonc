@@ -1,0 +1,14 @@
+// Ad frame on its own origin, so ad scripts run apart from the tool pages.
+// Deployed by `npm run deploy` before the main site; local test with
+// `npx wrangler@4 dev --config ad-frame/wrangler.jsonc --port 8788`.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "yornchanpenh-ads",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ads.yornchanpenh.com", "custom_domain": true }],
+}

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { adHeightFromMessage, adStatusFromMessage, MAX_AD_HEIGHT } from "./ads";
+import {
+  adHeightFromMessage,
+  adStatusFromMessage,
+  isSeparateAdOrigin,
+  MAX_AD_HEIGHT,
+} from "./ads";
 
 describe("adHeightFromMessage", () => {
   it("reads the height from a resize message", () => {
@@ -49,5 +54,30 @@ describe("adStatusFromMessage", () => {
     expect(
       adStatusFromMessage({ type: "devpenh-ad-status", status: "ok" }),
     ).toBeNull();
+  });
+});
+
+describe("isSeparateAdOrigin", () => {
+  const page = "https://tool.yornchanpenh.com";
+
+  it("accepts a different origin", () => {
+    expect(isSeparateAdOrigin("https://ads.yornchanpenh.com", page)).toBe(true);
+    expect(
+      isSeparateAdOrigin("http://localhost:8788", "http://localhost:3000"),
+    ).toBe(true);
+  });
+
+  it("rejects the page's own origin", () => {
+    expect(isSeparateAdOrigin(page, page)).toBe(false);
+  });
+
+  it("rejects values that are not a bare http(s) origin", () => {
+    expect(isSeparateAdOrigin("", page)).toBe(false);
+    expect(isSeparateAdOrigin("ads.yornchanpenh.com", page)).toBe(false);
+    expect(isSeparateAdOrigin("https://ads.yornchanpenh.com/", page)).toBe(
+      false,
+    );
+    expect(isSeparateAdOrigin("javascript:alert(1)", page)).toBe(false);
+    expect(isSeparateAdOrigin("data:text/html,x", page)).toBe(false);
   });
 });

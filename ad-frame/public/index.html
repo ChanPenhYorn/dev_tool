@@ -15,8 +15,9 @@
   </head>
   <body>
     <script>
-      // Loaded by src/components/AdSlot.tsx in a sandboxed iframe as
-      // /ads/frame/?unit=<name>. Units come from Adsterra > Websites >
+      // Served from its own origin (ad-frame/wrangler.jsonc) and loaded by
+      // src/components/AdSlot.tsx in an iframe as /?unit=<name>, so ad code
+      // cannot reach the tool pages. Units come from Adsterra > Websites >
       // GET CODE (key and script URL); keys are public. Banner sizes must
       // match AD_SIZES in src/lib/ads.ts. A null unit renders nothing.
       var UNITS = {
@@ -38,18 +39,34 @@
         },
       };
 
-      // Tells the slot whether the ad script loaded, so it can hide itself
-      // when the script is blocked or fails instead of showing an empty box.
-      var parentOrigin = new URL(location.href).origin;
-      function reportStatus(status) {
-        if (window.parent === window) return;
-        parent.postMessage(
-          { type: "devpenh-ad-status", status: status },
-          parentOrigin,
-        );
+      // Pages allowed to embed this frame and receive its messages. Keep in
+      // step with frame-ancestors in ad-frame/public/_headers.
+      var PARENT_ORIGINS = [
+        "https://tool.yornchanpenh.com",
+        "http://localhost:3000",
+      ];
+      var ancestor =
+        (location.ancestorOrigins && location.ancestorOrigins[0]) ||
+        (document.referrer && new URL(document.referrer).origin) ||
+        "";
+      var parentOrigin =
+        window.parent !== window && PARENT_ORIGINS.indexOf(ancestor) !== -1
+          ? ancestor
+          : null;
+      function post(message) {
+        if (parentOrigin) parent.postMessage(message, parentOrigin);
       }
-      var handlers =
-        " onload=\"reportStatus('loaded')\" onerror=\"reportStatus('failed')\"";
+
+      // Tells the slot whether an ad rendered, so it can hide itself when the
+      // script is blocked, fails or Adsterra has no ad to show, instead of
+      // leaving an empty box. Reports once.
+      var reported = false;
+      function reportStatus(status) {
+        if (reported) return;
+        reported = true;
+        post({ type: "devpenh-ad-status", status: status });
+      }
+      var handlers = " onerror=\"reportStatus('failed')\"";
 
       var name = new URLSearchParams(location.search).get("unit");
       var unit = Object.prototype.hasOwnProperty.call(UNITS, name)
@@ -83,16 +100,26 @@
 
       if (!unit) reportStatus("failed");
 
-      // Native ads have no fixed height; report it so the slot can resize.
-      if (unit && window.parent !== window) {
+      // An ad counts as rendered once the page has visible height. Give up
+      // after 10 s. The slot waits 15 s after the frame loads.
+      if (unit) {
+        var started = Date.now();
+        var check = setInterval(function () {
+          if (document.body.scrollHeight >= 20) {
+            clearInterval(check);
+            reportStatus("loaded");
+          } else if (reported || Date.now() - started > 10000) {
+            clearInterval(check);
+            reportStatus("failed");
+          }
+        }, 500);
+
+        // Native ads have no fixed height; report it so the slot can resize.
         new ResizeObserver(function () {
-          parent.postMessage(
-            {
-              type: "devpenh-ad-height",
-              height: document.body.scrollHeight,
-            },
-            parentOrigin,
-          );
+          post({
+            type: "devpenh-ad-height",
+            height: document.body.scrollHeight,
+          });
         }).observe(document.body);
       }
     </script>

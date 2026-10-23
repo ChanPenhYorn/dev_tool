@@ -13,7 +13,7 @@ export const SITE_NAME = "DevPenh";
 export const SITE_TAGLINE =
   "Fast, private developer tools that run in your browser";
 export const SITE_DESCRIPTION =
-  "Free JSON formatter, JSON diff, JWT decoder, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
+  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
 
 /** Optional public contact address. Leave empty until one exists. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
@@ -63,6 +63,24 @@ export const TOOLS: ToolMeta[] = [
     summary: "Compare two JSON documents and list every difference by path.",
     category: "JSON",
     keywords: ["json diff", "compare json", "json compare", "json difference"],
+  },
+  {
+    slug: "json-to-dart",
+    name: "JSON to Dart",
+    title: "JSON to Dart – Null-Safe Flutter Model Generator",
+    description:
+      "Generate null-safe Dart model classes with fromJson and toJson from a JSON response, as plain Dart or json_serializable. Runs in your browser.",
+    summary:
+      "Turn a JSON response into null-safe Dart classes for Flutter apps.",
+    category: "JSON",
+    keywords: [
+      "json to dart",
+      "json to dart converter",
+      "flutter json to model",
+      "dart model generator",
+      "json_serializable",
+      "null safety",
+    ],
   },
   {
     slug: "jwt-decoder",

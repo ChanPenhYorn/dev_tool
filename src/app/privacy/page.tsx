@@ -92,12 +92,9 @@ export default function Page() {
         visitors&apos; personal data&quot;.
       </p>
       <p>
-        This site&apos;s Content Security Policy stops that script from running
-        on its own pages
-        {ADS_ENABLED
-          ? ", so in practice it runs only inside the separate ad frame described below, which cannot read what you type into a tool."
-          : ", so in practice it does not run."}{" "}
-        A content blocker will also stop it.
+        The script runs on this site&apos;s pages and reports only the data
+        listed above. The tools never pass your input to it. A content blocker
+        will stop it.
       </p>
 
       <h2>Advertising</h2>

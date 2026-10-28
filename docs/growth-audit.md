@@ -145,7 +145,7 @@ Cost key: **$0** means no money, only time. No item requires a paid API, subscri
 |---|---|---|---|
 | Review and commit this audit's fixes; deploy when approved | Owner approves deploy | $0 | Live site serves the fixed build; `npm run check` passes |
 | Enable Always Use HTTPS | Owner (Cloudflare) | $0 | `curl -I http://tool.yornchanpenh.com/` returns 301 to HTTPS |
-| Decide on analytics (option a in §4.2) | Owner decision, then code | $0 | Cloudflare Web Analytics shows per-page views for `/tools/*` and `/guides/*` |
+| ~~Decide on analytics (option a in §4.2)~~ Done 2026-10-23: option (a) chosen, CSP updated, not yet deployed | Owner decision, then code | $0 | Cloudflare Web Analytics shows per-page views for `/tools/*` and `/guides/*` |
 | Verify ad fill in a clean browser and the Adsterra dashboard | Owner | $0 | Non-zero impressions reported in Adsterra within 7 days |
 | Set a contact email | Owner | $0 (existing mailbox) | `/contact/` shows a working address |
 | Search Console baseline | Owner | $0 | Indexed pages, impressions and top queries recorded in `docs/` with the date |

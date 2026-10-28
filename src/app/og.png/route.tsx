@@ -12,6 +12,7 @@ const TOOLS = [
   "JWT",
   "Regex",
   "URL",
+  "Base64",
   "Timestamps",
 ];
 

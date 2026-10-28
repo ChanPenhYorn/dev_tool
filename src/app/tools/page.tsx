@@ -5,7 +5,7 @@ import { TOOLS } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "All Developer Tools",
   description:
-    "Browser-based developer tools: JSON formatter and validator, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder and Unix timestamp converter.",
+    "Browser-based developer tools: JSON formatter and validator, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder, Base64 and Unix timestamp converter.",
   path: "/tools/",
 });
 

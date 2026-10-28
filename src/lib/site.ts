@@ -12,7 +12,7 @@ export const SITE_URL = (
 export const SITE_NAME = "DevPenh";
 export const SITE_TAGLINE = "Free developer tools that run in your browser";
 export const SITE_DESCRIPTION =
-  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
+  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder, Base64 and timestamp converter, all running locally in your browser.";
 
 /** Optional public contact address. Leave empty until one exists. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
@@ -148,6 +148,23 @@ export const TOOLS: ToolMeta[] = [
       "percent encoding",
       "urlencode online",
       "query string parser",
+    ],
+  },
+  {
+    slug: "base64-encoder",
+    name: "Base64 Encoder & Decoder",
+    title: "Base64 Encode & Decode Online – UTF-8 and URL-safe",
+    description:
+      "Encode text or files to Base64 and decode it back, with UTF-8, URL-safe Base64URL, padding options, hex output for binary data and data URIs.",
+    summary: "Encode and decode Base64 or Base64URL text and files.",
+    category: "Encoding",
+    keywords: [
+      "base64 encode",
+      "base64 decode",
+      "base64url",
+      "base64 to text",
+      "image to base64",
+      "data uri",
     ],
   },
   {

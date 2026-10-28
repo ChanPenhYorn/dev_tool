@@ -128,6 +128,18 @@ export default function Page() {
               <code>{`{"name": "Doe, John", "city": "Phnom Penh"}`}</code>.
             </li>
           </ul>
+          <p>
+            If the JSON is valid but your Flutter code throws errors such as{" "}
+            <code>
+              &apos;List&lt;dynamic&gt;&apos; is not a subtype of type
+              &apos;List&lt;String&gt;&apos;
+            </code>
+            , see{" "}
+            <Link href="/guides/flutter-json-type-errors/">
+              Flutter JSON type errors
+            </Link>
+            .
+          </p>
           <h3>JavaScript and Python syntax</h3>
           <p>
             Single quotes, unquoted keys, trailing commas, comments,{" "}

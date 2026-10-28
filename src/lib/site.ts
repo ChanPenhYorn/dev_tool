@@ -229,6 +229,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
+    slug: "flutter-json-type-errors",
+    title: "Flutter JSON Errors: '_Map<String, dynamic>' Is Not a Subtype",
+    description:
+      "What Dart's JSON type errors mean and how to fix them: Map vs List, List<dynamic> casts, int vs double, Null, String ids and FormatException, with tested Dart code.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
+  },
+  {
     slug: "unix-timestamps-explained",
     title: "Unix Timestamps Explained: Seconds, Milliseconds and Time Zones",
     description:

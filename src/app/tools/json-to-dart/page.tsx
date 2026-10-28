@@ -200,7 +200,16 @@ dart run build_runner build`}</code>
             <Link href="/guides/common-json-errors/">common JSON errors</Link>{" "}
             guide explains other parse errors, and the{" "}
             <Link href="/tools/json-formatter/">JSON Formatter</Link> shows
-            their exact position.
+            their exact position. For runtime errors such as{" "}
+            <code>
+              &apos;_Map&lt;String, dynamic&gt;&apos; is not a subtype of type
+              &apos;List&lt;dynamic&gt;&apos;
+            </code>
+            , see{" "}
+            <Link href="/guides/flutter-json-type-errors/">
+              Flutter JSON type errors
+            </Link>
+            .
           </p>
         </>
       }

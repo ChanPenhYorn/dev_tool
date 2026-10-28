@@ -60,11 +60,12 @@ export const viewport: Viewport = {
 // public/_headers sends X-Frame-Options for that.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Cloudflare Web Analytics beacon, injected by the host (see /privacy/).
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   // Ad units load in a frame on their own origin (src/lib/ads.ts).
   ...(ADS_ENABLED ? [`frame-src ${AD_FRAME_ORIGIN}`] : []),
   "object-src 'none'",

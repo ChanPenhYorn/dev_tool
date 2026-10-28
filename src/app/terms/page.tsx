@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Terms of Use",
-  description: `Terms that apply when you use ${SITE_NAME}.`,
+  description: `Terms of use for ${SITE_NAME}: free browser-based developer tools provided as is, with your input processed on your device.`,
   path: "/terms/",
 });
 

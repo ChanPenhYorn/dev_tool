@@ -10,8 +10,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "DevPenh";
-export const SITE_TAGLINE =
-  "Fast, private developer tools that run in your browser";
+export const SITE_TAGLINE = "Free developer tools that run in your browser";
 export const SITE_DESCRIPTION =
   "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
 
@@ -36,7 +35,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "json-formatter",
     name: "JSON Formatter & Validator",
-    title: "JSON Formatter, Validator & Repair – Fix Invalid JSON",
+    title: "JSON Formatter & Validator – Fix Invalid JSON",
     description:
       "Format, validate and repair JSON in your browser. Exact error locations, plus one-click repair of Flutter/Dart map logs, single quotes and trailing commas.",
     summary:
@@ -57,7 +56,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "json-diff",
     name: "JSON Diff",
-    title: "JSON Diff – Compare JSON, Ignore Array Order or Keys",
+    title: "JSON Diff – Compare JSON, Ignore Array Order",
     description:
       "Compare two JSON documents and see every added, removed and changed value by path. Ignore array order, match items by id or skip keys. Runs locally.",
     summary: "Compare two JSON documents and list every difference by path.",
@@ -92,7 +91,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "jwt-decoder",
     name: "JWT Decoder",
-    title: "JWT Decoder – Inspect Token Header, Payload and Expiry",
+    title: "JWT Decoder – Inspect Header, Payload and Expiry",
     description:
       "Decode a JSON Web Token locally to read its header, claims and expiry. The token never leaves your browser. Decoding is not verification.",
     summary:
@@ -109,7 +108,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "url-encoder",
     name: "URL Encoder & Decoder",
-    title: "URL Encoder & Decoder – Percent-Encode Text and Parse URLs",
+    title: "URL Encoder & Decoder – Percent-Encode Online",
     description:
       "Percent-encode or decode text as a URL component, full URI or form value, and break a URL into its parts and query parameters.",
     summary: "Percent-encode or decode text and inspect URL query parameters.",
@@ -175,7 +174,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "compare-json-files",
-    title: "How to Compare Two JSON Files (and What Counts as a Difference)",
+    title: "How to Compare Two JSON Files",
     description:
       "Why text diffs mislead for JSON, how key order, array order, null and type changes should be treated, and how to compare JSON with jq, Node.js and Python.",
     published: "2026-10-23",
@@ -186,7 +185,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "url-encoding-explained",
     title: "URL Encoding Explained with Practical Examples",
     description:
-      "How percent-encoding works, encodeURIComponent vs encodeURI, plus signs vs %20, double encoding and decoding errors, with tested JavaScript, Python and curl examples.",
+      "How percent-encoding works, encodeURIComponent vs encodeURI, + vs %20 and double encoding, with tested JavaScript, Python and curl examples.",
     published: "2026-10-23",
     updated: "2026-10-23",
     relatedTools: ["url-encoder"],
@@ -202,9 +201,9 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "format-validate-json",
-    title: "How to Format and Validate JSON (Browser, jq, Python, Node.js)",
+    title: "How to Format and Validate JSON (jq, Python, Node)",
     description:
-      "Formatting vs validation, indentation and minifying, sorting keys, how formatters can change numbers, and tested commands to validate JSON in the terminal, code and CI.",
+      "Pretty-print, minify and sort JSON, see how formatters change numbers, and validate JSON with tested jq, Python and Node.js commands, in code and in CI.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-formatter", "json-diff"],
@@ -220,16 +219,16 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "flutter-json-errors",
-    title: `Flutter JSON Errors: "is not a subtype" and FormatException`,
+    title: `Flutter JSON Errors: "is not a subtype" Explained`,
     description:
-      "Fix Dart and Flutter JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null is not a subtype of String, and FormatException.",
+      "Fix Flutter and Dart JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null errors and FormatException.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-to-dart", "json-formatter"],
   },
   {
     slug: "unix-timestamps-explained",
-    title: "Unix Timestamps Explained: Seconds, Milliseconds and Time Zones",
+    title: "Unix Timestamps Explained: Seconds vs Milliseconds",
     description:
       "What epoch time is, how to tell seconds from milliseconds, and how to convert timestamps to UTC correctly in common languages.",
     published: "2026-10-23",

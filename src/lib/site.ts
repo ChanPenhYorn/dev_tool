@@ -282,6 +282,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
   },
   {
+    slug: "convert-local-time-to-utc",
+    title: "Convert Local Time to UTC Without DST Bugs",
+    description:
+      "Convert local date-times and zone names to UTC in JavaScript, Python and SQLite: offsets vs time zones, strings without offsets, DST gaps and overlaps.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["timestamp-converter"],
+  },
+  {
     slug: "unix-timestamps-explained",
     title: "Unix Timestamps Explained: Seconds vs Milliseconds",
     description:

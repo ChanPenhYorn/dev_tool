@@ -27,7 +27,7 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 
 | Week ending | Search clicks | Search impressions | CF page views | CF visits | Top referrer | Adsterra impressions | Adsterra revenue | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits |
+| 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits; dev.to article published (outreach-drafts.md) |
 
 ### 2026-10-28 baseline
 

@@ -1,6 +1,11 @@
 # Outreach Drafts
 
-Drafts for the owner to post by hand. Written 2026-10-28. Nothing here has been posted.
+Drafts for the owner to post by hand. Written 2026-10-28.
+
+| Draft | Status |
+|---|---|
+| 1. Reddit, r/FlutterDev | Not posted |
+| 2. dev.to article | Published 2026-10-28 by the owner: https://dev.to/chanpenh/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt-hf6 |
 
 Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dart run`) on 2026-10-28. The `Order` / `Item` model is the actual output of `generateDart` in `src/lib/tools/jsonToDart.ts` (plain style) for the sample JSON shown; it passed `dart analyze` with no issues and a decode and encode round trip.
 
@@ -10,7 +15,7 @@ Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dar
 - Say plainly that you built the tool. Hidden self-promotion gets removed and hurts the account.
 - Post from an account with some history, and stay to answer comments for the first few hours.
 - Do not cross-post the same text to many subreddits on the same day.
-- dev.to: links are `nofollow`, but the article brings readers and can rank on its own. Add the tags `flutter`, `dart`, `json`, `beginners`.
+- dev.to: in the published HTML checked on 2026-10-28 the links to the site carry `rel="noopener noreferrer"` and no `nofollow`. dev.to may still add `nofollow` for new accounts, so do not count on link value; the article brings readers and can rank on its own. Add the tags `flutter`, `dart`, `json`, `beginners`.
 
 ## 1. Reddit, r/FlutterDev
 

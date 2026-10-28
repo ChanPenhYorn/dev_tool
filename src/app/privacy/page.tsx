@@ -93,8 +93,9 @@ export default function Page() {
         visitors&apos; personal data&quot;.
       </p>
       <p>
-        The script sees which page you are on, never what you type into a tool,
-        and it sets no cookies. A content blocker will stop it.
+        The script runs on this site&apos;s pages and reports only the data
+        listed above. The tools never pass your input to it. A content blocker
+        will stop it.
       </p>
 
       <h2>Advertising</h2>

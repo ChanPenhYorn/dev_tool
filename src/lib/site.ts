@@ -10,8 +10,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "DevPenh";
-export const SITE_TAGLINE =
-  "Fast, private developer tools that run in your browser";
+export const SITE_TAGLINE = "Free developer tools that run in your browser";
 export const SITE_DESCRIPTION =
   "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder and Unix timestamp converter. All processing happens locally in your browser.";
 
@@ -44,7 +43,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "json-formatter",
     name: "JSON Formatter & Validator",
-    title: "JSON Formatter, Validator & Repair – Fix Invalid JSON",
+    title: "JSON Formatter & Validator – Fix Invalid JSON",
     description:
       "Format, validate and repair JSON in your browser. Exact error locations, plus one-click repair of Flutter/Dart map logs, single quotes and trailing commas.",
     summary:
@@ -65,7 +64,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "json-diff",
     name: "JSON Diff",
-    title: "JSON Diff – Compare Two JSON Documents Online",
+    title: "JSON Diff – Compare JSON, Ignore Array Order",
     description:
       "Compare two JSON documents and see every added, removed and changed value by path. Ignore array order, match items by ID or skip keys. Runs locally.",
     summary: "Compare two JSON documents and list every difference by path.",
@@ -77,6 +76,7 @@ export const TOOLS: ToolMeta[] = [
       "json difference",
       "json compare ignore order",
       "json diff ignore array order",
+      "compare json ignore array order",
     ],
   },
   {
@@ -102,7 +102,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "jwt-decoder",
     name: "JWT Decoder",
-    title: "JWT Decoder – Inspect Token Header, Payload and Expiry",
+    title: "JWT Decoder – Inspect Header, Payload and Expiry",
     description:
       "Decode a JSON Web Token locally to read its header, claims and expiry. The token never leaves your browser. Decoding is not verification.",
     summary:
@@ -119,7 +119,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "regex-tester",
     name: "Regex Tester",
-    title: "Regex Tester – Test JavaScript Regular Expressions Online",
+    title: "Regex Tester – Test JavaScript Regex Online",
     description:
       "Test JavaScript regular expressions with live match highlighting, capture groups, flags and a replace preview. Runs in your browser; nothing is uploaded.",
     summary:
@@ -137,7 +137,7 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "url-encoder",
     name: "URL Encoder & Decoder",
-    title: "URL Encoder & Decoder – Percent-Encode Text and Parse URLs",
+    title: "URL Encoder & Decoder – Percent-Encode Online",
     description:
       "Percent-encode or decode text as a URL component, full URI or form value, and break a URL into its parts and query parameters.",
     summary: "Percent-encode or decode text and inspect URL query parameters.",
@@ -203,7 +203,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "compare-json-files",
-    title: "How to Compare Two JSON Files (and What Counts as a Difference)",
+    title: "How to Compare Two JSON Files",
     description:
       "Why text diffs mislead for JSON, how key order, array order, null and type changes should be treated, and how to compare JSON with jq, Node.js and Python.",
     published: "2026-10-23",
@@ -214,7 +214,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "url-encoding-explained",
     title: "URL Encoding Explained with Practical Examples",
     description:
-      "How percent-encoding works, encodeURIComponent vs encodeURI, plus signs vs %20, double encoding and decoding errors, with tested JavaScript, Python and curl examples.",
+      "How percent-encoding works, encodeURIComponent vs encodeURI, + vs %20 and double encoding, with tested JavaScript, Python and curl examples.",
     published: "2026-10-23",
     updated: "2026-10-23",
     relatedTools: ["url-encoder"],
@@ -229,6 +229,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
+    slug: "format-validate-json",
+    title: "How to Format and Validate JSON (jq, Python, Node)",
+    description:
+      "Pretty-print, minify and sort JSON, see how formatters change numbers, and validate JSON with tested jq, Python and Node.js commands, in code and in CI.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-formatter", "json-diff"],
+  },
+  {
     slug: "common-json-errors",
     title: "Common JSON Syntax Errors and How to Fix Them",
     description:
@@ -239,25 +248,25 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "how-to-monitor-an-api-endpoint",
-    title: "How to Monitor an API Endpoint (Free Options Compared)",
+    title: "How to Monitor an API Endpoint for Free",
     description:
-      "What to check beyond uptime, tested curl, jq and Node.js check scripts, and the free tiers of UptimeRobot, Better Stack, Checkly, Uptime Kuma and Healthchecks.io.",
+      "What to check beyond uptime, tested curl, jq and Node.js check scripts, and the free tiers of UptimeRobot, Better Stack, Checkly and Uptime Kuma.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
     slug: "flutter-json-type-errors",
-    title: "Flutter JSON Errors: '_Map<String, dynamic>' Is Not a Subtype",
+    title: `Flutter JSON Errors: "is not a subtype" Explained`,
     description:
-      "What Dart's JSON type errors mean and how to fix them: Map vs List, List<dynamic> casts, int vs double, Null, String ids and FormatException, with tested Dart code.",
+      "Fix Flutter and Dart JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null errors and FormatException.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
   },
   {
     slug: "unix-timestamps-explained",
-    title: "Unix Timestamps Explained: Seconds, Milliseconds and Time Zones",
+    title: "Unix Timestamps Explained: Seconds vs Milliseconds",
     description:
       "What epoch time is, how to tell seconds from milliseconds, and how to convert timestamps to UTC correctly in common languages.",
     published: "2026-10-23",

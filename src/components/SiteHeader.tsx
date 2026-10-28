@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Wrench } from "lucide-react";
 import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -25,7 +24,17 @@ export function SiteHeader() {
           className="flex items-center gap-2 font-semibold tracking-tight"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-fg">
-            <Wrench className="h-4 w-4" aria-hidden />
+            {/* Same mark as src/app/icon.svg, so the logo matches the favicon. */}
+            <svg viewBox="4 6 24 20" className="h-4 w-4" aria-hidden>
+              <path
+                d="M11 10l-5 6 5 6M21 10l5 6-5 6M18 8l-4 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </span>
           {/* With Support in the bar, phones get the mark only so all four
               items fit on one line. */}

@@ -65,3 +65,10 @@ Covered in `docs/affiliate-research.md` (checked 2026-10-23): UptimeRobot, Bette
 - **Turn all ads off:** `NEXT_PUBLIC_ADS_ENABLED=false npm run deploy`.
 - **Undo the code changes:** `git revert` the commit that adds this file. The slot then reverts to showing an empty labelled box when an ad fails.
 - **Remove AdSense verification:** delete `public/ads.txt` and the `other` metadata entry in `src/app/layout.tsx`.
+
+## 8. Update 2026-10-28: blocked-ad fallback
+
+The slot no longer disappears when an ad fails. It renders a small `From DevPenh` card with links to the tools, guides and support page. This keeps the page useful for visitors with a content blocker and makes a blocked ad distinguishable from a broken layout. The card is deliberately not labelled as an advertisement, so it cannot be mistaken for a paid unit, and it does not ask anyone to disable a blocker.
+
+No ad-block circumvention was added. Serving Adsterra's script from this site's own domain, or proxying it, would break Adsterra's tracking and likely its terms. The supported path for ad-block recovery is the network's own anti-adblock feature in the publisher dashboard.
+

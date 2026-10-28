@@ -22,4 +22,5 @@
 - **ESLint 9.39.5** is flagged as no longer supported by npm. `eslint-config-next` 16.4.2 still uses it. Five high-severity advisories exist in the dev-only lint toolchain (not shipped).
 - **TypeScript 5.9**, while 7.0 is available; waiting for Next.js support.
 - **No Playwright tests**, no Lighthouse measurement, and no Safari/Firefox or real-device testing yet.
+- **Ad blockers hide the ad units.** This is by design: the site does not proxy or disguise ad scripts to defeat blockers. The slot shows a "From DevPenh" card instead. A visitor who wants the ads can allow them for this site in the blocker.
 - **Unverified CSP header finding:** see testing-report.md.

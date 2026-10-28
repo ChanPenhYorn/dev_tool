@@ -40,6 +40,29 @@ export function isSeparateAdOrigin(
 
 export type AdUnitName = "leaderboard" | "rectangle" | "native";
 
+/**
+ * Where a slot sits. "tool" is the bottom of a tool page, "sidebar" the tool
+ * page's desktop sidebar, "inline" between guide sections, "guide" after a
+ * guide, and "page" the bottom of the homepage and guide index.
+ */
+export type AdPlacement = "tool" | "sidebar" | "inline" | "guide" | "page";
+
+/**
+ * The unit a placement shows at the current viewport, or null if it shows
+ * none there. "wide" is 768px and up, "desktop" 1024px and up (Tailwind md and
+ * lg). On desktop a tool page shows its one unit in the sidebar, where it is
+ * seen, instead of at the bottom.
+ */
+export function adUnitFor(
+  placement: AdPlacement,
+  viewport: { wide: boolean; desktop: boolean },
+): AdUnitName | null {
+  if (placement === "guide") return "native";
+  if (placement === "sidebar") return viewport.desktop ? "rectangle" : null;
+  if (placement === "tool" && viewport.desktop) return null;
+  return viewport.wide ? "leaderboard" : "rectangle";
+}
+
 /** Initial frame size. Banner sizes must match the units in the frame file. */
 export const AD_SIZES: Record<AdUnitName, { width?: number; height: number }> =
   {

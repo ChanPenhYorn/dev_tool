@@ -72,3 +72,13 @@ The slot no longer disappears when an ad fails. It renders a small `From DevPenh
 
 No ad-block circumvention was added. Serving Adsterra's script from this site's own domain, or proxying it, would break Adsterra's tracking and likely its terms. The supported path for ad-block recovery is the network's own anti-adblock feature in the publisher dashboard.
 
+
+## 9. Update 2026-10-28: more visible placements
+
+The owner asked for more ad revenue. Search Console showed 18 web search clicks between about 2026-10-19 and 2026-10-28, so traffic, not the number of slots, is the main limit. Within the house rules (`ad-monetization.md` §3) these changes make the existing units easier to see:
+
+- Tool pages: on desktop the one unit moved from the page bottom to the sidebar (rule 2 allows a desktop sidebar). The sidebar widened from 16rem to 300px to fit the 300×250 banner.
+- Guides: a second, inline banner before the middle section (rule 3 allows two). Guides are now 770–1,680 words, which section 3 said to wait for.
+- Homepage and `/guides/`: one banner at the bottom. `/tools/` was left without ads because it is mostly navigation.
+
+Not done, deliberately: Popunder, Social Bar and in-page push (rule 5, and AdSense does not allow pop-unders), sticky units, more than one unit per tool page, ad-block circumvention. The effect on revenue is not known yet; compare Adsterra impressions per day before and after the deploy.

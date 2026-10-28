@@ -3,14 +3,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const FRAME_ORIGIN = "https://ads.example.com";
 
+// Viewport width the matchMedia stub reports.
+let viewportWidth = 800;
+
 beforeEach(() => {
   vi.resetModules();
   vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
   vi.stubEnv("NEXT_PUBLIC_AD_FRAME_ORIGIN", FRAME_ORIGIN);
+  viewportWidth = 800;
   vi.stubGlobal(
     "matchMedia",
-    vi.fn(() => ({
-      matches: true,
+    vi.fn((query: string) => ({
+      matches: viewportWidth >= Number(/min-width: (\d+)px/.exec(query)?.[1]),
       addEventListener: () => {},
       removeEventListener: () => {},
     })),
@@ -22,9 +26,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderSlot() {
+async function renderSlot(placement: "tool" | "sidebar" = "tool") {
   const { AdSlot } = await import("./AdSlot");
-  return render(<AdSlot placement="tool" />);
+  return render(<AdSlot placement={placement} />);
 }
 
 function reportStatus(status: "loaded" | "failed") {
@@ -75,6 +79,21 @@ describe("AdSlot", () => {
       );
     });
     expect(screen.getByTitle("Advertisement")).toBeTruthy();
+  });
+
+  it("loads a tool page's unit only once at desktop width", async () => {
+    viewportWidth = 1280;
+    await renderSlot("tool");
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+    expect(screen.queryByText("From DevPenh")).toBeNull();
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="sidebar" />);
+    expect(screen.getAllByTitle("Advertisement")).toHaveLength(1);
+  });
+
+  it("shows no sidebar unit below desktop width", async () => {
+    await renderSlot("sidebar");
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
   });
 
   it("renders nothing when ads are disabled for the build", async () => {

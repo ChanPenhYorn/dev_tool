@@ -102,8 +102,9 @@ export default function Page() {
       {ADS_ENABLED ? (
         <>
           <p>
-            Tool and guide pages show one ad unit, labelled
-            &quot;Advertisements&quot;, served by{" "}
+            Tool pages show one ad unit, guides show up to two, and the home and
+            guide index pages show one, each labelled &quot;Advertisements&quot;
+            and served by{" "}
             <a href="https://adsterra.com/privacy-policy/">Adsterra</a>. Ads are
             not shown on this page or on the terms and contact pages.
           </p>

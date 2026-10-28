@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdSlot } from "@/components/AdSlot";
 import { pageMetadata } from "@/lib/metadata";
 import { GUIDES } from "@/lib/site";
 
@@ -35,6 +36,7 @@ export default function Page() {
           </li>
         ))}
       </ul>
+      <AdSlot placement="page" />
     </div>
   );
 }

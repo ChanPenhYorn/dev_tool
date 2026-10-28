@@ -102,7 +102,7 @@ export function ToolPage({
         </div>
       </aside>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="prose-content min-w-0 max-w-3xl">{docs}</article>
         <aside className="space-y-8 text-sm">
           {guides.length > 0 && (
@@ -137,6 +137,7 @@ export function ToolPage({
               ))}
             </ul>
           </div>
+          <AdSlot placement="sidebar" />
         </aside>
       </div>
 

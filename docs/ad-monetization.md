@@ -119,13 +119,17 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 ### Formats
 
-- **Used:** Banner 728×90 (tool pages, wide screens), Banner 300×250 (tool pages, narrow screens), Native Banner (guide pages, after the article).
+- **Used:** Banner 728×90 and 300×250 (tool pages, between guide sections, homepage and guide index), Native Banner (guide pages, after the article).
 - **Not used:** Popunder, Social Bar, interstitials and in-page push. They are pop-up or floating formats and break the house rules in section 3.
 
 ### How it works
 
 - `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (`src/lib/ads.ts`).
-- The slot is placed at the bottom of `ToolPage` (after the docs and sidebar) and after the article in `GuideLayout`. Legal, contact and 404 pages have none.
+- Placements (`adUnitFor` in `src/lib/ads.ts`, updated 2026-10-28):
+  - **Tool pages:** one unit. On desktop (1024px and up) it is a 300×250 banner in the sidebar, below the related guides and tools lists, so it sits beside the docs instead of at the very bottom. Below 1024px it stays at the bottom of the page. Only one of the two loads.
+  - **Guides:** a banner before the middle `h2` of any guide with four or more sections (all guides as of 2026-10-28), plus the native unit after the article. That is the two allowed by rule 3, and the inline unit always sits between sections, never inside a code block.
+  - **Homepage and `/guides/`:** one banner at the bottom. `/tools/` has none, because it is little more than a list of links and AdSense does not allow ads on pages without publisher content.
+  - Legal, contact, support and 404 pages have none.
 - Each unit loads `https://ads.yornchanpenh.com/?unit=<name>` in an iframe. The frame is a separate Worker (`ad-frame/wrangler.jsonc`, static file `ad-frame/public/index.html`). Because it is a different origin, the same-origin policy keeps ad code away from tool input, the parent DOM and the tool pages' `localStorage`. The sandbox includes `allow-same-origin`, so the frame keeps its own cookies and storage and Adsterra can fill normally. The slot refuses to load if the frame origin equals the page origin (`isSeparateAdOrigin`).
 - Before 2026-10-23 the frame was same-origin (`/ads/frame/`) and sandboxed without `allow-same-origin`. Its opaque origin made `document.cookie` throw, and the Adsterra scripts read cookies without catching errors, which plausibly explains empty slots. The cookie error is verified from the script source; that it stopped ads is **[unconfirmed]**.
 - The parent CSP adds `frame-src <frame origin>` only when ads are on. The frame sends `Content-Security-Policy: frame-ancestors https://tool.yornchanpenh.com http://localhost:3000` (`ad-frame/public/_headers`), and posts messages only to those origins.

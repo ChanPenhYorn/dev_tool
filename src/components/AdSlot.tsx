@@ -9,29 +9,44 @@ import {
   ADS_ENABLED,
   adHeightFromMessage,
   adStatusFromMessage,
+  adUnitFor,
   isSeparateAdOrigin,
+  type AdPlacement,
   type AdUnitName,
 } from "@/lib/ads";
 
 /**
- * A labelled ad unit. "tool" shows a 728x90 banner on wide screens and a
- * 300x250 one on narrow screens; "guide" shows a native unit. Renders nothing
- * unless ads are enabled for the build. If no ad renders (content blocker,
+ * A labelled ad unit. Banner placements show a 728x90 unit on wide screens and
+ * a 300x250 one on narrow screens; "sidebar" shows 300x250 on desktop only, and
+ * "tool" shows nothing on desktop, so a tool page loads one unit at any width;
+ * "guide" shows a native unit (adUnitFor). Renders nothing unless ads are
+ * enabled for the build. If no ad renders (content blocker,
  * network error, or no fill) it shows a small house card instead of an empty
  * box, so a blocked ad never looks like a broken page and visitors always have
  * somewhere useful to go. The frame is served from AD_FRAME_ORIGIN, never this
  * site's origin. Place only outside tool controls (docs/ad-monetization.md,
  * section 3).
  */
-export function AdSlot({ placement }: { placement: "tool" | "guide" }) {
+export function AdSlot({ placement }: { placement: AdPlacement }) {
   if (!ADS_ENABLED) return null;
   return <AdFrame placement={placement} />;
 }
 
-function AdFrame({ placement }: { placement: "tool" | "guide" }) {
+// Hides a slot with CSS at the widths where adUnitFor gives it no unit, so no
+// space is reserved there before mount.
+const WRAPPER: Record<AdPlacement, string> = {
+  tool: "mt-12 lg:hidden",
+  sidebar: "hidden lg:block",
+  inline: "my-10",
+  guide: "mt-12",
+  page: "mt-12",
+};
+
+function AdFrame({ placement }: { placement: AdPlacement }) {
   const ref = useRef<HTMLIFrameElement>(null);
   // Chosen after mount so prerendered markup matches and only one unit loads.
-  const [unit, setUnit] = useState<AdUnitName | null>(null);
+  // "none" means this placement shows no unit at the current width.
+  const [unit, setUnit] = useState<AdUnitName | "none" | null>(null);
   const [height, setHeight] = useState<number | null>(null);
   const [frameLoaded, setFrameLoaded] = useState(false);
   const [status, setStatus] = useState<"loaded" | "failed" | null>(null);
@@ -43,16 +58,15 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
       return;
     }
     setUnit(
-      placement === "guide"
-        ? "native"
-        : matchMedia("(min-width: 768px)").matches
-          ? "leaderboard"
-          : "rectangle",
+      adUnitFor(placement, {
+        wide: matchMedia("(min-width: 768px)").matches,
+        desktop: matchMedia("(min-width: 1024px)").matches,
+      }) ?? "none",
     );
   }, [placement]);
 
   useEffect(() => {
-    if (!unit) return;
+    if (!unit || unit === "none") return;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== AD_FRAME_ORIGIN) return;
       if (e.source !== ref.current?.contentWindow) return;
@@ -71,17 +85,20 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
     return () => clearTimeout(id);
   }, [frameLoaded, status]);
 
-  if (status === "failed") return <AdFallback />;
+  if (unit === "none") return null;
+  if (status === "failed") return <AdFallback className={WRAPPER[placement]} />;
 
   const reserved =
-    placement === "guide" ? "min-h-[250px]" : "min-h-[250px] md:min-h-[90px]";
+    placement === "guide" || placement === "sidebar"
+      ? "min-h-[250px]"
+      : "min-h-[250px] md:min-h-[90px]";
   const size = unit ? AD_SIZES[unit] : null;
 
   return (
-    <aside aria-label="Advertisement" className="mt-12">
-      <p className="text-center text-xs uppercase tracking-wide text-fg-muted">
+    <aside aria-label="Advertisement" className={WRAPPER[placement]}>
+      <div className="text-center text-xs uppercase tracking-wide text-fg-muted">
         Advertisements
-      </p>
+      </div>
       <div className={`mt-1 flex justify-center ${reserved}`}>
         {unit && size && (
           <iframe
@@ -108,9 +125,9 @@ function AdFrame({ placement }: { placement: "tool" | "guide" }) {
  * the visitor to disable a blocker. Links are internal, so a blocked ad leaves
  * a working page and a route back into the site.
  */
-function AdFallback() {
+function AdFallback({ className }: { className: string }) {
   return (
-    <aside aria-label="More from DevPenh" className="mt-12">
+    <aside aria-label="More from DevPenh" className={className}>
       <div className="mx-auto max-w-xl rounded-lg border border-border bg-surface px-4 py-5 text-center">
         <p className="text-xs uppercase tracking-wide text-fg-muted">
           From DevPenh

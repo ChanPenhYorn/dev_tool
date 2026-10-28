@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   adHeightFromMessage,
   adStatusFromMessage,
+  adUnitFor,
   isSeparateAdOrigin,
   MAX_AD_HEIGHT,
 } from "./ads";
@@ -79,5 +80,31 @@ describe("isSeparateAdOrigin", () => {
     );
     expect(isSeparateAdOrigin("javascript:alert(1)", page)).toBe(false);
     expect(isSeparateAdOrigin("data:text/html,x", page)).toBe(false);
+  });
+});
+
+describe("adUnitFor", () => {
+  const phone = { wide: false, desktop: false };
+  const tablet = { wide: true, desktop: false };
+  const desktop = { wide: true, desktop: true };
+
+  it("shows a tool page's unit at the bottom below desktop width", () => {
+    expect(adUnitFor("tool", phone)).toBe("rectangle");
+    expect(adUnitFor("tool", tablet)).toBe("leaderboard");
+    expect(adUnitFor("sidebar", phone)).toBeNull();
+    expect(adUnitFor("sidebar", tablet)).toBeNull();
+  });
+
+  it("moves a tool page's unit to the sidebar on desktop", () => {
+    expect(adUnitFor("tool", desktop)).toBeNull();
+    expect(adUnitFor("sidebar", desktop)).toBe("rectangle");
+  });
+
+  it("uses banners for inline and page slots and native after guides", () => {
+    expect(adUnitFor("inline", phone)).toBe("rectangle");
+    expect(adUnitFor("inline", desktop)).toBe("leaderboard");
+    expect(adUnitFor("page", tablet)).toBe("leaderboard");
+    expect(adUnitFor("guide", phone)).toBe("native");
+    expect(adUnitFor("guide", desktop)).toBe("native");
   });
 });

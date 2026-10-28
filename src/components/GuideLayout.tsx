@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import {
   absoluteUrl,
   getGuide,
@@ -19,6 +19,14 @@ export function GuideLayout({
 }) {
   const guide = getGuide(slug);
   const url = absoluteUrl(`/guides/${slug}/`);
+  // A guide with four or more sections gets a second unit before its middle
+  // section, between sections and never inside a code block.
+  const blocks = Children.toArray(children);
+  const sections = blocks.flatMap((b, i) =>
+    isValidElement(b) && b.type === "h2" ? [i] : [],
+  );
+  const midAd =
+    sections.length >= 4 ? sections[Math.floor(sections.length / 2)] : -1;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
@@ -93,7 +101,15 @@ export function GuideLayout({
           Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
         </p>
       </header>
-      <article className="prose-content mt-8">{children}</article>
+      <article className="prose-content mt-8">
+        {blocks.slice(0, midAd === -1 ? undefined : midAd)}
+        {midAd !== -1 && (
+          <>
+            <AdSlot placement="inline" />
+            {blocks.slice(midAd)}
+          </>
+        )}
+      </article>
       <AdSlot placement="guide" />
       {slug !== PILLAR_GUIDE && (
         <p className="mt-10 text-sm text-fg-muted">

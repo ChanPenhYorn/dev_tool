@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Lock, Zap, Code2 } from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { pageMetadata } from "@/lib/metadata";
@@ -116,6 +117,8 @@ export default function Home() {
           for exactly what this site does and does not collect.
         </p>
       </section>
+
+      <AdSlot placement="page" />
     </div>
   );
 }

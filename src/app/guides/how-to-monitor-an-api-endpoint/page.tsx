@@ -224,10 +224,10 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
             </td>
             <td>50 monitors, 5-minute interval</td>
             <td>
-              The free plan lists keyword monitoring. Its pricing page also says
-              SSL monitoring is included only in paid plans, while listing it on
-              the free card, so check before relying on it. Described as
-              &quot;good for hobby and non-profit projects&quot;.
+              Keyword monitors work on the free plan. In a free account (checked
+              2026-10-28), SSL and domain expiry details, heartbeat monitors and
+              API monitors with JSON assertions are marked as paid features.
+              Described as &quot;good for hobby and non-profit projects&quot;.
             </td>
           </tr>
           <tr>
@@ -285,6 +285,17 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
           </tr>
         </tbody>
       </table>
+      <p>
+        This site itself is monitored with UptimeRobot&apos;s free plan: two
+        HTTP monitors, plus a keyword monitor that alerts when the{" "}
+        <Link href="/tools/json-formatter/">JSON formatter</Link> page stops
+        containing the text &quot;JSON Formatter&quot;. That catches a broken
+        deploy that still returns <code>200 OK</code>. The results are on a{" "}
+        <a href="https://stats.uptimerobot.com/u2PfEmJr1e">
+          public status page
+        </a>
+        .
+      </p>
       <p>
         This site has no affiliate or sponsorship relationship with any of these
         services.

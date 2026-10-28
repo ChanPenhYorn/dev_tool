@@ -51,6 +51,15 @@ export default function Page() {
           would like to say thanks, see <Link href="/support/">support</Link>.
         </p>
       )}
+      <h2>Uptime</h2>
+      <p>
+        The site and one tool page are checked every five minutes by
+        UptimeRobot. Current status and history are on the{" "}
+        <a href="https://stats.uptimerobot.com/u2PfEmJr1e">
+          public status page
+        </a>
+        .
+      </p>
       <h2>Feedback</h2>
       <p>
         Found a bug or an incorrect explanation? Please{" "}

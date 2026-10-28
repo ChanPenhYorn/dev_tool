@@ -94,7 +94,7 @@ SEO improvement made: guide `TechArticle` JSON-LD now includes `datePublished`, 
 | P3 | Four titles exceed about 60 characters | Lengths 67, 72, 73 and 73, including the "\| DevPenh" suffix | Google may rewrite or truncate them. Shorten after Search Console shows which queries the pages get. |
 | P3 | No contact address | `/contact/` is a placeholder (`known-limitations.md`) | Set `NEXT_PUBLIC_CONTACT_EMAIL`. AdSense reviewers and affiliate programs look for a working contact. |
 
-**Indexing status is [unconfirmed].** This audit had no Search Console access. Owner action: Search Console → Pages and Performance. Record indexed count, impressions and queries as the baseline for section 7.
+**Search Console baseline, read 2026-10-28 from the Overview page:** 21 indexed pages, 11 not indexed, 18 total web search clicks in the chart range (about 2026-10-19 to 2026-10-28). Indexing was requested that day for `/guides/how-to-monitor-an-api-endpoint/` (new), `/tools/json-to-dart/` and `/tools/json-diff/` (changed); `/guides/flutter-json-type-errors/` was already indexed. Earlier note: **Indexing status was [unconfirmed].** This audit had no Search Console access. Owner action: Search Console → Pages and Performance. Record indexed count, impressions and queries as the baseline for section 7.
 
 ## 5. Keyword and competitor research
 

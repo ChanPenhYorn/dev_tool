@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Children, isValidElement, type ReactNode } from "react";
 import {
   absoluteUrl,
+  AUTHOR_NAME,
   getGuide,
   getTool,
   PILLAR_GUIDE,
@@ -65,8 +66,8 @@ export function GuideLayout({
             dateModified: guide.updated,
             mainEntityOfPage: url,
             author: {
-              "@type": "Organization",
-              name: SITE_NAME,
+              "@type": "Person",
+              name: AUTHOR_NAME,
               url: absoluteUrl("/about/"),
             },
             publisher: {
@@ -98,7 +99,11 @@ export function GuideLayout({
         </h1>
         <p className="mt-2 text-fg-muted">{guide.description}</p>
         <p className="mt-2 text-sm text-fg-muted">
-          Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
+          By{" "}
+          <Link href="/about/" className="hover:text-fg">
+            {AUTHOR_NAME}
+          </Link>{" "}
+          · Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
         </p>
       </header>
       <article className="prose-content mt-8">

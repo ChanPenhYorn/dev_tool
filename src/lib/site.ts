@@ -11,6 +11,8 @@ export const SITE_URL = (
 
 export const SITE_NAME = "DevPenh";
 export const SITE_TAGLINE = "Free developer tools that run in your browser";
+/** Named on /about/, in guide bylines and as the guides' schema.org author. */
+export const AUTHOR_NAME = "Yorn Chanpenh";
 export const SITE_DESCRIPTION =
   "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder, Base64 and timestamp converter, all running locally in your browser.";
 

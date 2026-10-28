@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
 import { pageMetadata } from "@/lib/metadata";
-import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
+import { AUTHOR_NAME, PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -14,9 +14,10 @@ export default function Page() {
     <ProsePage title={`About ${SITE_NAME}`}>
       <p>
         {SITE_NAME} is a small collection of free utilities for everyday
-        development work: formatting and comparing JSON, inspecting JWTs, URL
-        encoding and converting timestamps. It is built and maintained by an
-        independent developer.
+        development work: formatting and comparing JSON, generating Dart models,
+        inspecting JWTs, testing regular expressions, URL and Base64 encoding,
+        and converting timestamps. It is built and maintained by {AUTHOR_NAME},
+        an independent developer in Cambodia, who also writes the guides.
       </p>
       <h2>Principles</h2>
       <ul>

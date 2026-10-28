@@ -50,8 +50,8 @@ export type AdPlacement = "tool" | "sidebar" | "inline" | "guide" | "page";
 /**
  * The unit a placement shows at the current viewport, or null if it shows
  * none there. "wide" is 768px and up, "desktop" 1024px and up (Tailwind md and
- * lg). On desktop a tool page shows its one unit in the sidebar, where it is
- * seen, instead of at the bottom.
+ * lg). The sidebar exists only on desktop; the bottom banner shows at every
+ * width.
  */
 export function adUnitFor(
   placement: AdPlacement,
@@ -59,7 +59,6 @@ export function adUnitFor(
 ): AdUnitName | null {
   if (placement === "guide") return "native";
   if (placement === "sidebar") return viewport.desktop ? "rectangle" : null;
-  if (placement === "tool" && viewport.desktop) return null;
   return viewport.wide ? "leaderboard" : "rectangle";
 }
 

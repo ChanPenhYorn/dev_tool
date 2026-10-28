@@ -17,8 +17,7 @@ import {
 
 /**
  * A labelled ad unit. Banner placements show a 728x90 unit on wide screens and
- * a 300x250 one on narrow screens; "sidebar" shows 300x250 on desktop only, and
- * "tool" shows nothing on desktop, so a tool page loads one unit at any width;
+ * a 300x250 one on narrow screens; "sidebar" shows 300x250 on desktop only;
  * "guide" shows a native unit (adUnitFor). Renders nothing unless ads are
  * enabled for the build. If no ad renders (content blocker,
  * network error, or no fill) it shows a small house card instead of an empty
@@ -35,7 +34,7 @@ export function AdSlot({ placement }: { placement: AdPlacement }) {
 // Hides a slot with CSS at the widths where adUnitFor gives it no unit, so no
 // space is reserved there before mount.
 const WRAPPER: Record<AdPlacement, string> = {
-  tool: "mt-12 lg:hidden",
+  tool: "mt-12",
   sidebar: "hidden lg:block",
   inline: "my-10",
   guide: "mt-12",

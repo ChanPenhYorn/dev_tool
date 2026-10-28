@@ -88,15 +88,15 @@ describe("adUnitFor", () => {
   const tablet = { wide: true, desktop: false };
   const desktop = { wide: true, desktop: true };
 
-  it("shows a tool page's unit at the bottom below desktop width", () => {
+  it("shows a tool page's bottom banner at every width", () => {
     expect(adUnitFor("tool", phone)).toBe("rectangle");
     expect(adUnitFor("tool", tablet)).toBe("leaderboard");
-    expect(adUnitFor("sidebar", phone)).toBeNull();
-    expect(adUnitFor("sidebar", tablet)).toBeNull();
+    expect(adUnitFor("tool", desktop)).toBe("leaderboard");
   });
 
-  it("moves a tool page's unit to the sidebar on desktop", () => {
-    expect(adUnitFor("tool", desktop)).toBeNull();
+  it("shows the sidebar unit on desktop only", () => {
+    expect(adUnitFor("sidebar", phone)).toBeNull();
+    expect(adUnitFor("sidebar", tablet)).toBeNull();
     expect(adUnitFor("sidebar", desktop)).toBe("rectangle");
   });
 

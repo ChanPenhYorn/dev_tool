@@ -78,7 +78,7 @@ The privacy policy must disclose that:
 ## 3. Placement rules for DevPenh (house rules)
 
 1. **Never** place ads inside, between or overlapping the input editor, output panel, error messages, or the Copy, Reset and Format controls.
-2. **Tool pages:** at most one ad unit, below the tool card and its explanation, or in a desktop sidebar. Keep at least one full section of content between the tool controls and any ad. **No ads on mobile above the tool.**
+2. **Tool pages:** at most two ad units: one at the bottom of the page, below the tool card and its explanation, and on desktop one in the sidebar (owner decision, 2026-10-28). Keep at least one full section of content between the tool controls and any ad. **No ads on mobile above the tool.**
 3. **Guide pages:** at most two in-content units, placed between sections. Never inside code blocks.
 4. **No ads** on `/privacy`, `/terms`, `/contact`, 404 or other non-content pages.
 5. **Labels:** label every unit "Advertisements" (one of the two labels AdSense allows). No sticky, floating, pop-up or auto-refreshing units.
@@ -126,7 +126,7 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 - `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (`src/lib/ads.ts`).
 - Placements (`adUnitFor` in `src/lib/ads.ts`, updated 2026-10-28):
-  - **Tool pages:** one unit. On desktop (1024px and up) it is a 300×250 banner in the sidebar, below the related guides and tools lists, so it sits beside the docs instead of at the very bottom. Below 1024px it stays at the bottom of the page. Only one of the two loads.
+  - **Tool pages:** a banner at the bottom of the page at every width, and on desktop (1024px and up) also a 300×250 banner in the sidebar, below the related guides and tools lists. The owner asked for the bottom banner on every tool page on 2026-10-28.
   - **Guides:** a banner before the middle `h2` of any guide with four or more sections (all guides as of 2026-10-28), plus the native unit after the article. That is the two allowed by rule 3, and the inline unit always sits between sections, never inside a code block.
   - **Homepage and `/guides/`:** one banner at the bottom. `/tools/` has none, because it is little more than a list of links and AdSense does not allow ads on pages without publisher content.
   - Legal, contact, support and 404 pages have none.

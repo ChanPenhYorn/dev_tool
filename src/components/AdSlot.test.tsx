@@ -81,14 +81,12 @@ describe("AdSlot", () => {
     expect(screen.getByTitle("Advertisement")).toBeTruthy();
   });
 
-  it("loads a tool page's unit only once at desktop width", async () => {
+  it("loads both the bottom and sidebar units at desktop width", async () => {
     viewportWidth = 1280;
     await renderSlot("tool");
-    expect(screen.queryByTitle("Advertisement")).toBeNull();
-    expect(screen.queryByText("From DevPenh")).toBeNull();
     const { AdSlot } = await import("./AdSlot");
     render(<AdSlot placement="sidebar" />);
-    expect(screen.getAllByTitle("Advertisement")).toHaveLength(1);
+    expect(screen.getAllByTitle("Advertisement")).toHaveLength(2);
   });
 
   it("shows no sidebar unit below desktop width", async () => {

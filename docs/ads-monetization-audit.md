@@ -82,3 +82,5 @@ The owner asked for more ad revenue. Search Console showed 18 web search clicks 
 - Homepage and `/guides/`: one banner at the bottom. `/tools/` was left without ads because it is mostly navigation.
 
 Not done, deliberately: Popunder, Social Bar and in-page push (rule 5, and AdSense does not allow pop-unders), sticky units, more than one unit per tool page, ad-block circumvention. The effect on revenue is not known yet; compare Adsterra impressions per day before and after the deploy.
+
+Later the same day the owner asked for the bottom banner on every tool page as on the homepage, so desktop tool pages now show both the sidebar unit and the bottom banner. House rule 2 was changed from one unit to two to match.

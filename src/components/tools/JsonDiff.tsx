@@ -9,12 +9,14 @@ import {
 import { parseJson } from "@/lib/tools/json";
 import {
   diffJson,
+  parseKeyList,
   preview,
   summarize,
+  type ArrayMode,
   type DiffEntry,
   type DiffKind,
 } from "@/lib/tools/jsonDiff";
-import { Alert, Button, CopyButton, TextArea } from "../ui";
+import { Alert, Button, CopyButton, Segmented, TextArea } from "../ui";
 
 const EXAMPLE_LEFT = `{
   "id": 42,
@@ -54,6 +56,9 @@ export function JsonDiff() {
   const [left, setLeft] = useState("");
   const [right, setRight] = useState("");
   const [filter, setFilter] = useState<DiffKind | "all">("all");
+  const [arrayMode, setArrayMode] = useState<ArrayMode>("index");
+  const [arrayKey, setArrayKey] = useState("id");
+  const [ignoreKeys, setIgnoreKeys] = useState("");
 
   const state = useMemo(() => {
     if (left.trim() === "" || right.trim() === "") return null;
@@ -65,9 +70,14 @@ export function JsonDiff() {
         leftError: a.ok ? null : a.error,
         rightError: b.ok ? null : b.error,
       };
-    const entries = diffJson(a.value, b.value);
+    const entries = diffJson(a.value, b.value, {
+      arrayMode,
+      arrayKey: arrayKey.trim(),
+      ignoreKeys: parseKeyList(ignoreKeys),
+    });
     return { ok: true as const, entries, counts: summarize(entries) };
-  }, [left, right]);
+  }, [left, right, arrayMode, arrayKey, ignoreKeys]);
+  const ignoredCount = parseKeyList(ignoreKeys).length;
 
   const visible = state?.ok
     ? state.entries.filter((e) => filter === "all" || e.kind === filter)
@@ -129,6 +139,45 @@ export function JsonDiff() {
         </Button>
       </div>
 
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Segmented<ArrayMode>
+          label="Arrays"
+          value={arrayMode}
+          onChange={setArrayMode}
+          options={[
+            { value: "index", label: "By position" },
+            { value: "unordered", label: "Ignore order" },
+            { value: "key", label: "Match by key" },
+          ]}
+        />
+        {arrayMode === "key" && (
+          <label className="flex items-center gap-2 text-sm">
+            <span className="text-fg-muted">Key</span>
+            <input
+              type="text"
+              value={arrayKey}
+              onChange={(e) => setArrayKey(e.target.value)}
+              spellCheck={false}
+              autoComplete="off"
+              placeholder="id"
+              className="h-9 w-28 rounded-md border border-border bg-surface px-2 font-mono text-[13px]"
+            />
+          </label>
+        )}
+        <label className="flex items-center gap-2 text-sm">
+          <span className="text-fg-muted">Ignore keys</span>
+          <input
+            type="text"
+            value={ignoreKeys}
+            onChange={(e) => setIgnoreKeys(e.target.value)}
+            spellCheck={false}
+            autoComplete="off"
+            placeholder="updatedAt, requestId"
+            className="h-9 w-56 max-w-full rounded-md border border-border bg-surface px-2 font-mono text-[13px]"
+          />
+        </label>
+      </div>
+
       <div aria-live="polite" className="space-y-3">
         {state === null && (
           <p className="text-sm text-fg-muted">
@@ -148,7 +197,13 @@ export function JsonDiff() {
         {state?.ok && state.entries.length === 0 && (
           <Alert tone="success">
             No differences. Both documents contain the same data (key order is
-            ignored).
+            ignored
+            {arrayMode === "unordered" && "; array order is ignored"}
+            {arrayMode === "key" &&
+              `; array items are matched by "${arrayKey.trim() || "value"}"`}
+            {ignoredCount > 0 &&
+              `; ${ignoredCount} ignored ${ignoredCount === 1 ? "key" : "keys"}`}
+            ).
           </Alert>
         )}
         {state?.ok && state.entries.length > 0 && (

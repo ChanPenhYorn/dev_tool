@@ -209,6 +209,21 @@ export default function Page() {
         data such as steps, ranked results or coordinates, a reorder is a real
         change and should be reported.
       </p>
+      <p>
+        The <Link href="/tools/json-diff/">JSON diff tool</Link> can do both
+        steps without editing the documents. Set <strong>Arrays</strong> to{" "}
+        <strong>Match by key</strong> with the key <code>sku</code>, and enter{" "}
+        <code>updatedAt</code> under <strong>Ignore keys</strong>. The report
+        then contains only the real changes, and the added item is named by its
+        SKU instead of its position:
+      </p>
+      <pre>
+        <code>{`~ $.order.id: 9001 -> "9001"
+~ $.order.status: "paid" -> "shipped"
++ $.order.items[?(@.sku=="C3")]: {"sku":"C3","qty":1}
+- $.order.coupon: null
++ $.order.tracking: "1Z999"`}</code>
+      </pre>
 
       <h2>Comparing JSON on the command line</h2>
       <p>

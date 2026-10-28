@@ -67,10 +67,17 @@ export const TOOLS: ToolMeta[] = [
     name: "JSON Diff",
     title: "JSON Diff – Compare Two JSON Documents Online",
     description:
-      "Compare two JSON documents and see every added, removed and changed value with its exact path. Key order is ignored; runs locally.",
+      "Compare two JSON documents and see every added, removed and changed value by path. Ignore array order, match items by ID or skip keys. Runs locally.",
     summary: "Compare two JSON documents and list every difference by path.",
     category: "JSON",
-    keywords: ["json diff", "compare json", "json compare", "json difference"],
+    keywords: [
+      "json diff",
+      "compare json",
+      "json compare",
+      "json difference",
+      "json compare ignore order",
+      "json diff ignore array order",
+    ],
   },
   {
     slug: "json-to-dart",
@@ -198,7 +205,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Why text diffs mislead for JSON, how key order, array order, null and type changes should be treated, and how to compare JSON with jq, Node.js and Python.",
     published: "2026-10-23",
-    updated: "2026-10-23",
+    updated: "2026-10-28",
     relatedTools: ["json-diff", "json-formatter"],
   },
   {

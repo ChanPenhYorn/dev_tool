@@ -130,7 +130,7 @@ They are ranked by demand evidence, competitive gap, effort and monetization fit
    - Test every example on a real Dart SDK.
    - Link to the formatter's repair feature and to tool #1.
    - Monetization: display ads; it also feeds traffic to #1.
-3. **JSON Diff "ignore array order" option, plus guide "How to monitor an API endpoint".** Effort **S–M**.
+3. **JSON Diff "ignore array order" option, plus guide "How to monitor an API endpoint".** Effort **S–M**. Diff options built 2026-10-28 (ignore order, match by key, ignore keys); the monitoring guide is not written yet.
    - Diff options: compare arrays as multisets, optionally match items by a key such as `id`, and an "ignore keys" list.
    - Explain in the docs that ignoring order is a policy choice.
    - The guide is the site's first natural affiliate page (section 8).

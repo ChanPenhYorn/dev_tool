@@ -14,7 +14,8 @@ export default function Page() {
         <p>
           Paste two JSON documents to list every added, removed and changed
           value with its path. Unlike a text diff, formatting and key order do
-          not matter.
+          not matter. Options let you ignore array order, match list items by an
+          ID, and skip noisy keys such as timestamps.
         </p>
       }
       privacy={
@@ -80,11 +81,11 @@ export default function Page() {
               are equal.
             </li>
             <li>
-              <strong>Arrays are compared by position.</strong> Element 0 is
-              compared with element 0, and so on. If an item is inserted at the
-              start of a list, every following position is reported as changed.
-              This matches how ordered lists behave in most APIs, but it is not
-              a set comparison.
+              <strong>By default, arrays are compared by position.</strong>{" "}
+              Element 0 is compared with element 0, and so on. If an item is
+              inserted at the start of a list, every following position is
+              reported as changed. Use the <strong>Arrays</strong> option below
+              when order does not matter.
             </li>
             <li>
               <strong>
@@ -100,6 +101,67 @@ export default function Page() {
               range may compare as equal after rounding.
             </li>
           </ul>
+
+          <h2>Comparison options</h2>
+          <p>
+            Whether array order matters is a decision about your data, not
+            something the JSON itself can tell you. Pick the mode that matches
+            how the API treats the list.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arrays: By position</td>
+                <td>
+                  The default. Use it when order is meaningful, such as sorted
+                  results, steps or coordinates.
+                </td>
+              </tr>
+              <tr>
+                <td>Arrays: Ignore order</td>
+                <td>
+                  Treats each array as an unordered collection.{" "}
+                  <code>[1, 2, 2]</code> and <code>[2, 1, 2]</code> are equal,
+                  but <code>[1, 2]</code> and <code>[1, 2, 2]</code> are not,
+                  because duplicates are counted. Only unmatched items are
+                  listed, so an item with one changed field appears as one
+                  removed and one added item.
+                </td>
+              </tr>
+              <tr>
+                <td>Arrays: Match by key</td>
+                <td>
+                  Pairs objects that have the same value for a key such as{" "}
+                  <code>id</code>, wherever they are in the list, then shows the
+                  field-level changes inside each pair. Paths use JSONPath
+                  filter syntax, for example{" "}
+                  <code>{`$.users[?(@.id==7)].email`}</code>. Items without the
+                  key, or with a repeated key value, are compared as in
+                  &quot;Ignore order&quot;. The number <code>7</code> and the
+                  string <code>&quot;7&quot;</code> are different keys.
+                </td>
+              </tr>
+              <tr>
+                <td>Ignore keys</td>
+                <td>
+                  A comma-separated list of key names, such as{" "}
+                  <code>updatedAt, requestId</code>, that are skipped at every
+                  depth. Use it for values that change on every request. Names
+                  are matched exactly and are case-sensitive.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Each option applies to every array in the document, including nested
+            ones.
+          </p>
 
           <h2>Typical uses</h2>
           <ul>

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { childPath, diffJson, preview, summarize } from "./jsonDiff";
+import {
+  childPath,
+  diffJson,
+  parseKeyList,
+  preview,
+  summarize,
+} from "./jsonDiff";
 
 describe("diffJson", () => {
   it("returns nothing for deeply equal values", () => {
@@ -98,5 +104,151 @@ describe("summarize / preview", () => {
 describe("number equality", () => {
   it("treats -0 and 0 as equal, as JSON does", () => {
     expect(diffJson([-0], [0])).toEqual([]);
+  });
+});
+
+describe("unordered arrays", () => {
+  const opts = { arrayMode: "unordered" } as const;
+
+  it("ignores the order of array items", () => {
+    expect(diffJson([1, 2, 3], [3, 1, 2], opts)).toEqual([]);
+    expect(
+      diffJson({ a: [{ x: 1 }, { y: 2 }] }, { a: [{ y: 2 }, { x: 1 }] }, opts),
+    ).toEqual([]);
+  });
+
+  it("ignores order inside nested arrays and object keys", () => {
+    expect(
+      diffJson([{ t: [1, 2], u: 0 }], [{ u: 0, t: [2, 1] }], opts),
+    ).toEqual([]);
+  });
+
+  it("counts duplicates as a multiset", () => {
+    expect(diffJson([1, 1, 2], [1, 2, 2], opts)).toEqual([
+      { kind: "removed", path: "$[1]", left: 1 },
+      { kind: "added", path: "$[2]", right: 2 },
+    ]);
+  });
+
+  it("reports an edited item as removed plus added", () => {
+    expect(
+      diffJson(["a", { id: 1, v: 1 }], [{ id: 1, v: 2 }, "a"], opts),
+    ).toEqual([
+      { kind: "removed", path: "$[1]", left: { id: 1, v: 1 } },
+      { kind: "added", path: "$[0]", right: { id: 1, v: 2 } },
+    ]);
+  });
+
+  it('still separates 1 from "1" and keeps -0 equal to 0', () => {
+    expect(diffJson([1], ["1"], opts)).toHaveLength(2);
+    expect(diffJson([-0], [0], opts)).toEqual([]);
+  });
+});
+
+describe("arrays matched by key", () => {
+  const opts = { arrayMode: "key", arrayKey: "id" } as const;
+
+  it("compares items with the same key regardless of position", () => {
+    const left = {
+      users: [
+        { id: 1, name: "Ada" },
+        { id: 2, name: "Bob" },
+      ],
+    };
+    const right = {
+      users: [
+        { id: 2, name: "Bob" },
+        { id: 1, name: "Ana" },
+      ],
+    };
+    expect(diffJson(left, right, opts)).toEqual([
+      {
+        kind: "changed",
+        path: "$.users[?(@.id==1)].name",
+        left: "Ada",
+        right: "Ana",
+      },
+    ]);
+  });
+
+  it("reports added and removed keys", () => {
+    expect(
+      diffJson([{ id: "a" }, { id: "b" }], [{ id: "b" }, { id: "c" }], opts),
+    ).toEqual([
+      { kind: "removed", path: '$[?(@.id=="a")]', left: { id: "a" } },
+      { kind: "added", path: '$[?(@.id=="c")]', right: { id: "c" } },
+    ]);
+  });
+
+  it('treats the number 1 and the string "1" as different keys', () => {
+    expect(diffJson([{ id: 1 }], [{ id: "1" }], opts)).toHaveLength(2);
+  });
+
+  it("falls back to unordered matching for items without the key", () => {
+    expect(diffJson([{ id: 1 }, "x", 5], [5, "x", { id: 1 }], opts)).toEqual(
+      [],
+    );
+    expect(diffJson([{ id: 1 }, "x"], [{ id: 1 }, "y"], opts)).toEqual([
+      { kind: "removed", path: "$[1]", left: "x" },
+      { kind: "added", path: "$[1]", right: "y" },
+    ]);
+  });
+
+  it("handles duplicate keys without losing items", () => {
+    const result = diffJson(
+      [
+        { id: 1, v: "a" },
+        { id: 1, v: "b" },
+      ],
+      [{ id: 1, v: "a" }],
+      opts,
+    );
+    expect(result).toEqual([
+      { kind: "removed", path: "$[1]", left: { id: 1, v: "b" } },
+    ]);
+  });
+
+  it("quotes keys that are not identifiers in paths", () => {
+    const o = { arrayMode: "key", arrayKey: "item id" } as const;
+    expect(
+      diffJson([{ "item id": 1, v: 1 }], [{ "item id": 1, v: 2 }], o),
+    ).toEqual([
+      { kind: "changed", path: '$[?(@["item id"]==1)].v', left: 1, right: 2 },
+    ]);
+  });
+
+  it("uses unordered matching when no key is given", () => {
+    expect(
+      diffJson([1, 2], [2, 1], { arrayMode: "key", arrayKey: "" }),
+    ).toEqual([]);
+  });
+});
+
+describe("ignored keys", () => {
+  it("skips the keys at any depth", () => {
+    const left = { updatedAt: 1, user: { updatedAt: 1, name: "Ada" } };
+    const right = { user: { updatedAt: 2, name: "Ada" }, requestId: "x" };
+    expect(
+      diffJson(left, right, { ignoreKeys: ["updatedAt", "requestId"] }),
+    ).toEqual([]);
+  });
+
+  it("applies when matching unordered array items", () => {
+    expect(
+      diffJson([{ id: 1, at: 1 }], [{ at: 2, id: 1 }], {
+        arrayMode: "unordered",
+        ignoreKeys: ["at"],
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe("parseKeyList", () => {
+  it("splits on commas and newlines and drops blanks", () => {
+    expect(parseKeyList(" updatedAt, requestId\n\n etag ,")).toEqual([
+      "updatedAt",
+      "requestId",
+      "etag",
+    ]);
   });
 });

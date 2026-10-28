@@ -346,6 +346,15 @@ jsonDecode('');
       <h2>Preventing these errors</h2>
       <ul>
         <li>
+          Dates arrive as strings or Unix numbers, never as{" "}
+          <code>DateTime</code>. See{" "}
+          <Link href="/guides/flutter-datetime-json/">
+            parse DateTime from JSON
+          </Link>{" "}
+          for <code>FormatException: Invalid date format</code> and timestamps
+          that land in 1970.
+        </li>
+        <li>
           Generate models from a real response rather than writing casts by
           hand. The <Link href="/tools/json-to-dart/">JSON to Dart</Link>{" "}
           generator builds typed lists, makes fields nullable when they are

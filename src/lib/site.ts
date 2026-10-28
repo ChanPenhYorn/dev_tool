@@ -284,6 +284,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
   },
   {
+    slug: "flutter-datetime-json",
+    title: "Parse DateTime from JSON in Flutter and Dart",
+    description:
+      "Parse API dates in Dart: ISO strings with and without offsets, FormatException: Invalid date format, Unix seconds vs milliseconds, and toIso8601String.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-to-dart", "timestamp-converter"],
+  },
+  {
     slug: "convert-local-time-to-utc",
     title: "Convert Local Time to UTC Without DST Bugs",
     description:

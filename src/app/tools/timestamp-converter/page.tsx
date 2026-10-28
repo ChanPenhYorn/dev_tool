@@ -138,6 +138,10 @@ date -u -d @1700000000`}</code>
             <Link href="/guides/unix-timestamps-explained/">
               Unix timestamps explained
             </Link>
+            . For Flutter and Dart, see{" "}
+            <Link href="/guides/flutter-datetime-json/">
+              parse DateTime from JSON
+            </Link>
             .
           </p>
         </>

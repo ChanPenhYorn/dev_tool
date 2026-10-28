@@ -196,7 +196,11 @@ dart run build_runner build`}</code>
             <li>
               Dates stay <code>String</code>; the tool does not guess{" "}
               <code>DateTime</code> or enums. Change them by hand if you want
-              them parsed.
+              them parsed; see{" "}
+              <Link href="/guides/flutter-datetime-json/">
+                parse DateTime from JSON
+              </Link>
+              .
             </li>
             <li>
               Two keys with the same structure in different places produce two

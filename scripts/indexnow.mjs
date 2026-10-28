@@ -1,0 +1,68 @@
+// Tells Bing (and other IndexNow engines) which pages changed in a deploy.
+//
+//   node scripts/indexnow.mjs snapshot   before deploying: save the live sitemap
+//   node scripts/indexnow.mjs submit     after deploying: submit URLs that are new
+//                                        or whose <lastmod> changed
+//
+// Only public page URLs are sent, never tool input. The key file is
+// public/<KEY>.txt; see https://www.indexnow.org/documentation.
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+
+const KEY = "33cc82077d3dc12abc1167b412b8dfcf";
+const SITE = "https://tool.yornchanpenh.com";
+const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
+
+/** Map of URL to lastmod ("" when absent). */
+function parseSitemap(xml) {
+  const entries = new Map();
+  for (const [, body] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = body.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (loc)
+      entries.set(loc, body.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "");
+  }
+  return entries;
+}
+
+async function snapshot() {
+  const res = await fetch(`${SITE}/sitemap.xml`);
+  const xml = res.ok ? await res.text() : "";
+  mkdirSync("node_modules/.cache/indexnow", { recursive: true });
+  writeFileSync(SNAPSHOT, xml);
+  console.log(`indexnow: saved live sitemap (${parseSitemap(xml).size} URLs)`);
+}
+
+async function submit() {
+  const before = existsSync(SNAPSHOT)
+    ? parseSitemap(readFileSync(SNAPSHOT, "utf8"))
+    : new Map();
+  const after = parseSitemap(readFileSync("out/sitemap.xml", "utf8"));
+  const changed = [...after]
+    .filter(([url, lastmod]) => before.get(url) !== lastmod)
+    .map(([url]) => url);
+  if (changed.length === 0) {
+    console.log("indexnow: no changed URLs");
+    return;
+  }
+  const res = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({
+      host: new URL(SITE).host,
+      key: KEY,
+      keyLocation: `${SITE}/${KEY}.txt`,
+      urlList: changed,
+    }),
+  });
+  // 200 and 202 mean accepted. A failed ping must not fail the deploy.
+  console.log(`indexnow: submitted ${changed.length} URLs, HTTP ${res.status}`);
+  for (const url of changed) console.log(`  ${url}`);
+}
+
+const mode = process.argv[2];
+try {
+  if (mode === "snapshot") await snapshot();
+  else if (mode === "submit") await submit();
+  else throw new Error("usage: node scripts/indexnow.mjs snapshot|submit");
+} catch (err) {
+  console.warn(`indexnow: skipped (${err.message})`);
+}

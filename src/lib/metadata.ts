@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { getTool, SITE_NAME } from "./site";
+import { getTool, SITE_NAME, SITE_TAGLINE } from "./site";
+
+/** Shared 1200×630 preview image for link previews (public/og.png). */
+export const OG_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: `${SITE_NAME} – ${SITE_TAGLINE}`,
+};
 
 /** Per-page metadata with a canonical URL and matching Open Graph fields. */
 export function pageMetadata({
@@ -25,6 +33,7 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: "website",
       locale: "en_US",
+      images: [OG_IMAGE],
     },
   };
 }

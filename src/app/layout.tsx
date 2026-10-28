@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AD_FRAME_ORIGIN, ADS_ENABLED, ADSENSE_PUBLISHER_ID } from "@/lib/ads";
+import { OG_IMAGE } from "@/lib/metadata";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -33,8 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   formatDetection: { telephone: false },
   // AdSense site-ownership check. A plain meta tag; loads no ad code.
   other: { "google-adsense-account": ADSENSE_PUBLISHER_ID },

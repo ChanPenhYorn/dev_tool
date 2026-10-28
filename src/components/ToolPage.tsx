@@ -24,30 +24,44 @@ export function ToolPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: absoluteUrl("/"),
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Tools",
-              item: absoluteUrl("/tools/"),
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: tool.name,
-              item: absoluteUrl(`/tools/${tool.slug}/`),
-            },
-          ],
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: tool.name,
+            url: absoluteUrl(`/tools/${tool.slug}/`),
+            description: tool.description,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Any",
+            browserRequirements: "Requires JavaScript",
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: absoluteUrl("/"),
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Tools",
+                item: absoluteUrl("/tools/"),
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: tool.name,
+                item: absoluteUrl(`/tools/${tool.slug}/`),
+              },
+            ],
+          },
+        ]}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-fg-muted">
         <ol className="flex flex-wrap items-center gap-1.5">

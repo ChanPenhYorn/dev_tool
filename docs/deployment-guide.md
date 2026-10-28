@@ -107,4 +107,4 @@ Added 2026-10-28. `npm run deploy` saves the live sitemap before uploading (`nod
 
 Sitemap `<lastmod>` for tools and fixed pages is the date of the last git commit touching that page's source (`src/app/sitemap.ts`); guides use `updated` from `GUIDES`. Commit before deploying, or changed pages keep their old date.
 
-Bing Webmaster Tools still needs the owner to sign in and import the site from Google Search Console (owner action, not done by the script).
+Bing Webmaster Tools: the owner signed up and imported the site from Google Search Console on 2026-10-28.

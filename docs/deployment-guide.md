@@ -105,6 +105,6 @@ Don't judge revenue potential until there are at least 60–90 days of Search Co
 
 Added 2026-10-28. `npm run deploy` saves the live sitemap before uploading (`node scripts/indexnow.mjs snapshot`) and afterwards submits every URL that is new or whose `<lastmod>` changed to `https://api.indexnow.org/indexnow` (`submit`). Only public page URLs are sent. The key is public by design and lives in `public/33cc82077d3dc12abc1167b412b8dfcf.txt`; the same value is in the script. A failed ping logs a warning and does not fail the deploy.
 
-Sitemap `<lastmod>` for tools and fixed pages is the date of the last git commit touching that page's source (`src/app/sitemap.ts`); guides use `updated` from `GUIDES`. Commit before deploying, or changed pages keep their old date.
+Sitemap `<lastmod>` for tools and fixed pages is the time of the last git commit touching that page's source (`src/app/sitemap.ts`); guides use `updated` from `GUIDES`. Commit before deploying, or changed pages keep their old date.
 
 Bing Webmaster Tools: the owner signed up and imported the site from Google Search Console on 2026-10-28.

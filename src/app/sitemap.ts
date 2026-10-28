@@ -5,7 +5,7 @@ import { absoluteUrl, GUIDES, PAYPAL_ENABLED, TOOLS } from "@/lib/site";
 export const dynamic = "force-static";
 
 /**
- * Date (YYYY-MM-DD) of the last commit that touched `paths`, read from git at
+ * Time (ISO 8601) of the last commit that touched `paths`, read from git at
  * build time. Returns undefined outside a git checkout, so the URL is listed
  * without a date instead of with an invented one.
  */
@@ -13,7 +13,7 @@ function lastCommitDate(...paths: string[]): string | undefined {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%cs", "--", ...paths],
+      ["log", "-1", "--format=%cI", "--", ...paths],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     ).trim();
     return out || undefined;

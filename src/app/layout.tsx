@@ -36,6 +36,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary" },
   formatDetection: { telephone: false },
+  // Full-screen when opened from an iOS home screen shortcut. The manifest
+  // (src/app/manifest.ts) covers Android and desktop installs.
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: "default",
+  },
   // AdSense site-ownership check. A plain meta tag; loads no ad code.
   other: { "google-adsense-account": ADSENSE_PUBLISHER_ID },
 };

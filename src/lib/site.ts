@@ -238,6 +238,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
+    slug: "how-to-monitor-an-api-endpoint",
+    title: "How to Monitor an API Endpoint (Free Options Compared)",
+    description:
+      "What to check beyond uptime, tested curl, jq and Node.js check scripts, and the free tiers of UptimeRobot, Better Stack, Checkly, Uptime Kuma and Healthchecks.io.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-formatter", "json-diff"],
+  },
+  {
     slug: "flutter-json-type-errors",
     title: "Flutter JSON Errors: '_Map<String, dynamic>' Is Not a Subtype",
     description:

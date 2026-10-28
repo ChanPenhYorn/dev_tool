@@ -98,7 +98,10 @@ export default function Page() {
               <strong>Numbers are compared by value.</strong> <code>1</code>,{" "}
               <code>1.0</code> and <code>1e0</code> are equal, because they
               parse to the same number. Integers beyond JavaScript&apos;s safe
-              range may compare as equal after rounding.
+              range (above 9,007,199,254,740,991) are rounded when parsed, so
+              two different IDs such as <code>9007199254740993</code> and{" "}
+              <code>9007199254740992</code> compare as equal. The tool shows a
+              warning when either input contains such a number.
             </li>
           </ul>
 

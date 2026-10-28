@@ -166,7 +166,7 @@ Cost key: **$0** means no money, only time. No item requires a paid API, subscri
 |---|---|---|
 | JSON → Dart generator (§6 #1) | $0 | Generated code passes `dart analyze` on 10+ sample payloads; at least 300 impressions for "json to dart" queries within 10 weeks of indexing |
 | JSON Diff ignore-order and ignore-keys options (§6 #3) | $0 | Unit tests for multiset and key matching; at least 150 impressions for "ignore order" queries within 8 weeks |
-| Large-integer warning in JSON Diff (§3 open item) | $0 | Warning shown when either side has unsafe integers |
+| ~~Large-integer warning in JSON Diff (§3 open item)~~ Done 2026-10-28 | $0 | Warning shown when either side has unsafe integers |
 
 ### D. Monetization (after B/C produce traffic)
 

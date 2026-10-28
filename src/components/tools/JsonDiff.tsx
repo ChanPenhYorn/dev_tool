@@ -6,7 +6,7 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from "react";
-import { parseJson } from "@/lib/tools/json";
+import { findUnsafeIntegers, parseJson } from "@/lib/tools/json";
 import {
   diffJson,
   parseKeyList,
@@ -75,7 +75,10 @@ export function JsonDiff() {
       arrayKey: arrayKey.trim(),
       ignoreKeys: parseKeyList(ignoreKeys),
     });
-    return { ok: true as const, entries, counts: summarize(entries) };
+    const unsafe = [
+      ...new Set([...findUnsafeIntegers(left), ...findUnsafeIntegers(right)]),
+    ];
+    return { ok: true as const, entries, counts: summarize(entries), unsafe };
   }, [left, right, arrayMode, arrayKey, ignoreKeys]);
   const ignoredCount = parseKeyList(ignoreKeys).length;
 
@@ -193,6 +196,17 @@ export function JsonDiff() {
               <ErrorLine side="Changed" error={state.rightError} />
             )}
           </div>
+        )}
+        {state?.ok && state.unsafe.length > 0 && (
+          <Alert tone="warning">
+            Large integers such as{" "}
+            <code className="font-mono">{state.unsafe[0]}</code> exceed
+            JavaScript&apos;s safe integer range and are rounded before
+            comparing (to{" "}
+            <code className="font-mono">{String(Number(state.unsafe[0]))}</code>
+            ). Two different values can therefore look equal. Compare such IDs
+            as strings.
+          </Alert>
         )}
         {state?.ok && state.entries.length === 0 && (
           <Alert tone="success">

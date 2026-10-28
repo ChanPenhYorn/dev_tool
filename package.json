@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
-    "deploy": "npx --yes wrangler@4 deploy --config ad-frame/wrangler.jsonc && NEXT_PUBLIC_SITE_URL=https://tool.yornchanpenh.com NEXT_PUBLIC_ADS_ENABLED=${NEXT_PUBLIC_ADS_ENABLED:-true} NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.yornchanpenh.com next build && npx --yes wrangler@4 deploy"
+    "deploy": "npx --yes wrangler@4 deploy --config ad-frame/wrangler.jsonc && NEXT_PUBLIC_SITE_URL=https://tool.yornchanpenh.com NEXT_PUBLIC_CONTACT_EMAIL=contact@yornchanpenh.com NEXT_PUBLIC_ADS_ENABLED=${NEXT_PUBLIC_ADS_ENABLED:-true} NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.yornchanpenh.com next build && npx --yes wrangler@4 deploy"
   },
   "dependencies": {
     "jsonrepair": "^3.15.0",

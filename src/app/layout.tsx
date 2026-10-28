@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AD_FRAME_ORIGIN, ADS_ENABLED, ADSENSE_PUBLISHER_ID } from "@/lib/ads";
+import { OG_IMAGE } from "@/lib/metadata";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -33,8 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
   formatDetection: { telephone: false },
   // Full-screen when opened from an iOS home screen shortcut. The manifest
   // (src/app/manifest.ts) covers Android and desktop installs.

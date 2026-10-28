@@ -153,6 +153,31 @@ describe("generateDart", () => {
     expect(out).toContain("=> _$UserProfileToJson(this);");
   });
 
+  it("emits freezed 3 classes", () => {
+    const out = code('{"first_name":"a","id":1,"tags":["x"],"note":null}', {
+      style: "freezed",
+      rootName: "UserProfile",
+    });
+    expect(out).toContain(
+      "import 'package:freezed_annotation/freezed_annotation.dart';",
+    );
+    expect(out).toContain(
+      "part 'user_profile.freezed.dart';\npart 'user_profile.g.dart';",
+    );
+    expect(out).toContain(
+      "@freezed\nabstract class UserProfile with _$UserProfile {",
+    );
+    expect(out).toContain(
+      "    @JsonKey(name: 'first_name') required String firstName,",
+    );
+    expect(out).toContain("    required int id,");
+    expect(out).toContain("    required List<String> tags,");
+    expect(out).toContain("    dynamic note,");
+    expect(out).toContain("  }) = _UserProfile;");
+    expect(out).toContain("_$UserProfileFromJson(json);");
+    expect(out).not.toContain("toJson");
+  });
+
   it("counts generated classes", () => {
     expect(generateDart('{"a":{"b":{"c":1}}}', PLAIN)).toMatchObject({
       ok: true,

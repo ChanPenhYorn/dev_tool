@@ -94,6 +94,7 @@ export function JsonToDart() {
           options={[
             { value: "plain", label: "Plain Dart" },
             { value: "json_serializable", label: "json_serializable" },
+            { value: "freezed", label: "freezed" },
           ]}
         />
         <label className="flex items-center gap-2 text-sm">
@@ -214,6 +215,8 @@ export function JsonToDart() {
             {result.classCount === 1 ? "class" : "classes"}.
             {style === "json_serializable" &&
               " Run dart run build_runner build to create the .g.dart file."}
+            {style === "freezed" &&
+              " Run dart run build_runner build to create the .freezed.dart and .g.dart files."}
           </Alert>
         )}
       </div>

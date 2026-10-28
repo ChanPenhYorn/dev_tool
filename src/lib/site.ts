@@ -84,7 +84,7 @@ export const TOOLS: ToolMeta[] = [
     name: "JSON to Dart",
     title: "JSON to Dart – Null-Safe Flutter Model Generator",
     description:
-      "Generate null-safe Dart model classes with fromJson and toJson from a JSON response, as plain Dart or json_serializable. Runs in your browser.",
+      "Generate null-safe Dart model classes with fromJson and toJson from a JSON response, as plain Dart, json_serializable or freezed. Runs in your browser.",
     summary:
       "Turn a JSON response into null-safe Dart classes for Flutter apps.",
     category: "JSON",
@@ -95,6 +95,8 @@ export const TOOLS: ToolMeta[] = [
       "dart model generator",
       "json_serializable",
       "null safety",
+      "json to dart freezed",
+      "freezed json generator",
     ],
   },
   {

@@ -5,7 +5,7 @@
 // Dart's jsonDecode keeps it. Callers validate the input with parseJson first;
 // the scanner here assumes well-formed JSON.
 
-export type DartStyle = "plain" | "json_serializable";
+export type DartStyle = "plain" | "json_serializable" | "freezed";
 
 export interface DartOptions {
   rootName: string;
@@ -396,20 +396,32 @@ export function generateDart(text: string, options: DartOptions): DartResult {
     return shape.nullable ? `${base}?` : base;
   };
 
-  const out =
+  const out = classes.map((c) =>
     options.style === "plain"
-      ? classes.map((c) => plainClass(c, typeOf, classOf))
-      : classes.map((c) => serializableClass(c, typeOf));
+      ? plainClass(c, typeOf, classOf)
+      : options.style === "freezed"
+        ? freezedClass(c, typeOf)
+        : serializableClass(c, typeOf),
+  );
 
+  const file = snakeCase(classes[0].name);
   const header =
     options.style === "plain"
       ? []
-      : [
-          "import 'package:json_annotation/json_annotation.dart';",
-          "",
-          `part '${snakeCase(classes[0].name)}.g.dart';`,
-          "",
-        ];
+      : options.style === "freezed"
+        ? [
+            "import 'package:freezed_annotation/freezed_annotation.dart';",
+            "",
+            `part '${file}.freezed.dart';`,
+            `part '${file}.g.dart';`,
+            "",
+          ]
+        : [
+            "import 'package:json_annotation/json_annotation.dart';",
+            "",
+            `part '${file}.g.dart';`,
+            "",
+          ];
   return {
     ok: true,
     code: [...header, out.join("\n\n")].join("\n") + "\n",
@@ -518,4 +530,26 @@ function serializableClass(c: DartClass, typeOf: (s: Shape) => string): string {
     "}",
   );
   return lines.join("\n");
+}
+
+/** freezed 3+ syntax: an abstract class mixing in the generated _$Name. */
+function freezedClass(c: DartClass, typeOf: (s: Shape) => string): string {
+  const params = c.fields.map((f) => {
+    const key = f.name !== f.key ? `@JsonKey(name: ${dartString(f.key)}) ` : "";
+    const req = f.shape.nullable ? "" : "required ";
+    return `    ${key}${req}${typeOf(f.shape)} ${f.name},`;
+  });
+  return [
+    "@freezed",
+    `abstract class ${c.name} with _$${c.name} {`,
+    // Nested models are written with their own toJson, as in json_serializable mode.
+    "  @JsonSerializable(explicitToJson: true)",
+    `  const factory ${c.name}({`,
+    ...params,
+    `  }) = _${c.name};`,
+    "",
+    `  factory ${c.name}.fromJson(Map<String, dynamic> json) =>`,
+    `      _$${c.name}FromJson(json);`,
+    "}",
+  ].join("\n");
 }

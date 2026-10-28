@@ -15,7 +15,7 @@ export default function Page() {
           Paste a JSON response to get null-safe Dart model classes with{" "}
           <code>fromJson</code> and <code>toJson</code>, ready for a Flutter
           app. Choose plain Dart with no dependencies, or annotated classes for{" "}
-          <code>json_serializable</code>.
+          <code>json_serializable</code> or <code>freezed</code>.
         </p>
       }
       privacy={
@@ -163,6 +163,27 @@ dart run build_runner build`}</code>
             <code>explicitToJson: true</code>, so nested objects are converted
             to maps by <code>toJson</code>.
           </p>
+          <p>
+            The <code>freezed</code> style produces immutable classes with{" "}
+            <code>copyWith</code>, value equality and JSON support, in the{" "}
+            <code>abstract class … with _$Name</code> syntax that freezed 3 and
+            later require. Add these packages and run the same generator:
+          </p>
+          <pre>
+            <code>{`dart pub add freezed_annotation json_annotation dev:freezed dev:json_serializable dev:build_runner
+dart run build_runner build`}</code>
+          </pre>
+          <p>
+            The <code>@JsonSerializable(explicitToJson: true)</code> annotation
+            on each factory triggers the analyzer warning{" "}
+            <code>invalid_annotation_target</code>. The freezed documentation
+            recommends turning it off in <code>analysis_options.yaml</code>:
+          </p>
+          <pre>
+            <code>{`analyzer:
+  errors:
+    invalid_annotation_target: ignore`}</code>
+          </pre>
 
           <h2>Limitations</h2>
           <ul>
@@ -181,14 +202,13 @@ dart run build_runner build`}</code>
               Two keys with the same structure in different places produce two
               classes. Merge them by hand if they are the same model.
             </li>
-            <li>
-              <code>freezed</code> output is not offered yet.
-            </li>
           </ul>
           <p>
             The generated code was checked with <code>dart analyze</code>{" "}
             (recommended lints) and a decode-and-encode round trip on Dart
-            3.13.5 for a set of test payloads, in both styles.
+            3.13.5 for a set of test payloads, in all styles. The freezed output
+            was checked with freezed 4.0.3, json_serializable 6.15.2 and
+            build_runner 2.17.1 (2026-10-28).
           </p>
 
           <h2>Pasting a Flutter log</h2>

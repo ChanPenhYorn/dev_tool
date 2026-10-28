@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, GUIDES, TOOLS } from "@/lib/site";
+import { absoluteUrl, GUIDES, PAYPAL_ENABLED, TOOLS } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides/",
     "/about/",
     "/contact/",
+    ...(PAYPAL_ENABLED ? ["/support/"] : []),
     "/privacy/",
     "/terms/",
   ];

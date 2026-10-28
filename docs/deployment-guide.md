@@ -23,6 +23,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build   # outputs ./out
 
 - `NEXT_PUBLIC_SITE_URL` is **required for production**. It sets canonical URLs, Open Graph URLs, the sitemap and `robots.txt`. Without it they point to `https://example.com`.
 - `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`.
+- `NEXT_PUBLIC_PAYPAL_URL` (optional) turns on `/support/`: it must be the full support link, e.g. `https://paypal.me/yourname` or a `https://www.paypal.com/donate?...` button URL. While unset, the page says contributions are closed and no Support link appears in the footer or sitemap.
 - To opt out of Next.js build telemetry: `npx next telemetry disable`.
 - Preview locally: `npm start` (serves `out/` with `serve`).
 

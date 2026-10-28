@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
 import { ADS_ENABLED } from "@/lib/ads";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE_NAME } from "@/lib/site";
+import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -11,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <ProsePage title="Privacy Policy" updated="2026-10-23">
+    <ProsePage title="Privacy Policy" updated="2026-10-28">
       <h2>Summary</h2>
       <ul>
         <li>
@@ -143,6 +144,32 @@ export default function Page() {
         earn a commission if you buy a product after following the link, at no
         extra cost to you. Such links will be disclosed where they appear.
       </p>
+
+      <h2>Contributions</h2>
+      {PAYPAL_ENABLED ? (
+        <>
+          <p>
+            The <Link href="/support/">support page</Link> links to PayPal for
+            voluntary contributions. Following that link leaves this site and
+            the payment is handled entirely by PayPal, which receives your
+            payment and account details. This site does not see or store card or
+            bank numbers, and it receives no information about you beyond what
+            PayPal includes in the payment notification (typically a name, an
+            email address and the amount).
+          </p>
+          <p>
+            PayPal sets its own cookies and collects data under its{" "}
+            <a href="https://www.paypal.com/privacy">privacy policy</a>. Nothing
+            on this site loads a PayPal script, cookie or pixel.
+          </p>
+        </>
+      ) : (
+        <p>
+          The site does not currently accept contributions. If that changes,
+          this page will describe how payments are handled before any link goes
+          live.
+        </p>
+      )}
 
       <h2>Children</h2>
       <p>

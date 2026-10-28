@@ -1,12 +1,19 @@
 import Link from "next/link";
 import { Wrench } from "lucide-react";
-import { SITE_NAME } from "@/lib/site";
+import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
+/** `mobileHidden` drops the item from the bar on narrow screens to keep it on
+ * one line; every hidden page is still linked from the footer. */
 const NAV = [
-  { href: "/tools/", label: "Tools" },
-  { href: "/guides/", label: "Guides" },
-  { href: "/about/", label: "About" },
+  { href: "/tools/", label: "Tools", mobileHidden: false },
+  { href: "/guides/", label: "Guides", mobileHidden: false },
+  // With a fourth item the bar no longer fits a phone, so About moves to the
+  // footer there. Support is the newer, less essential link, so it stays.
+  { href: "/about/", label: "About", mobileHidden: PAYPAL_ENABLED },
+  ...(PAYPAL_ENABLED
+    ? [{ href: "/support/", label: "Support", mobileHidden: false }]
+    : []),
 ];
 
 export function SiteHeader() {
@@ -20,7 +27,11 @@ export function SiteHeader() {
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-fg">
             <Wrench className="h-4 w-4" aria-hidden />
           </span>
-          <span>{SITE_NAME}</span>
+          {/* With Support in the bar, phones get the mark only so all four
+              items fit on one line. */}
+          <span className={PAYPAL_ENABLED ? "hidden sm:inline" : undefined}>
+            {SITE_NAME}
+          </span>
         </Link>
         <nav
           aria-label="Main"
@@ -30,7 +41,9 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-2.5 py-1.5 text-fg-muted hover:bg-bg-subtle hover:text-fg sm:px-3"
+              className={`rounded-md px-2 py-1.5 text-fg-muted hover:bg-bg-subtle hover:text-fg sm:px-3 ${
+                item.mobileHidden ? "hidden sm:inline-flex" : ""
+              }`}
             >
               {item.label}
             </Link>

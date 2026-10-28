@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE_NAME } from "@/lib/site";
+import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -45,6 +45,12 @@ export default function Page() {
         placements will be disclosed and kept away from tool input and output.
         See the <Link href="/privacy/">privacy policy</Link> for details.
       </p>
+      {PAYPAL_ENABLED && (
+        <p>
+          Running the site is also supported by voluntary contributions. If you
+          would like to say thanks, see <Link href="/support/">support</Link>.
+        </p>
+      )}
       <h2>Feedback</h2>
       <p>
         Found a bug or an incorrect explanation? Please{" "}

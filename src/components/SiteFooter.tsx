@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GUIDES, SITE_NAME, TOOLS } from "@/lib/site";
+import { GUIDES, PAYPAL_ENABLED, SITE_NAME, TOOLS } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -24,6 +24,9 @@ export function SiteFooter() {
           items={[
             { href: "/guides/", label: `Guides (${GUIDES.length})` },
             { href: "/about/", label: "About" },
+            ...(PAYPAL_ENABLED
+              ? [{ href: "/support/", label: "Support" }]
+              : []),
             { href: "/contact/", label: "Contact" },
             { href: "/privacy/", label: "Privacy" },
             { href: "/terms/", label: "Terms" },

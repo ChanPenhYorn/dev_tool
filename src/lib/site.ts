@@ -18,6 +18,14 @@ export const SITE_DESCRIPTION =
 /** Optional public contact address. Leave empty until one exists. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
+/**
+ * Optional PayPal support link, for example `https://paypal.me/yourname` or a
+ * `https://www.paypal.com/donate?...` button URL. Leave empty until an account
+ * exists; `/support/` then explains that contributions are not open yet.
+ */
+export const PAYPAL_URL = (process.env.NEXT_PUBLIC_PAYPAL_URL ?? "").trim();
+export const PAYPAL_ENABLED = PAYPAL_URL.length > 0;
+
 export type ToolCategory = "JSON" | "Text" | "Encoding" | "Auth" | "Time";
 
 export interface ToolMeta {

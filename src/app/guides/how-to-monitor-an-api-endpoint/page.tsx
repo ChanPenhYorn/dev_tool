@@ -286,8 +286,12 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
         </tbody>
       </table>
       <p>
-        This site itself is monitored with UptimeRobot&apos;s free plan: two
-        HTTP monitors, plus a keyword monitor that alerts when the{" "}
+        This site itself is monitored with{" "}
+        <a href="https://uptimerobot.com/?red=chanpe" rel="sponsored noopener">
+          UptimeRobot
+        </a>{" "}
+        (affiliate link, see the disclosure below) on the free plan: two HTTP
+        monitors, plus a keyword monitor that alerts when the{" "}
         <Link href="/tools/json-formatter/">JSON formatter</Link> page stops
         containing the text &quot;JSON Formatter&quot;. That catches a broken
         deploy that still returns <code>200 OK</code>. The results are on a{" "}
@@ -297,8 +301,12 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
         .
       </p>
       <p>
-        This site has no affiliate or sponsorship relationship with any of these
-        services.
+        <strong>Disclosure:</strong> the UptimeRobot link in the paragraph above
+        is an affiliate link. If you buy a paid plan after following it, this
+        site earns a commission, at no extra cost to you. It did not change the
+        comparison: every figure in the table comes from the vendors&apos; own
+        pages, and this site has no affiliate or sponsorship relationship with
+        the other services listed.
       </p>
 
       <h2>Choosing</h2>

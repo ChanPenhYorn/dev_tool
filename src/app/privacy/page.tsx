@@ -146,9 +146,16 @@ export default function Page() {
 
       <h2>Affiliate links</h2>
       <p>
-        Some guides may in future contain affiliate links, meaning the site may
-        earn a commission if you buy a product after following the link, at no
-        extra cost to you. Such links will be disclosed where they appear.
+        Some guides contain affiliate links, currently one link to UptimeRobot
+        in{" "}
+        <Link href="/guides/how-to-monitor-an-api-endpoint/">
+          How to Monitor an API Endpoint for Free
+        </Link>
+        . If you buy a product after following such a link, the site may earn a
+        commission, at no extra cost to you. Each link is disclosed where it
+        appears. This site loads no affiliate scripts or tracking pixels; the
+        merchant&apos;s own site may set cookies to record the referral after
+        you follow the link.
       </p>
 
       <h2>Contributions</h2>

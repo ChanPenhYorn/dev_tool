@@ -41,10 +41,10 @@ export default function Page() {
       </ul>
       <h2>Funding</h2>
       <p>
-        The site may in future show clearly labelled advertising or recommend
-        relevant products through affiliate links to cover its costs. Any such
-        placements will be disclosed and kept away from tool input and output.
-        See the <Link href="/privacy/">privacy policy</Link> for details.
+        The site may show clearly labelled advertising, and some guides
+        recommend relevant products through disclosed affiliate links, to cover
+        its costs. These are always kept away from tool input and output. See
+        the <Link href="/privacy/">privacy policy</Link> for details.
       </p>
       {PAYPAL_ENABLED && (
         <p>

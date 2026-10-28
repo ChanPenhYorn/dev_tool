@@ -79,3 +79,10 @@ Abbreviations: **V** = verified on the official page cited; **U** = unconfirmed.
 - [ ] Have at least one genuinely useful guide where the product is relevant before applying.
 - [ ] Only recommend products the author has actually used or tested. Say so honestly in the article.
 - [ ] Record each program's terms URL and the date read in this file after applying.
+
+## Live affiliate links
+
+| Program | Status | Link | Placement |
+|---|---|---|---|
+| UptimeRobot (via Reditus) | Owner applied 2026-10-28; link `https://uptimerobot.com/?red=chanpe` | Live from 2026-10-28 | One link in `/guides/how-to-monitor-an-api-endpoint/`, `rel="sponsored noopener"`, inline "affiliate link" label and a disclosure paragraph in the same section. Listed on `/privacy/`. The owner uses UptimeRobot for this site (two HTTP monitors, one keyword monitor, public status page). |
+

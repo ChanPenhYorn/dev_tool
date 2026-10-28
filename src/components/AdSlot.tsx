@@ -14,6 +14,8 @@ import {
   type AdPlacement,
   type AdUnitName,
 } from "@/lib/ads";
+import { isOwnerBrowser } from "@/lib/owner";
+import { safeLocalStorage } from "./Analytics";
 
 /**
  * A labelled ad unit. Banner placements show a 728x90 unit on wide screens and
@@ -51,8 +53,14 @@ function AdFrame({ placement }: { placement: AdPlacement }) {
   const [status, setStatus] = useState<"loaded" | "failed" | null>(null);
 
   useEffect(() => {
+    // An excluded browser (/exclude/) loads no ads, so the owner never adds
+    // impressions or clicks to their own account.
+    if (isOwnerBrowser(safeLocalStorage())) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- storage and origin are known only in the browser
+      setUnit("none");
+      return;
+    }
     if (!isSeparateAdOrigin(AD_FRAME_ORIGIN, location.origin)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- origin is known only in the browser
       setStatus("failed");
       return;
     }

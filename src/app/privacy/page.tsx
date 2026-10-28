@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
 import { ADS_ENABLED } from "@/lib/ads";
 import { pageMetadata } from "@/lib/metadata";
+import { ANALYTICS_TOKEN } from "@/lib/owner";
 import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -61,6 +62,11 @@ export default function Page() {
         never leaves your device and you can clear it at any time through your
         browser settings.
       </p>
+      <p>
+        If you use the <Link href="/exclude/">exclude page</Link>, the key{" "}
+        <code>devpenh-owner</code> is saved the same way. While it is set, this
+        site loads no ads and no analytics script in that browser.
+      </p>
 
       <h2>Hosting and server logs</h2>
       <p>
@@ -84,13 +90,15 @@ export default function Page() {
         <a href="https://developers.cloudflare.com/web-analytics/about/">
           Cloudflare Web Analytics
         </a>{" "}
-        enabled for this domain. For visitors outside the European Union,
-        Cloudflare adds a measurement script from{" "}
-        <code>static.cloudflareinsights.com</code> to pages. It reports
-        page-load timings along with the page address and referrer, your
-        country, and your device type, browser and operating system. Cloudflare
-        states that Web Analytics &quot;does not collect or use your
-        visitors&apos; personal data&quot;.
+        enabled for this domain.{" "}
+        {ANALYTICS_TOKEN
+          ? "Pages load a measurement script from "
+          : "For visitors outside the European Union, Cloudflare adds a measurement script from "}
+        <code>static.cloudflareinsights.com</code>
+        {ANALYTICS_TOKEN ? "" : " to pages"}. It reports page-load timings along
+        with the page address and referrer, your country, and your device type,
+        browser and operating system. Cloudflare states that Web Analytics
+        &quot;does not collect or use your visitors&apos; personal data&quot;.
       </p>
       <p>
         The script runs on this site&apos;s pages and reports only the data

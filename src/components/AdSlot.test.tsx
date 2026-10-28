@@ -94,6 +94,17 @@ describe("AdSlot", () => {
     expect(screen.queryByTitle("Advertisement")).toBeNull();
   });
 
+  it("loads no ad in a browser excluded on /exclude/", async () => {
+    localStorage.setItem("devpenh-owner", "1");
+    try {
+      await renderSlot();
+      expect(screen.queryByTitle("Advertisement")).toBeNull();
+      expect(screen.queryByText("From DevPenh")).toBeNull();
+    } finally {
+      localStorage.removeItem("devpenh-owner");
+    }
+  });
+
   it("renders nothing when ads are disabled for the build", async () => {
     vi.resetModules();
     vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "false");

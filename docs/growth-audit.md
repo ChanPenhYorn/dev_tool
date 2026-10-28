@@ -125,7 +125,7 @@ They are ranked by demand evidence, competitive gap, effort and monetization fit
    - Run `dart analyze` on generated samples before publishing.
    - Builds on the existing Flutter log-repair feature: paste a log, repair it, generate models.
    - Monetization: display ads; no natural affiliate.
-2. **Guide: "Flutter JSON errors: `_Map<String, dynamic>` is not a subtype…"** Effort **S**.
+2. **Guide: "Flutter JSON errors: `_Map<String, dynamic>` is not a subtype…"** Effort **S**. Written 2026-10-28 at `/guides/flutter-json-errors/`; every error message and fix was run on Dart 3.13.5 and the fixes pass `dart analyze` (recommended lints).
    - Cover Map vs List, `List<dynamic>` casts, `FormatException` and `int`/`double` errors.
    - Test every example on a real Dart SDK.
    - Link to the formatter's repair feature and to tool #1.

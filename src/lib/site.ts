@@ -203,6 +203,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
+    slug: "flutter-json-errors",
+    title: `Flutter JSON Errors: "is not a subtype" and FormatException`,
+    description:
+      "Fix Dart and Flutter JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null is not a subtype of String, and FormatException.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-to-dart", "json-formatter"],
+  },
+  {
     slug: "unix-timestamps-explained",
     title: "Unix Timestamps Explained: Seconds, Milliseconds and Time Zones",
     description:

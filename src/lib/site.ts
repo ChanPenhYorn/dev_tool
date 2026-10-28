@@ -201,6 +201,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
+    slug: "format-validate-json",
+    title: "How to Format and Validate JSON (Browser, jq, Python, Node.js)",
+    description:
+      "Formatting vs validation, indentation and minifying, sorting keys, how formatters can change numbers, and tested commands to validate JSON in the terminal, code and CI.",
+    published: "2026-10-28",
+    updated: "2026-10-28",
+    relatedTools: ["json-formatter", "json-diff"],
+  },
+  {
     slug: "common-json-errors",
     title: "Common JSON Syntax Errors and How to Fix Them",
     description:

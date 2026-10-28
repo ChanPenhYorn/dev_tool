@@ -100,3 +100,127 @@ describe("number equality", () => {
     expect(diffJson([-0], [0])).toEqual([]);
   });
 });
+
+describe("ignoreKeys", () => {
+  it("skips the named keys at every depth", () => {
+    const left = { updatedAt: 1, user: { name: "Ada", updatedAt: 2 } };
+    const right = { updatedAt: 3, user: { name: "Bo" } };
+    expect(diffJson(left, right, { ignoreKeys: ["updatedAt"] })).toEqual([
+      { kind: "changed", path: "$.user.name", left: "Ada", right: "Bo" },
+    ]);
+  });
+});
+
+describe("unordered arrays", () => {
+  const unordered = { arrays: "unordered" } as const;
+
+  it("ignores order, including inside nested arrays", () => {
+    expect(diffJson([1, 2, 3], [3, 1, 2], unordered)).toEqual([]);
+    expect(
+      diffJson([{ a: [1, 2], b: 1 }], [{ b: 1, a: [2, 1] }], unordered),
+    ).toEqual([]);
+  });
+
+  it("counts duplicates and reports leftovers at their own index", () => {
+    expect(diffJson([1, 1, 2], [2, 1, 2], unordered)).toEqual([
+      { kind: "removed", path: "$[1]", left: 1 },
+      { kind: "added", path: "$[2]", right: 2 },
+    ]);
+  });
+
+  it("does not equate values of different types", () => {
+    expect(diffJson(["1"], [1], unordered)).toEqual([
+      { kind: "removed", path: "$[0]", left: "1" },
+      { kind: "added", path: "$[0]", right: 1 },
+    ]);
+  });
+
+  it("applies ignoreKeys when matching items", () => {
+    expect(
+      diffJson([{ id: 1, at: 1 }], [{ id: 1, at: 2 }], {
+        ...unordered,
+        ignoreKeys: ["at"],
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe("arrays matched by key", () => {
+  const byId = { arrays: "key", matchKey: "id" } as const;
+
+  it("pairs reordered items and reports changes with a filter path", () => {
+    const left = {
+      users: [
+        { id: 1, name: "Ada" },
+        { id: 2, name: "Bo" },
+      ],
+    };
+    const right = {
+      users: [
+        { id: 2, name: "Bob" },
+        { id: 1, name: "Ada" },
+      ],
+    };
+    expect(diffJson(left, right, byId)).toEqual([
+      {
+        kind: "changed",
+        path: "$.users[?@.id==2].name",
+        left: "Bo",
+        right: "Bob",
+      },
+    ]);
+  });
+
+  it("reports added and removed items by key, quoting string keys", () => {
+    expect(diffJson([{ id: "a" }], [{ id: "b" }], byId)).toEqual([
+      { kind: "removed", path: '$[?@.id=="a"]', left: { id: "a" } },
+      { kind: "added", path: '$[?@.id=="b"]', right: { id: "b" } },
+    ]);
+  });
+
+  it('keeps 2 and "2" apart', () => {
+    expect(diffJson([{ id: 2 }], [{ id: "2" }], byId)).toHaveLength(2);
+  });
+
+  it("quotes a key name that is not an identifier", () => {
+    expect(
+      diffJson([{ "user id": 1, n: 1 }], [{ "user id": 1, n: 2 }], {
+        arrays: "key",
+        matchKey: "user id",
+      }),
+    ).toEqual([
+      { kind: "changed", path: '$[?@["user id"]==1].n', left: 1, right: 2 },
+    ]);
+  });
+
+  it("pairs repeated key values in order", () => {
+    expect(
+      diffJson(
+        [
+          { id: 1, v: "a" },
+          { id: 1, v: "b" },
+        ],
+        [
+          { id: 1, v: "a" },
+          { id: 1, v: "c" },
+        ],
+        byId,
+      ),
+    ).toEqual([
+      { kind: "changed", path: "$[?@.id==1].v", left: "b", right: "c" },
+    ]);
+  });
+
+  it("compares items without a scalar key by position", () => {
+    expect(diffJson(["x", "y"], ["x", "z"], byId)).toEqual([
+      { kind: "changed", path: "$[1]", left: "y", right: "z" },
+    ]);
+    expect(
+      diffJson(
+        [{ id: null, a: 1 }, { id: 1 }],
+        [{ id: 1 }, { id: null, a: 2 }],
+        byId,
+      ),
+    ).toEqual([{ kind: "changed", path: "$[0].a", left: 1, right: 2 }]);
+  });
+});

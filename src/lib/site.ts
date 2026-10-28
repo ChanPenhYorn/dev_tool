@@ -57,12 +57,19 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "json-diff",
     name: "JSON Diff",
-    title: "JSON Diff – Compare Two JSON Documents Online",
+    title: "JSON Diff – Compare JSON, Ignore Array Order or Keys",
     description:
-      "Compare two JSON documents and see every added, removed and changed value with its exact path. Key order is ignored; runs locally.",
+      "Compare two JSON documents and see every added, removed and changed value by path. Ignore array order, match items by id or skip keys. Runs locally.",
     summary: "Compare two JSON documents and list every difference by path.",
     category: "JSON",
-    keywords: ["json diff", "compare json", "json compare", "json difference"],
+    keywords: [
+      "json diff",
+      "compare json",
+      "json compare",
+      "json difference",
+      "json compare ignore order",
+      "compare json ignore array order",
+    ],
   },
   {
     slug: "json-to-dart",

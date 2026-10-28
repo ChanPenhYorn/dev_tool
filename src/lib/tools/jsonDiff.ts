@@ -1,5 +1,7 @@
-// Structural JSON diff. Arrays are compared index by index, which matches
-// how most APIs treat ordered lists; reordering shows up as changes.
+// Structural JSON diff. By default arrays are compared index by index, which
+// matches how most APIs treat ordered lists; reordering shows up as changes.
+// Options can pair array items regardless of order, or by an ID field, and
+// skip keys such as timestamps.
 
 export type DiffKind = "added" | "removed" | "changed" | "type-changed";
 
@@ -9,6 +11,29 @@ export interface DiffEntry {
   path: string;
   left?: unknown;
   right?: unknown;
+}
+
+/** How array items are paired before they are compared. */
+export type ArrayMode = "index" | "unordered" | "key";
+
+export interface DiffOptions {
+  /**
+   * "index" compares items at the same position. "unordered" treats arrays as
+   * multisets: equal items match wherever they are, and the rest are reported
+   * as removed or added. "key" pairs object items by the value of `matchKey`.
+   */
+  arrays?: ArrayMode;
+  /** Object key that pairs array items in "key" mode. Defaults to "id". */
+  matchKey?: string;
+  /** Object keys skipped at every depth, such as timestamps or request IDs. */
+  ignoreKeys?: readonly string[];
+}
+
+interface Context {
+  arrays: ArrayMode;
+  matchKey: string;
+  ignore: Set<string>;
+  out: DiffEntry[];
 }
 
 export type JsonType =
@@ -29,13 +54,23 @@ export function childPath(parent: string, key: string | number): string {
     : `${parent}[${JSON.stringify(key)}]`;
 }
 
-export function diffJson(left: unknown, right: unknown): DiffEntry[] {
-  const out: DiffEntry[] = [];
-  walk(left, right, "$", out);
-  return out;
+export function diffJson(
+  left: unknown,
+  right: unknown,
+  options: DiffOptions = {},
+): DiffEntry[] {
+  const ctx: Context = {
+    arrays: options.arrays ?? "index",
+    matchKey: options.matchKey ?? "id",
+    ignore: new Set(options.ignoreKeys),
+    out: [],
+  };
+  walk(left, right, "$", ctx);
+  return ctx.out;
 }
 
-function walk(a: unknown, b: unknown, path: string, out: DiffEntry[]) {
+function walk(a: unknown, b: unknown, path: string, ctx: Context) {
+  const { out } = ctx;
   const ta = jsonType(a);
   const tb = jsonType(b);
 
@@ -47,14 +82,17 @@ function walk(a: unknown, b: unknown, path: string, out: DiffEntry[]) {
   if (ta === "array") {
     const xs = a as unknown[];
     const ys = b as unknown[];
-    const shared = Math.min(xs.length, ys.length);
-    for (let i = 0; i < shared; i++)
-      walk(xs[i], ys[i], childPath(path, i), out);
-    for (let i = shared; i < xs.length; i++) {
-      out.push({ kind: "removed", path: childPath(path, i), left: xs[i] });
-    }
-    for (let i = shared; i < ys.length; i++) {
-      out.push({ kind: "added", path: childPath(path, i), right: ys[i] });
+    if (ctx.arrays === "unordered") diffUnordered(xs, ys, path, ctx);
+    else if (ctx.arrays === "key") diffByKey(xs, ys, path, ctx);
+    else {
+      diffByIndex(
+        xs.map((_, i) => i),
+        ys.map((_, i) => i),
+        xs,
+        ys,
+        path,
+        ctx,
+      );
     }
     return;
   }
@@ -63,11 +101,13 @@ function walk(a: unknown, b: unknown, path: string, out: DiffEntry[]) {
     const x = a as Record<string, unknown>;
     const y = b as Record<string, unknown>;
     for (const key of Object.keys(x)) {
+      if (ctx.ignore.has(key)) continue;
       const p = childPath(path, key);
-      if (Object.hasOwn(y, key)) walk(x[key], y[key], p, out);
+      if (Object.hasOwn(y, key)) walk(x[key], y[key], p, ctx);
       else out.push({ kind: "removed", path: p, left: x[key] });
     }
     for (const key of Object.keys(y)) {
+      if (ctx.ignore.has(key)) continue;
       if (!Object.hasOwn(x, key)) {
         out.push({ kind: "added", path: childPath(path, key), right: y[key] });
       }
@@ -79,6 +119,133 @@ function walk(a: unknown, b: unknown, path: string, out: DiffEntry[]) {
   if (a !== b) {
     out.push({ kind: "changed", path, left: a, right: b });
   }
+}
+
+/**
+ * Pairs the listed items in order: the first left index with the first right
+ * index, and so on. Paths use each item's own index in its array.
+ */
+function diffByIndex(
+  li: number[],
+  ri: number[],
+  xs: unknown[],
+  ys: unknown[],
+  path: string,
+  ctx: Context,
+) {
+  const shared = Math.min(li.length, ri.length);
+  for (let n = 0; n < shared; n++) {
+    walk(xs[li[n]], ys[ri[n]], childPath(path, li[n]), ctx);
+  }
+  for (const i of li.slice(shared)) {
+    ctx.out.push({ kind: "removed", path: childPath(path, i), left: xs[i] });
+  }
+  for (const j of ri.slice(shared)) {
+    ctx.out.push({ kind: "added", path: childPath(path, j), right: ys[j] });
+  }
+}
+
+/**
+ * Multiset comparison: each left item takes the first unused equal right
+ * item. Unmatched items are reported whole, at their own index, because
+ * there is no reliable way to tell which left item a changed one came from.
+ */
+function diffUnordered(
+  xs: unknown[],
+  ys: unknown[],
+  path: string,
+  ctx: Context,
+) {
+  const pool = new Map<string, number[]>();
+  ys.forEach((y, j) => {
+    const k = canonical(y, ctx);
+    const list = pool.get(k);
+    if (list) list.push(j);
+    else pool.set(k, [j]);
+  });
+  const matched = new Set<number>();
+  xs.forEach((x, i) => {
+    const j = pool.get(canonical(x, ctx))?.shift();
+    if (j === undefined) {
+      ctx.out.push({ kind: "removed", path: childPath(path, i), left: x });
+    } else matched.add(j);
+  });
+  ys.forEach((y, j) => {
+    if (!matched.has(j)) {
+      ctx.out.push({ kind: "added", path: childPath(path, j), right: y });
+    }
+  });
+}
+
+/**
+ * Pairs object items by their `matchKey` value and reports them with an
+ * RFC 9535 filter path such as $.users[?@.id==2]. Repeated key values pair
+ * in order of appearance. Items without a usable key are compared by
+ * position among themselves.
+ */
+function diffByKey(xs: unknown[], ys: unknown[], path: string, ctx: Context) {
+  const filter = (k: string) =>
+    `${path}[?${childPath("@", ctx.matchKey)}==${k}]`;
+  const byKey = new Map<string, number[]>();
+  const looseRight: number[] = [];
+  ys.forEach((y, j) => {
+    const k = keyOf(y, ctx.matchKey);
+    const list = k === undefined ? undefined : byKey.get(k);
+    if (k === undefined) looseRight.push(j);
+    else if (list) list.push(j);
+    else byKey.set(k, [j]);
+  });
+  const looseLeft: number[] = [];
+  xs.forEach((x, i) => {
+    const k = keyOf(x, ctx.matchKey);
+    if (k === undefined) {
+      looseLeft.push(i);
+      return;
+    }
+    const j = byKey.get(k)?.shift();
+    if (j === undefined) {
+      ctx.out.push({ kind: "removed", path: filter(k), left: x });
+    } else walk(x, ys[j], filter(k), ctx);
+  });
+  for (const [k, js] of byKey) {
+    for (const j of js) {
+      ctx.out.push({ kind: "added", path: filter(k), right: ys[j] });
+    }
+  }
+  diffByIndex(looseLeft, looseRight, xs, ys, path, ctx);
+}
+
+/** The JSON text of an item's key value, if it is an object with a scalar one. */
+function keyOf(item: unknown, key: string): string | undefined {
+  if (jsonType(item) !== "object") return undefined;
+  const obj = item as Record<string, unknown>;
+  if (!Object.hasOwn(obj, key)) return undefined;
+  const v = obj[key];
+  return v === null || typeof v === "object" ? undefined : JSON.stringify(v);
+}
+
+/**
+ * A string that is equal for values the unordered comparison treats as
+ * equal: object keys sorted, ignored keys dropped and array items sorted.
+ */
+function canonical(value: unknown, ctx: Context): string {
+  if (Array.isArray(value)) {
+    return `[${value
+      .map((v) => canonical(v, ctx))
+      .sort()
+      .join(",")}]`;
+  }
+  if (value !== null && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    const keys = Object.keys(obj)
+      .filter((k) => !ctx.ignore.has(k))
+      .sort();
+    return `{${keys
+      .map((k) => `${JSON.stringify(k)}:${canonical(obj[k], ctx)}`)
+      .join(",")}}`;
+  }
+  // JSON.stringify prints -0 as 0, matching the === comparison in walk.
+  return JSON.stringify(value);
 }
 
 export function summarize(entries: DiffEntry[]): Record<DiffKind, number> {

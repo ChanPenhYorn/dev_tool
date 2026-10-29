@@ -4,7 +4,7 @@ Date checked: 2026-10-23. Owner: research track (spec section 7).
 
 **Status (2026-10-29):** Adsterra is configured but **off on the live site** since 2026-10-29, because creatives seen that day included a fake download button and an adult dating banner. The deploy script now defaults `NEXT_PUBLIC_ADS_ENABLED` to `false`.
 
-AdSense: the site was added to the account as the **root domain** `yornchanpenh.com` (AdSense rejects `tool.yornchanpenh.com` as a subdomain). Publisher ID is `ca-pub-8314443080279132`; the earlier `ca-pub-2113285548164234` was wrong and is replaced. Root verification files are in the portfolio repo: the `google-adsense-account` meta tag in `web/index.html` and `web/ads.txt`. The AdSense site page showed **Requires review** on 2026-10-29; approval is **not confirmed**. The full ad code path is implemented and off by default (see "Implementation in this repository").
+AdSense: the site was added to the account as the **root domain** `yornchanpenh.com` (AdSense rejects `tool.yornchanpenh.com` as a subdomain). Publisher ID is `ca-pub-8314443080279132`; the earlier `ca-pub-2113285548164234` was wrong and is replaced. Root verification files are in the portfolio repo: the `google-adsense-account` meta tag in `web/index.html` and `web/ads.txt`. The account was **approved** and Google's CMP was published on 2026-10-29. Three Display units are live: `4725672392` (page), `7743552126` (guide end), `1236311536` (guide mid). AdSense is enabled in the deploy script; Adsterra stays off.
 
 Facts below are marked **[verified]** with the official URL. Items that could not be confirmed on an official page are marked **[unconfirmed]**.
 
@@ -170,7 +170,7 @@ Google supports only a strict CSP with a per-response nonce for AdSense, and a d
 - [x] `ads.txt` served from the site root. Correct publisher ID at `https://yornchanpenh.com/ads.txt` and `https://tool.yornchanpenh.com/ads.txt` on 2026-10-29.
 - [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
-- [ ] Root site added, verification passed, review requested. Site added as `yornchanpenh.com`; status **Requires review** on 2026-10-29. Approval not confirmed.
+- [x] Root site added, verification passed, review requested, account approved and CMP published. Approved 2026-10-29; three Display units live.
 
 ## 6. Adsterra integration
 

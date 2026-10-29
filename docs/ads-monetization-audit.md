@@ -95,7 +95,7 @@ Later the same day the owner asked for the bottom banner on every tool page as o
 - **Placements:** homepage and guide index (`page`), guide after-article (`guide`), guide mid-article (`inline`). Tool pages and sidebars never load Google code.
 - **CSP:** Google supports only a strict nonce CSP for AdSense (https://support.google.com/adsense/answer/16283098) [verified]. A static export cannot issue a per-response nonce, so an allowlist of Google ad hosts is used while AdSense is on. Documented compromise, not a Google-supported configuration.
 - **Adsterra off:** creatives on 2026-10-29 included a fake download button and an adult dating banner. Live deploy used `NEXT_PUBLIC_ADS_ENABLED=false`, and the deploy default changed to `false`, so ads stay off during review.
-- **Still owner-side:** AdSense approval, three ad unit IDs, and a certified consent message. The flags stay off until all three exist.
+- **Live 2026-10-29:** account approved, Google CMP published, three Display units deployed (`4725672392` page, `7743552126` guide end, `1236311536` guide mid). AdSense is on in the deploy script; Adsterra remains off.
 - **Tests:** 35 ad tests cover slot validation, placement routing, single push, unfilled fallback, owner exclusion and tool-page exclusion.
 
 Rollback: unset `NEXT_PUBLIC_ADSENSE_ENABLED`; the site falls back to Adsterra only where `NEXT_PUBLIC_ADS_ENABLED=true`.

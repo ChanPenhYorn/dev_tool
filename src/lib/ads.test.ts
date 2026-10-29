@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   adHeightFromMessage,
+  adsensePlacementFor,
+  adsenseSlotFor,
   adStatusFromMessage,
   adUnitFor,
+  isAdsenseSlotId,
   isSeparateAdOrigin,
   MAX_AD_HEIGHT,
 } from "./ads";
@@ -106,5 +109,60 @@ describe("adUnitFor", () => {
     expect(adUnitFor("page", tablet)).toBe("leaderboard");
     expect(adUnitFor("guide", phone)).toBe("native");
     expect(adUnitFor("guide", desktop)).toBe("native");
+  });
+});
+
+describe("isAdsenseSlotId", () => {
+  it("accepts numeric slot IDs", () => {
+    expect(isAdsenseSlotId("1234567890")).toBe(true);
+  });
+
+  it("rejects empty or malformed values", () => {
+    expect(isAdsenseSlotId("")).toBe(false);
+    expect(isAdsenseSlotId("abc123")).toBe(false);
+    expect(isAdsenseSlotId("12345")).toBe(false);
+    expect(isAdsenseSlotId("123456789012345678901")).toBe(false);
+  });
+});
+
+describe("adsensePlacementFor", () => {
+  it("gives content placements to AdSense and refuses tool surfaces", () => {
+    expect(adsensePlacementFor("page")).toBe("page");
+    expect(adsensePlacementFor("guide")).toBe("guide");
+    expect(adsensePlacementFor("inline")).toBe("inline");
+    expect(adsensePlacementFor("tool")).toBeNull();
+    expect(adsensePlacementFor("sidebar")).toBeNull();
+  });
+});
+
+describe("adsenseSlotFor", () => {
+  it("is off by default", () => {
+    expect(adsenseSlotFor("page")).toBeNull();
+  });
+
+  it("stays off until the consent platform is confirmed", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const ads = await import("./ads");
+    expect(ads.ADSENSE_ENABLED).toBe(false);
+    expect(ads.adsenseSlotFor("page")).toBeNull();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("returns the configured slot only for content placements", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_GUIDE", "");
+    const ads = await import("./ads");
+    expect(ads.adsenseSlotFor("page")).toBe("1234567890");
+    expect(ads.adsenseSlotFor("guide")).toBeNull();
+    expect(ads.adsenseSlotFor("tool")).toBeNull();
+    vi.unstubAllEnvs();
+    vi.resetModules();
   });
 });

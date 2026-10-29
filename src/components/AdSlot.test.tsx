@@ -10,6 +10,9 @@ beforeEach(() => {
   vi.resetModules();
   vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
   vi.stubEnv("NEXT_PUBLIC_AD_FRAME_ORIGIN", FRAME_ORIGIN);
+  document
+    .querySelectorAll('script[src*="adsbygoogle"]')
+    .forEach((el) => el.remove());
   viewportWidth = 800;
   vi.stubGlobal(
     "matchMedia",
@@ -112,5 +115,28 @@ describe("AdSlot", () => {
     render(<AdSlot placement="tool" />);
     expect(screen.queryByTitle("Advertisement")).toBeNull();
     expect(screen.queryByText("From DevPenh")).toBeNull();
+  });
+
+  it("gives the page and guide placements to AdSense when it is enabled", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="page" />);
+    expect(document.querySelector("ins.adsbygoogle")).toBeTruthy();
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+  });
+
+  it("keeps tool pages and sidebars on the Adsterra frame when AdSense is enabled", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="tool" />);
+    expect(screen.getByTitle("Advertisement")).toBeTruthy();
+    expect(document.querySelector("ins.adsbygoogle")).toBeNull();
+    expect(document.querySelector('script[src*="adsbygoogle"]')).toBeNull();
   });
 });

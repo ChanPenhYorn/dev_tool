@@ -3,7 +3,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AD_FRAME_ORIGIN, ADS_ENABLED, ADSENSE_PUBLISHER_ID } from "@/lib/ads";
+import {
+  AD_FRAME_ORIGIN,
+  ADS_ENABLED,
+  ADSENSE_ENABLED,
+  ADSENSE_PUBLISHER_ID,
+} from "@/lib/ads";
 import { OG_IMAGE } from "@/lib/metadata";
 import {
   SITE_DESCRIPTION,
@@ -62,16 +67,68 @@ export const viewport: Viewport = {
 // payload and the theme script. frame-ancestors cannot be set via <meta>;
 // public/_headers sends X-Frame-Options for that. The cloudflareinsights hosts
 // let Cloudflare's injected Web Analytics beacon load and report page views.
+// Ad units: Adsterra in its own frame, AdSense in Google's ad frames. Omitted
+// entirely when no network is on, because an empty frame-src is invalid.
+const AD_FRAME_SOURCES = [
+  ...(ADS_ENABLED ? [AD_FRAME_ORIGIN] : []),
+  ...(ADSENSE_ENABLED
+    ? [
+        "https://*.googlesyndication.com",
+        "https://*.doubleclick.net",
+        "https://*.google.com",
+      ]
+    : []),
+];
+
+// AdSense (when enabled) expands script, image, font, connect and frame
+// sources for Google's ad hosts. Google supports only a strict, per-response
+// nonce CSP for AdSense, which a static export cannot produce; this allowlist
+// is the documented compromise (docs/ad-monetization.md, "AdSense
+// implementation").
 const CSP = [
   "default-src 'self'",
-  // Cloudflare Web Analytics beacon, injected by the host (see /privacy/).
-  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  [
+    // Cloudflare Web Analytics beacon, injected by the host (see /privacy/).
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    ...(ADSENSE_ENABLED
+      ? [
+          "'unsafe-eval'",
+          "https://pagead2.googlesyndication.com",
+          "https://*.googlesyndication.com",
+          "https://*.doubleclick.net",
+          "https://*.google.com",
+          "https://*.googleadservices.com",
+        ]
+      : []),
+  ].join(" "),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self' https://cloudflareinsights.com",
-  // Ad units load in a frame on their own origin (src/lib/ads.ts).
-  ...(ADS_ENABLED ? [`frame-src ${AD_FRAME_ORIGIN}`] : []),
+  [
+    "img-src 'self' data:",
+    ...(ADSENSE_ENABLED
+      ? [
+          "https://*.googlesyndication.com",
+          "https://*.doubleclick.net",
+          "https://*.google.com",
+          "https://*.gstatic.com",
+        ]
+      : []),
+  ].join(" "),
+  ADSENSE_ENABLED ? "font-src 'self' https://*.gstatic.com" : "font-src 'self'",
+  [
+    "connect-src 'self' https://cloudflareinsights.com",
+    ...(ADSENSE_ENABLED
+      ? [
+          "https://pagead2.googlesyndication.com",
+          "https://*.googlesyndication.com",
+          "https://*.doubleclick.net",
+          "https://*.google.com",
+          "https://*.googleadservices.com",
+        ]
+      : []),
+  ].join(" "),
+  ...(AD_FRAME_SOURCES.length > 0
+    ? [`frame-src ${AD_FRAME_SOURCES.join(" ")}`]
+    : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

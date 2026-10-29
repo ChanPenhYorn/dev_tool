@@ -14,10 +14,79 @@ export const ADS_ENABLED =
   process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && AD_FRAME_ORIGIN !== "";
 
 /**
- * Google AdSense publisher ID. Used only for the site-ownership meta tag in
- * layout.tsx and the matching line in public/ads.txt; no AdSense script runs.
+ * Google AdSense publisher ID. Used for the site-ownership meta tag in
+ * layout.tsx, the matching line in public/ads.txt, and the ad code.
  */
-export const ADSENSE_PUBLISHER_ID = "ca-pub-2113285548164234";
+export const ADSENSE_PUBLISHER_ID = "ca-pub-8314443080279132";
+
+/**
+ * Client ID for the AdSense code. Defaults to the publisher ID above; override
+ * only if Google issues a different client ID for this site.
+ */
+export const ADSENSE_CLIENT = (
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT || ADSENSE_PUBLISHER_ID
+).trim();
+
+/**
+ * AdSense runs only after the account is approved and a certified consent
+ * message is configured in AdSense. Both are account-side steps; this flag
+ * only decides whether the page loads Google's code. Google's code must run in
+ * the page (it cannot run in the Adsterra iframe), so it is limited to pages
+ * without tool input: the homepage, the guide index and the guides.
+ *
+ * NEXT_PUBLIC_ADSENSE_CMP_ENABLED is the owner's confirmation that the consent
+ * message is live. Requiring it stops a build from serving Google ads to the
+ * EEA, UK or Switzerland without the certified CMP Google requires.
+ */
+export const ADSENSE_CMP_ENABLED =
+  process.env.NEXT_PUBLIC_ADSENSE_CMP_ENABLED === "true";
+
+export const ADSENSE_ENABLED =
+  process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
+  ADSENSE_CMP_ENABLED &&
+  /^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT);
+
+/** Placements AdSense may use. Tool pages and sidebars are excluded. */
+export const ADSENSE_PLACEMENTS = ["page", "guide", "inline"] as const;
+export type AdsensePlacement = (typeof ADSENSE_PLACEMENTS)[number];
+
+/** Ad unit IDs from AdSense → Ads → By ad unit. Empty until they exist. */
+const ADSENSE_SLOTS: Record<AdsensePlacement, string> = {
+  page: (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME ?? "").trim(),
+  guide: (process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? "").trim(),
+  inline: (process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID ?? "").trim(),
+};
+
+/** AdSense slot IDs are numeric strings; anything else is a config mistake. */
+export function isAdsenseSlotId(value: string): boolean {
+  return /^\d{6,20}$/.test(value);
+}
+
+/**
+ * AdSense placement for an Adsterra placement, or null where Google's code
+ * must not run. The homepage and guide index share the "page" unit.
+ */
+export function adsensePlacementFor(
+  placement: AdPlacement,
+): AdsensePlacement | null {
+  return placement === "page" || placement === "guide" || placement === "inline"
+    ? placement
+    : null;
+}
+
+/**
+ * Slot ID for a placement, or null when AdSense is off, the placement is not
+ * an AdSense placement, or the slot ID is missing or malformed. A null result
+ * makes the slot render nothing rather than an empty ad frame.
+ */
+export function adsenseSlotFor(placement: string): string | null {
+  if (!ADSENSE_ENABLED) return null;
+  if (!(ADSENSE_PLACEMENTS as readonly string[]).includes(placement)) {
+    return null;
+  }
+  const slot = ADSENSE_SLOTS[placement as AdsensePlacement];
+  return isAdsenseSlotId(slot) ? slot : null;
+}
 
 /**
  * True if frameOrigin is a valid http(s) origin different from pageOrigin.

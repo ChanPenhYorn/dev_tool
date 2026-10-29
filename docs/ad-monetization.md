@@ -2,7 +2,9 @@
 
 Date checked: 2026-10-23. Owner: research track (spec section 7).
 
-**Status (2026-10-23):** the owner chose **Adsterra**. Site `tool.yornchanpenh.com` was added (category "Other", adult ads off) and approved, with three active units: Native Banner, Banner 300×250 and Banner 728×90. Their codes are in `ad-frame/public/index.html`, served from `ads.yornchanpenh.com`, which was also added to Adsterra as a website and approved (adult ads off). The owner saw the 300×250 banner fill on a tool page on an iPhone on 2026-10-23. Ads stay **off** until a build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (section 6). AdSense: the owner started setup for publisher `ca-pub-2113285548164234`. The site carries the `google-adsense-account` meta tag (`src/app/layout.tsx`) and `public/ads.txt` for the ownership check. No AdSense ad code runs yet, and approval is not confirmed.
+**Status (2026-10-29):** Adsterra is configured but **off on the live site** since 2026-10-29, because creatives seen that day included a fake download button and an adult dating banner. The deploy script now defaults `NEXT_PUBLIC_ADS_ENABLED` to `false`.
+
+AdSense: the site was added to the account as the **root domain** `yornchanpenh.com` (AdSense rejects `tool.yornchanpenh.com` as a subdomain). Publisher ID is `ca-pub-8314443080279132`; the earlier `ca-pub-2113285548164234` was wrong and is replaced. Root verification files are in the portfolio repo: the `google-adsense-account` meta tag in `web/index.html` and `web/ads.txt`. The AdSense site page showed **Requires review** on 2026-10-29; approval is **not confirmed**. The full ad code path is implemented and off by default (see "Implementation in this repository").
 
 Facts below are marked **[verified]** with the official URL. Items that could not be confirmed on an official page are marked **[unconfirmed]**.
 
@@ -60,6 +62,62 @@ The privacy policy must disclose that:
 - **Practical note:** plan on **wire transfer** to a Cambodian bank account that accepts international USD wires. Bank fees for incoming wires are **[unconfirmed]**; check with your bank.
 - **Country eligibility to apply:** no official page explicitly listing Cambodia as an eligible applicant country was found **[unconfirmed]**. The presence of Cambodia in the official payment-methods table strongly suggests Cambodian publishers are supported.
 
+### Root-domain requirement (2026-10-29)
+
+AdSense rejects subdomains when adding a site: entering `https://tool.yornchanpenh.com/` returns "URL must be a valid top-level domain. Did you mean to enter: http://yornchanpenh.com". The site must be added as the **root domain** `yornchanpenh.com` ([verified] https://support.google.com/adsense/answer/2784438: a standard domain with no path, parameter, fragment or port).
+
+Consequences:
+
+- The root domain is the portfolio (`/Users/yornchanpenh/Documents/project/portfolio`, Flutter web on Cloudflare Pages), not DevPenh. Google reviews the whole root domain, portfolio included. A one-page portfolio is a "low value content" risk [assumption].
+- Ownership is verified at the root: `<meta name="google-adsense-account" content="ca-pub-8314443080279132">` in the portfolio `web/index.html`, plus `web/ads.txt` with `google.com, pub-8314443080279132, DIRECT, f08c47fec0942fa0`.
+- After the root domain is approved, the ad code can run on its subdomains, including `tool.yornchanpenh.com` [assumption based on AdSense community guidance; no official page states it plainly].
+- Alternative if the mixed site fails review: give DevPenh its own root domain.
+
+### Implementation in this repository (2026-10-29)
+
+The code path is complete and **off by default**. Nothing here implies approval, and no AdSense script is served unless all flags below are set at build time.
+
+**Build flags**
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_ADSENSE_ENABLED=true` | Loads Google's ad code and gives AdSense the page, guide and inline placements. |
+| `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` | Owner confirmation that a certified consent message is live. AdSense stays off without it. |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HOME` | Ad unit ID for the homepage and guide-index unit (`page` placement). |
+| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE` | Ad unit ID for the unit after each guide article. |
+| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID` | Ad unit ID for the mid-article rectangle (`inline` placement). |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | Optional; defaults to `ca-pub-8314443080279132`. |
+
+A placement with a missing or malformed slot ID renders nothing. AdSense takes a content placement only when its slot ID is set; otherwise Adsterra serves that placement if it is on.
+
+**Placements**
+
+- Homepage and guide index: one responsive unit each (`AdSlot placement="page"`).
+- Guides: one mid-article rectangle (`inline`) and one unit after the article (`guide`).
+- **Tool pages and sidebars never load AdSense.** Google's code runs in the page and could read the DOM, so it is confined to pages with no tool input. Tool pages keep the cross-origin Adsterra frame, or show nothing.
+- Manual units only. Auto ads are not enabled.
+
+**Behaviour**
+
+- `src/lib/ads.ts` holds the flags and slot lookup; `adsensePlacementFor()` refuses tool and sidebar placements, and `adsenseSlotFor()` rejects malformed IDs.
+- `src/components/AdsenseUnit.tsx` injects Google's script on first mount, so it is requested only on pages that actually render a unit (never on a tool page). It renders the labelled unit, reserves 250px, pushes once, and watches `data-ad-status` ([verified](https://support.google.com/adsense/answer/10762946)). An `unfilled` unit is replaced by the "From DevPenh" card; the mid-article unit disappears. A 15 s timeout covers a blocked script. Owner browsers (`/exclude/`) load no AdSense code.
+- `src/app/layout.tsx` adds Google's origins to the CSP only when AdSense is enabled. The meta tag carries the publisher ID.
+- `/privacy/` switches automatically and names Google, cookies, opt-outs and consent.
+
+**CSP limitation [verified]** — https://support.google.com/adsense/answer/16283098
+
+Google supports only a strict CSP with a per-response nonce for AdSense, and a domain allowlist "may break without notice". A static export cannot issue a per-response nonce. The site uses a Google-host allowlist only while AdSense is enabled and accepts that Google may change hosts. If ads stop filling, check the console for CSP violations first.
+
+**Consent must be configured before the flag is set.** Google's own CMP (Privacy & messaging in AdSense) is the cheapest option and runs from the account, not this repository. Without a certified CMP, EEA, UK and Swiss traffic is limited to non-personalised or limited ads, which is a policy matter. `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` is the owner's confirmation that the message is live.
+
+**Going live after approval**
+
+1. Create the three ad units in AdSense → Ads → By ad unit and copy their numeric IDs.
+2. Configure the consent message in AdSense → Privacy & messaging.
+3. Deploy with the five flags. Keep `NEXT_PUBLIC_ADS_ENABLED=false` while AdSense reviews the site.
+4. Confirm on the live site: the Google script loads only on `/`, `/guides/` and guide pages, no request from `/tools/*`, `/ads.txt` returns 200 at the root, privacy names Google.
+5. Watch the Policy centre and the browser console for CSP blocks.
+
 ## 2. Alternatives
 
 | Network | Accepting new publishers? | Requirements | Revenue terms | Payouts | Cambodia notes |
@@ -101,17 +159,18 @@ The privacy policy must disclose that:
 
 ## 5. AdSense application checklist (do not submit without owner approval)
 
-- [ ] Custom domain live over HTTPS (no free subdomain), owner has HTML access.
-- [ ] All five tools work. No placeholder or "coming soon" pages are indexed.
-- [ ] At least 6–10 original, tested guides published (see [content-calendar.md](content-calendar.md)). This is an internal target, not a Google rule.
-- [ ] `/about`, `/contact` (working method), `/privacy` (with ad-cookie disclosures), `/terms` published and linked from the footer.
-- [ ] Clear navigation, sitemap submitted in Search Console, pages indexed, no crawl errors.
-- [ ] Some organic traffic visible in Search Console. Google publishes no minimum. Real usage reduces "low value content" risk [assumption].
-- [ ] Ad slots designed per section 3 and reviewed on mobile.
-- [ ] CMP configured for EEA, UK and Switzerland.
-- [ ] `ads.txt` prepared (served from the site root) for after approval.
+- [x] Custom domain live over HTTPS (no free subdomain), owner has HTML access. Checked 2026-10-29.
+- [x] All tools work. No placeholder or "coming soon" pages are indexed. Six tools.
+- [x] At least 6–10 original, tested guides published (see [content-calendar.md](content-calendar.md)). Nine on 2026-10-29. This is an internal target, not a Google rule.
+- [x] `/about`, `/contact` (working method), `/privacy` (with ad-cookie disclosures), `/terms` published and linked from the footer. Contact added 2026-10-29; Email Routing delivery still [unconfirmed].
+- [x] Clear navigation, sitemap submitted in Search Console, pages indexed, no crawl errors. Search Console showed 21 indexed pages on 2026-10-28.
+- [ ] Some organic traffic visible in Search Console. Google publishes no minimum. Baseline on 2026-10-28: 18 clicks in the chart range, which is thin.
+- [x] Ad slots designed per section 3 and reviewed on mobile. Code path and placements are implemented; real AdSense fill can only be reviewed after approval.
+- [ ] CMP configured for EEA, UK and Switzerland. Configure Google's CMP in AdSense before setting `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true`.
+- [x] `ads.txt` served from the site root. Correct publisher ID at `https://yornchanpenh.com/ads.txt` and `https://tool.yornchanpenh.com/ads.txt` on 2026-10-29.
 - [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
+- [ ] Root site added, verification passed, review requested. Site added as `yornchanpenh.com`; status **Requires review** on 2026-10-29. Approval not confirmed.
 
 ## 6. Adsterra integration
 

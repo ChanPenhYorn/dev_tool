@@ -3,8 +3,10 @@
 ## Product
 
 - **Personal subdomain.** The site (brand: DevPenh) runs on tool.yornchanpenh.com. Moving to a dedicated domain later needs 301 redirects to keep search rankings.
-- **No contact address.** `/contact/` says one will be published; set `NEXT_PUBLIC_CONTACT_EMAIL`.
-- **Three guides only.** The content calendar lists more topics.
+- **Contact is a domain address.** `/contact/` shows `contact@yornchanpenh.com` (set through `NEXT_PUBLIC_CONTACT_EMAIL` in the deploy script). Delivery depends on the Cloudflare Email Routing rule, which is not verified from this repository.
+- **Nine guides.** The content calendar lists more topics.
+- **AdSense is in review, not approved.** The site was added as the root domain `yornchanpenh.com` on 2026-10-29 (AdSense rejects subdomains) with publisher `ca-pub-8314443080279132`. The code path is implemented but off until an approved account provides three ad unit IDs and a certified CMP is live. Google supports only a strict nonce CSP for AdSense; a static export cannot issue one, so a Google-host allowlist is used while the flag is on.
+- **Adsterra is off.** The live site shows no ads since 2026-10-29: creatives included a fake download button and an adult dating banner. Deploy defaults to ads off.
 
 ## Tools
 

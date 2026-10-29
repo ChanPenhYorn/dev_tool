@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
-import { ADS_ENABLED } from "@/lib/ads";
+import { ADS_ENABLED, ADSENSE_ENABLED } from "@/lib/ads";
 import { pageMetadata } from "@/lib/metadata";
 import { ANALYTICS_TOKEN } from "@/lib/owner";
 import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <ProsePage title="Privacy Policy" updated="2026-10-28">
+    <ProsePage title="Privacy Policy" updated="2026-10-29">
       <h2>Summary</h2>
       <ul>
         <li>
@@ -22,12 +22,17 @@ export default function Page() {
         </li>
         <li>
           The site has no accounts and the tool pages set no cookies.
-          {ADS_ENABLED && " Ad code may set cookies in the ad frame."}
+          {ADS_ENABLED && " Adsterra's ad frame may set cookies."}
+          {ADSENSE_ENABLED &&
+            " Google's ad code on the homepage, guide index and guides may set cookies."}
         </li>
-        {ADS_ENABLED ? (
+        {ADS_ENABLED || ADSENSE_ENABLED ? (
           <li>
-            Tool and guide pages show ads from Adsterra in an isolated frame
-            that cannot read what you type.
+            {ADS_ENABLED &&
+              "Tool pages may show ads from Adsterra in an isolated frame that cannot read what you type."}
+            {ADS_ENABLED && ADSENSE_ENABLED && " "}
+            {ADSENSE_ENABLED &&
+              "The homepage, guide index and guides may show ads from Google AdSense; Google's code never loads on a tool page."}
           </li>
         ) : (
           <li>
@@ -80,8 +85,8 @@ export default function Page() {
       </p>
       <p>
         Fonts and all other assets are served from the same site. Apart from the
-        analytics{ADS_ENABLED ? " and advertising" : ""} described below, no
-        third-party font or script services are contacted.
+        analytics{ADS_ENABLED || ADSENSE_ENABLED ? " and advertising" : ""}{" "}
+        described below, no third-party font or script services are contacted.
       </p>
 
       <h2>Analytics</h2>
@@ -107,41 +112,79 @@ export default function Page() {
       </p>
 
       <h2>Advertising</h2>
-      {ADS_ENABLED ? (
-        <>
-          <p>
-            Tool pages and guides show up to two ad units, and the home and
-            guide index pages show one, each labelled &quot;Advertisements&quot;
-            and served by{" "}
-            <a href="https://adsterra.com/privacy-policy/">Adsterra</a>. Ads are
-            not shown on this page or on the terms and contact pages.
-          </p>
-          <p>
-            Each ad loads in a frame served from a separate address,{" "}
-            <code>ads.yornchanpenh.com</code>. Your browser keeps code from that
-            address apart from the tool pages, so ad code cannot see anything
-            you paste or type into a tool, and it cannot read the tool
-            pages&apos; local storage. Ad code may set cookies and use storage
-            within the ad frame. Your browser does contact Adsterra and the
-            advertisers it works with to display the ad. They may receive your
-            IP address, browser and device details and the address of the page,
-            and may use cookies or similar technologies to deliver ads, limit
-            how often you see them and measure clicks. Their own privacy
-            policies apply to that processing.
-          </p>
-          <p>
-            You can limit this by blocking third-party cookies in your browser
-            settings or by using a content blocker. The tools keep working
-            either way.
-          </p>
-        </>
-      ) : (
+      {!ADS_ENABLED && !ADSENSE_ENABLED ? (
         <p>
           No advertising scripts are currently used. If that changes, this page
           will be updated before they are enabled to name the providers,
           describe what they collect, and explain how to consent or opt out
           where the law requires it.
         </p>
+      ) : (
+        <>
+          {ADS_ENABLED && (
+            <>
+              <p>
+                Tool pages show up to two ad units, labelled
+                &quot;Advertisements&quot;, served by{" "}
+                <a href="https://adsterra.com/privacy-policy/">Adsterra</a>. Ads
+                are not shown on this page or on the terms and contact pages.
+              </p>
+              <p>
+                Each Adsterra ad loads in a frame served from a separate
+                address, <code>ads.yornchanpenh.com</code>. Your browser keeps
+                code from that address apart from the tool pages, so ad code
+                cannot see anything you paste or type into a tool, and it cannot
+                read the tool pages&apos; local storage. Ad code may set cookies
+                and use storage within the ad frame. Your browser does contact
+                Adsterra and the advertisers it works with to display the ad.
+                They may receive your IP address, browser and device details and
+                the address of the page, and may use cookies or similar
+                technologies to deliver ads, limit how often you see them and
+                measure clicks. Their own privacy policies apply to that
+                processing.
+              </p>
+            </>
+          )}
+          {ADSENSE_ENABLED && (
+            <>
+              <p>
+                The homepage, the guide index and the guides show ads served by
+                Google AdSense. Google&apos;s ad code runs on those pages and is
+                never loaded on a tool page, so it cannot see what you paste or
+                type into a tool. Google and third-party vendors, including
+                Google, use cookies to serve ads based on your prior visits to
+                this and other websites. They may receive your IP address,
+                browser and device details and the address of the page, and may
+                use cookies or similar technologies to deliver ads, limit how
+                often you see them and measure clicks.
+              </p>
+              <p>
+                You can opt out of personalised advertising in{" "}
+                <a href="https://adssettings.google.com/">
+                  Google Ads Settings
+                </a>{" "}
+                and at{" "}
+                <a href="https://www.aboutads.info/choices/">aboutads.info</a>.
+                In the EEA, the UK and Switzerland, a consent message from
+                Google&apos;s certified consent management platform appears
+                before personalised ads are used.{" "}
+                <a href="https://policies.google.com/technologies/partner-sites">
+                  How Google uses information from sites that use its services
+                </a>{" "}
+                and the{" "}
+                <a href="https://policies.google.com/privacy">
+                  Google Privacy Policy
+                </a>{" "}
+                describe that processing in more detail.
+              </p>
+            </>
+          )}
+          <p>
+            You can limit advertising cookies by blocking third-party cookies in
+            your browser settings or by using a content blocker. The tools keep
+            working either way.
+          </p>
+        </>
       )}
 
       <h2>Affiliate links</h2>

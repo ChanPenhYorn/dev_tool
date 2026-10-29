@@ -7,7 +7,7 @@ Live at **https://tool.yornchanpenh.com**, first deployed 2026-10-23.
 - Host: Cloudflare Workers static assets (no Worker script), Worker name `yornchanpenh-tools`, configured in `wrangler.jsonc`. Wrangler 4.152 no longer creates classic Pages projects without `--force` and routes new projects to Workers static assets instead.
 - The custom domain is attached through `routes[].custom_domain`. Cloudflare created the DNS record automatically because `yornchanpenh.com` is on Cloudflare DNS in the same account.
 - `workers_dev` and `preview_urls` are off, so the site exists only on the custom domain (no duplicate `*.workers.dev` copy for search engines).
-- Redeploy: `npm run deploy`. It first deploys the ad frame Worker (`ad-frame/wrangler.jsonc`, custom domain `ads.yornchanpenh.com`), then builds with `NEXT_PUBLIC_SITE_URL=https://tool.yornchanpenh.com`, `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.yornchanpenh.com` and runs `wrangler deploy`. This uses the wrangler OAuth login on this machine.
+- Redeploy: `npm run deploy`. It first deploys the ad frame Worker (`ad-frame/wrangler.jsonc`, custom domain `ads.yornchanpenh.com`), then builds with `NEXT_PUBLIC_SITE_URL=https://tool.yornchanpenh.com`, `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.yornchanpenh.com` and `NEXT_PUBLIC_ADS_ENABLED` **defaulting to `false`** (changed 2026-10-29), then runs `wrangler deploy`. This uses the wrangler OAuth login on this machine.
 - Cloudflare Web Analytics is on for the whole `yornchanpenh.com` zone (automatic setup, EU visitors excluded), checked 2026-10-23. Per-hostname rules need the Pro plan, so it cannot be turned off for `tool.` alone. Since 2026-10-28 the site CSP allows the injected beacon (`static.cloudflareinsights.com` in `script-src`, `cloudflareinsights.com` in `connect-src`), so page views are recorded per page. `/privacy/` discloses this.
 - Verified live: pages return 200, unknown paths return 404 with `404.html`, `_headers` security headers present, hashed assets cached as immutable, canonicals and sitemap use the live domain, tools hydrate with no console errors.
 - Known quirk: `/tools` → `/tools/` is a **307** (temporary) redirect from Workers' `auto-trailing-slash`. All internal links and canonicals already use the trailing slash, so this only affects hand-typed URLs.
@@ -22,7 +22,8 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build   # outputs ./out
 ```
 
 - `NEXT_PUBLIC_SITE_URL` is **required for production**. It sets canonical URLs, Open Graph URLs, the sitemap and `robots.txt`. Without it they point to `https://example.com`.
-- `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`.
+- `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`; `npm run deploy` sets `contact@yornchanpenh.com`.
+- `NEXT_PUBLIC_ADSENSE_ENABLED=true` loads Google's ad code on the homepage, guide index and guides only. It also needs `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` (a certified consent message is live) and `NEXT_PUBLIC_ADSENSE_SLOT_HOME`, `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE` and `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID` from an approved account. Off by default; see `ad-monetization.md` §1. It never loads on tool pages.
 - `NEXT_PUBLIC_PAYPAL_URL` (optional) turns on `/support/`: it must be the full support link, e.g. `https://paypal.me/yourname` or a `https://www.paypal.com/donate?...` button URL. While unset, the page says contributions are closed and no Support link appears in the footer or sitemap.
 - To opt out of Next.js build telemetry: `npx next telemetry disable`.
 - Preview locally: `npm start` (serves `out/` with `serve`).

@@ -200,7 +200,9 @@ dart run build_runner build`}</code>
               <Link href="/guides/flutter-datetime-json/">
                 parse DateTime from JSON
               </Link>
-              .
+              . Hex colour strings also stay <code>String</code>; the{" "}
+              <Link href="/tools/flutter-color/">Flutter Color converter</Link>{" "}
+              shows how to turn them into a <code>Color</code>.
             </li>
             <li>
               Two keys with the same structure in different places produce two

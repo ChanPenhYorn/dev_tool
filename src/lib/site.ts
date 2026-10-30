@@ -315,8 +315,13 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Fix Flutter and Dart JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null errors and FormatException.",
     published: "2026-10-28",
-    updated: "2026-10-28",
-    relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
+    updated: "2026-10-30",
+    relatedTools: [
+      "json-to-dart",
+      "json-formatter",
+      "json-diff",
+      "flutter-color",
+    ],
   },
   {
     slug: "flutter-datetime-json",

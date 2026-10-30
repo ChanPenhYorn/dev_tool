@@ -150,6 +150,15 @@ String colorToHex(Color color) =>
             </li>
           </ul>
 
+          <p>
+            To turn a whole SVG icon into Flutter drawing code, with its colours
+            converted the same way, use{" "}
+            <Link href="/tools/svg-to-flutter/">
+              SVG to Flutter CustomPainter
+            </Link>
+            .
+          </p>
+
           <h2>Limitations</h2>
           <ul>
             <li>

@@ -211,6 +211,26 @@ final tags2 = (json['tags'] as List<dynamic>).cast<String>();`}</code>
       <pre>
         <code>{`final price = (json['price'] as num).toDouble();`}</code>
       </pre>
+      <p>
+        <strong>On Flutter web this error can stay hidden.</strong> Compiled to
+        JavaScript, every number is a JavaScript number, so the same cast
+        succeeds in Chrome and only fails on Android, iOS or desktop. Large
+        integer IDs are also rounded:
+      </p>
+      <pre>
+        <code>{`final json = jsonDecode('{"price": 1, "rate": 1.0, "id": 9007199254740993}');
+
+json['price'] as double;  // VM: throws; JavaScript: 1
+json['rate'] is int;      // VM: false;  JavaScript: true
+json['id'];               // VM: 9007199254740993; JavaScript: 9007199254740992`}</code>
+      </pre>
+      <p>
+        Run model tests with plain <code>flutter test</code>, which uses the
+        Dart VM, not only in the browser, and ask for IDs above 2<sup>53</sup>{" "}
+        as strings. Checked with Dart 3.13.5 on the VM and with{" "}
+        <code>dart compile js</code> run in Node.js; WebAssembly builds were not
+        checked.
+      </p>
 
       <h2>5. &apos;Null&apos; is not a subtype of type &apos;String&apos;</h2>
       <pre>
@@ -345,6 +365,13 @@ jsonDecode('');
 
       <h2>Preventing these errors</h2>
       <ul>
+        <li>
+          Colours often arrive as hex strings such as{" "}
+          <code>&quot;#1E88E5&quot;</code>, not as a <code>Color</code>. The{" "}
+          <Link href="/tools/flutter-color/">Flutter Color converter</Link>{" "}
+          explains the alpha-first <code>0xAARRGGBB</code> order and has a
+          tested hex parsing helper.
+        </li>
         <li>
           Dates arrive as strings or Unix numbers, never as{" "}
           <code>DateTime</code>. See{" "}

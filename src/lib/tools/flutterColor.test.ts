@@ -88,6 +88,9 @@ describe("parseColor", () => {
   });
 
   it("rejects input it cannot read", () => {
+    expect(parseColor("constructor").ok).toBe(false);
+    expect(parseColor("__proto__").ok).toBe(false);
+    expect(parseColor("toString").ok).toBe(false);
     expect(parseColor("").ok).toBe(false);
     expect(parseColor("#12345").ok).toBe(false);
     expect(parseColor("Color(0x123)").ok).toBe(false);
@@ -121,7 +124,7 @@ describe("formatColor", () => {
     expect(out["Color.fromRGBO"]).toBe("Color.fromRGBO(30, 136, 229, 1.0)");
     expect(out["CSS hex"]).toBe("#1E88E5");
     expect(out["CSS rgb()"]).toBe("rgb(30 136 229)");
-    expect(out["CSS hsl()"]).toBe("hsl(208 79% 51%)");
+    expect(out["CSS hsl() (rounded)"]).toBe("hsl(208 79% 51%)");
     expect(out["Android XML (#AARRGGBB)"]).toBe("#FF1E88E5");
     expect(out["Opacity with withValues"]).toBeUndefined();
   });
@@ -145,7 +148,7 @@ describe("formatColor", () => {
         }
         if (label.startsWith("Android")) continue;
         expect(color(code), `${label}: ${code}`).toEqual(
-          label === "CSS hsl()" ? expect.anything() : c,
+          label === "CSS hsl() (rounded)" ? expect.anything() : c,
         );
       }
     }

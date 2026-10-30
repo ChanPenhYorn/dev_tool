@@ -176,6 +176,87 @@ describe("svgToFlutter", () => {
   });
 });
 
+describe("svgToFlutter: review fixes (2026-10-30)", () => {
+  it("splits numbers separated only by a sign", () => {
+    const r = convert(wrap('<polygon points="0,0 10-5 10,10"/>'));
+    expect(r.code).toContain("..lineTo(10, -5)");
+  });
+
+  it("reads sign-separated transform arguments", () => {
+    const r = convert(
+      wrap('<rect width="2" height="2" transform="translate(10-5)"/>'),
+    );
+    expect(r.warnings).toEqual([]);
+    expect(r.code).toContain("0, 0, 1, 0, 10, -5, 0, 1]");
+  });
+
+  it("rejects numbers Dart cannot represent", () => {
+    const path = svgToFlutter(wrap('<path d="M1e400 0L1 1"/>'), OPTS);
+    expect(path.ok).toBe(false);
+    const huge = svgToFlutter(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1e400" height="10"><rect width="5" height="5"/></svg>',
+      OPTS,
+    );
+    expect(huge.ok && huge.code).not.toMatch(/Infinity|NaN/);
+  });
+
+  it("keeps ids on one comment line", () => {
+    const r = convert(
+      wrap('<rect id="x&#10;}&#10;void boom() {" width="5" height="5"/>'),
+    );
+    expect(r.code).toContain("// rect#x___void_boom");
+    expect(r.code).not.toContain("void boom");
+  });
+
+  it("keeps small transforms and stroke widths at low precision", () => {
+    const r = svgToFlutter(
+      wrap(
+        '<g transform="scale(0.1)"><path d="M0 0h50v50z" fill="none" stroke="#000" stroke-width="0.4"/></g>',
+      ),
+      { className: "P", precision: 0 },
+    );
+    expect(r.ok && r.code).toContain("[0.1, 0, 0, 0, 0, 0.1,");
+    expect(r.ok && r.code).toContain("..strokeWidth = 0.4");
+  });
+
+  it("inherits visibility, so a visible child of a hidden group is drawn", () => {
+    const r = convert(
+      wrap(
+        '<g visibility="hidden"><path visibility="visible" d="M0 0h9v9z"/><path d="M0 0h2v2z"/></g>',
+      ),
+    );
+    expect(r.shapeCount).toBe(1);
+  });
+
+  it("warns about nested svg, group opacity and percentages", () => {
+    const r = convert(
+      wrap(
+        '<svg x="5"><rect width="2" height="2"/></svg><g opacity="0.5"><rect width="2" height="2"/><rect width="50%" height="2"/></g>',
+      ),
+    );
+    const all = r.warnings.join("\n");
+    expect(all).toMatch(/Nested <svg>/);
+    expect(all).toMatch(/Group opacity/);
+    expect(all).toMatch(/Percentage lengths/);
+  });
+
+  it("draws a path up to its first error, like browsers", () => {
+    const r = convert(wrap('<path d="M0 0L10 0L10 10X"/>'));
+    expect(r.code).toContain("..lineTo(10, 10)");
+    expect(r.warnings.join()).toMatch(/cut short/);
+  });
+
+  it("does not treat Object.prototype names as colours", () => {
+    const r = convert(
+      wrap(
+        '<rect width="5" height="5" fill="constructor"/><rect width="2" height="2"/>',
+      ),
+    );
+    expect(r.shapeCount).toBe(1);
+    expect(r.warnings.join()).toMatch(/Unknown colour "constructor"/);
+  });
+});
+
 describe("parseTransform", () => {
   it("composes left to right", () => {
     const m = parseTransform("translate(10 0) scale(2)");

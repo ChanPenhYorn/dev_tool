@@ -241,7 +241,10 @@ export function parseColor(input: string): ParseResult {
     return { ok: true, color: { r, g, b, a }, format: "CSS hsl()" };
   }
 
-  const named = CSS_NAMED_COLORS[lower];
+  // hasOwn: "constructor" or "__proto__" must not match Object.prototype.
+  const named = Object.hasOwn(CSS_NAMED_COLORS, lower)
+    ? CSS_NAMED_COLORS[lower]
+    : undefined;
   if (named !== undefined) {
     if (lower === "transparent") {
       return {
@@ -315,7 +318,7 @@ export function formatColor(c: Rgba): ColorOutput[] {
           : `rgb(${c.r} ${c.g} ${c.b} / ${alpha})`,
     },
     {
-      label: "CSS hsl()",
+      label: "CSS hsl() (rounded)",
       code:
         c.a === 255
           ? `hsl(${h} ${s}% ${l}%)`

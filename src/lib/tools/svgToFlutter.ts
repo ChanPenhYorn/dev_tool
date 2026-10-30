@@ -2,7 +2,13 @@
 // the markup is parsed with DOMParser and never rendered or fetched.
 
 import { parseColor, type Rgba } from "./flutterColor";
-import { parsePathData, PathError, segBounds, type Seg } from "./svgPath";
+import {
+  numberList,
+  parsePathData,
+  PathError,
+  segBounds,
+  type Seg,
+} from "./svgPath";
 
 export interface SvgOptions {
   className: string;
@@ -43,14 +49,8 @@ export function parseTransform(text: string): Matrix {
   const rest = text.replace(re, "").replace(/[\s,]/g, "");
   if (rest !== "") throw new Error(`Unsupported transform: "${text}"`);
   for (const [, fn, body] of text.matchAll(re)) {
-    const v = body
-      .trim()
-      .split(/[\s,]+/)
-      .filter(Boolean)
-      .map(Number);
-    if (v.some((n) => !Number.isFinite(n))) {
-      throw new Error(`Bad numbers in transform: "${fn}(${body})"`);
-    }
+    // numberList also splits "10-5" into 10 and -5, as browsers do.
+    const v = numberList(body);
     const rad = (deg: number) => (deg * Math.PI) / 180;
     let t: Matrix;
     switch (fn) {
@@ -111,6 +111,8 @@ interface Style {
   lineCap: string;
   lineJoin: string;
   miterLimit: number;
+  /** Inherited: a child can be visible inside a hidden group. */
+  visibility: string;
 }
 
 const DEFAULT_STYLE: Style = {
@@ -124,9 +126,25 @@ const DEFAULT_STYLE: Style = {
   lineCap: "butt",
   lineJoin: "miter",
   miterLimit: 4,
+  visibility: "visible",
 };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const LENGTH_ATTRS = [
+  "x",
+  "y",
+  "width",
+  "height",
+  "rx",
+  "ry",
+  "r",
+  "cx",
+  "cy",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+];
 const SHAPES = new Set([
   "path",
   "rect",
@@ -206,17 +224,11 @@ function resolveStyle(el: Element, parent: Style): Style {
     lineCap: inherit(get("stroke-linecap")) ?? parent.lineCap,
     lineJoin: inherit(get("stroke-linejoin")) ?? parent.lineJoin,
     miterLimit: num(inherit(get("stroke-miterlimit")), parent.miterLimit),
+    visibility: inherit(get("visibility")) ?? parent.visibility,
   };
 }
 
-function points(value: string | null): number[] {
-  return (value ?? "")
-    .trim()
-    .split(/[\s,]+/)
-    .filter(Boolean)
-    .map(Number)
-    .filter((n) => Number.isFinite(n));
-}
+const points = numberList;
 
 /** Converts a basic shape to path segments, following SVG 2 rules. */
 function shapeSegs(el: Element): Seg[] {
@@ -340,12 +352,7 @@ class Collector {
     if (el.namespaceURI !== SVG_NS) return;
     if (SILENT.has(name)) return;
     const css = inlineStyle(el);
-    if (
-      attr(el, "display", css) === "none" ||
-      attr(el, "visibility", css) === "hidden"
-    ) {
-      return;
-    }
+    if (attr(el, "display", css) === "none") return;
     if (el.hasAttribute("class") && name !== "svg") {
       this.warnings.add(
         "class attributes are ignored, because <style> rules are not applied. Inline the styles as attributes.",
@@ -372,6 +379,16 @@ class Collector {
 
     if (CONTAINERS.has(name)) {
       const s = resolveStyle(el, style);
+      if (name === "svg" && el !== el.ownerDocument.documentElement) {
+        this.warnings.add(
+          "Nested <svg> elements are drawn as plain groups: their x, y and viewBox are ignored.",
+        );
+      }
+      if (s.opacity < style.opacity && el.children.length > 1) {
+        this.warnings.add(
+          "Group opacity is applied to each shape separately, so overlapping shapes in a translucent group look slightly different than in a browser.",
+        );
+      }
       for (const child of Array.from(el.children)) this.walk(child, s, m);
       return;
     }
@@ -398,18 +415,33 @@ class Collector {
       return;
     }
     const s = resolveStyle(el, style);
+    if (s.visibility === "hidden" || s.visibility === "collapse") return;
+    if (LENGTH_ATTRS.some((a) => el.getAttribute(a)?.trim().endsWith("%"))) {
+      this.warnings.add(
+        'Percentage lengths (for example width="50%") are read as plain numbers. Replace them with viewBox units.',
+      );
+    }
     let segs: Seg[];
     try {
       segs = shapeSegs(el);
     } catch (e) {
-      if (e instanceof PathError) {
+      if (!(e instanceof PathError)) throw e;
+      if (e.partial.length === 0) {
         this.warnings.add(`A <path> was skipped: ${e.message}`);
         return;
       }
-      throw e;
+      // Browsers draw a path up to its first error, so do the same.
+      this.warnings.add(
+        `A <path> was cut short at an error (${e.message}); the part before it is drawn, as browsers do.`,
+      );
+      segs = e.partial;
     }
     if (segs.length === 0) return;
-    const id = el.getAttribute("id");
+    // The id goes into a // comment, so keep it to one safe line.
+    const id = el
+      .getAttribute("id")
+      ?.replace(/[^\w-]/g, "_")
+      .slice(0, 40);
     this.shapes.push({
       segs,
       style: s,
@@ -449,6 +481,7 @@ function paintColor(
 }
 
 function fmt(n: number, precision: number): string {
+  if (!Number.isFinite(n)) throw new RangeError("non-finite");
   const s = Number(n.toFixed(precision)).toString();
   return s === "-0" ? "0" : s;
 }
@@ -520,13 +553,33 @@ function rootViewBox(
   const vb = points(svg.getAttribute("viewBox"));
   if (vb.length === 4 && vb[2] > 0 && vb[3] > 0)
     return vb as [number, number, number, number];
-  const w = parseFloat(svg.getAttribute("width") ?? "");
-  const h = parseFloat(svg.getAttribute("height") ?? "");
-  if (w > 0 && h > 0) return [0, 0, w, h];
+  // A percentage size has no fixed user-unit size; fall back to the bounds.
+  const dim = (v: string | null) =>
+    v && !v.trim().endsWith("%") ? parseFloat(v) : NaN;
+  const w = dim(svg.getAttribute("width"));
+  const h = dim(svg.getAttribute("height"));
+  if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+    return [0, 0, w, h];
+  }
   return segBounds(shapes.flatMap((s) => s.segs));
 }
 
 export function svgToFlutter(input: string, options: SvgOptions): SvgResult {
+  try {
+    return convert(input, options);
+  } catch (e) {
+    if (e instanceof RangeError) {
+      return {
+        ok: false,
+        error:
+          "Some numbers are too large to write as Dart doubles. Check the viewBox and coordinates.",
+      };
+    }
+    throw e;
+  }
+}
+
+function convert(input: string, options: SvgOptions): SvgResult {
   const text = input.trim();
   if (text === "")
     return { ok: false, error: "Paste SVG markup or path data." };
@@ -534,6 +587,9 @@ export function svgToFlutter(input: string, options: SvgOptions): SvgResult {
     ? options.className
     : "SvgPainter";
   const f = (n: number) => fmt(n, options.precision);
+  // Matrices and stroke settings are small numbers where rounding to the
+  // chosen precision could zero them out, so they keep at least 4 places.
+  const fx = (n: number) => fmt(n, Math.max(4, options.precision));
 
   let svg: Element;
   const collector = new Collector();
@@ -599,7 +655,7 @@ export function svgToFlutter(input: string, options: SvgOptions): SvgResult {
     const transformed = !isIdentity(shape.matrix);
     if (transformed) {
       usesTransform = true;
-      const [a, b, c, d, e, g] = shape.matrix.map(f);
+      const [a, b, c, d, e, g] = shape.matrix.map(fx);
       body.push("    canvas.save();");
       body.push(
         `    canvas.transform(Float64List.fromList([${a}, ${b}, 0, 0, ${c}, ${d}, 0, 0, 0, 0, 1, 0, ${e}, ${g}, 0, 1]));`,
@@ -621,13 +677,13 @@ export function svgToFlutter(input: string, options: SvgOptions): SvgResult {
       const p = [
         "Paint()",
         "..style = PaintingStyle.stroke",
-        `..strokeWidth = ${f(st.strokeWidth)}`,
+        `..strokeWidth = ${fx(st.strokeWidth)}`,
         `..color = const ${dartColor(stroke)}`,
       ];
       if (CAPS[st.lineCap]) p.push(`..strokeCap = ${CAPS[st.lineCap]}`);
       if (JOINS[st.lineJoin]) p.push(`..strokeJoin = ${JOINS[st.lineJoin]}`);
       if (st.lineJoin === "miter" && st.miterLimit !== 4) {
-        p.push(`..strokeMiterLimit = ${f(st.miterLimit)}`);
+        p.push(`..strokeMiterLimit = ${fx(st.miterLimit)}`);
       }
       body.push(`    canvas.drawPath(`);
       body.push(`      ${name},`);

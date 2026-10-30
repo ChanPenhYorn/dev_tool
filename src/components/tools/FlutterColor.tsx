@@ -10,8 +10,9 @@ const hex2 = (n: number) => n.toString(16).padStart(2, "0");
 
 export function FlutterColor() {
   const [input, setInput] = useState("");
-  // Opacity from the slider, in percent. Null keeps the input's own alpha.
-  const [opacity, setOpacity] = useState<number | null>(null);
+  // Alpha (0–255) chosen with the slider or kept across a colour pick.
+  // Null keeps the input's own alpha.
+  const [alpha, setAlpha] = useState<number | null>(null);
 
   const parsed = useMemo(
     () => (input.trim() === "" ? null : parseColor(input)),
@@ -22,20 +23,17 @@ export function FlutterColor() {
       parsed?.ok
         ? {
             ...parsed.color,
-            a:
-              opacity === null
-                ? parsed.color.a
-                : Math.round((opacity / 100) * 255),
+            a: alpha ?? parsed.color.a,
           }
         : null,
-    [parsed, opacity],
+    [parsed, alpha],
   );
   const outputs = useMemo(() => (color ? formatColor(color) : []), [color]);
   const alphaPercent = color ? Math.round((color.a / 255) * 100) : 100;
 
   const setText = (value: string) => {
     setInput(value);
-    setOpacity(null);
+    setAlpha(null);
   };
 
   return (
@@ -69,9 +67,9 @@ export function FlutterColor() {
                     : "#1e88e5"
                 }
                 onChange={(e) => {
-                  const keep = color && color.a !== 255 ? alphaPercent : null;
+                  const keep = color && color.a !== 255 ? color.a : null;
                   setInput(e.target.value.toUpperCase());
-                  setOpacity(keep);
+                  setAlpha(keep);
                 }}
                 className="h-6 w-8 cursor-pointer border-0 bg-transparent p-0"
               />
@@ -91,7 +89,7 @@ export function FlutterColor() {
         </div>
         <div id="color-status" className="space-y-2">
           {parsed?.ok === false && <Alert tone="error">{parsed.error}</Alert>}
-          {parsed?.ok && parsed.warning && opacity === null && (
+          {parsed?.ok && parsed.warning && alpha === null && (
             <Alert tone="warning">{parsed.warning}</Alert>
           )}
           {parsed?.ok && (
@@ -130,7 +128,9 @@ export function FlutterColor() {
               min={0}
               max={100}
               value={alphaPercent}
-              onChange={(e) => setOpacity(Number(e.target.value))}
+              onChange={(e) =>
+                setAlpha(Math.round((Number(e.target.value) / 100) * 255))
+              }
               className="w-full accent-[var(--accent)]"
             />
           </div>

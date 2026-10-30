@@ -29,7 +29,25 @@ export type Seg =
     }
   | { c: "Z" };
 
-export class PathError extends Error {}
+export class PathError extends Error {
+  /** Segments parsed before the error; browsers still draw these. */
+  partial: Seg[] = [];
+}
+
+const NUMBER = /[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g;
+
+/**
+ * Numbers in a list such as points="0,0 10-5", where a sign also separates
+ * numbers. Non-finite values (1e400) are dropped.
+ */
+export function numberList(text: string | null): number[] {
+  return (
+    (text ?? "")
+      .match(NUMBER)
+      ?.map(Number)
+      .filter((n) => Number.isFinite(n)) ?? []
+  );
+}
 
 const ARG_COUNT: Record<string, number> = {
   M: 2,
@@ -74,7 +92,11 @@ class Scanner {
       );
     }
     this.i += m[0].length;
-    return Number(m[0]);
+    const n = Number(m[0]);
+    if (!Number.isFinite(n)) {
+      throw new PathError(`Number out of range: "${m[0]}"`);
+    }
+    return n;
   }
 
   /** Arc flags are a single 0 or 1 and may be written without separators. */
@@ -110,117 +132,126 @@ export function parsePathData(d: string): Seg[] {
     );
   }
 
-  while (!sc.done()) {
-    const next = sc.peekCommand();
-    if (next) {
-      cmd = next;
-      sc.i++;
-    } else if (cmd === null || cmd === "Z" || cmd === "z") {
-      throw new PathError(`Unexpected "${d[sc.i]}" at position ${sc.i + 1}`);
-    }
-    const c: string = cmd!;
-    const up = c.toUpperCase();
-    const rel = c !== up;
-    const ox = rel ? cx : 0;
-    const oy = rel ? cy : 0;
+  try {
+    parseCommands();
+  } catch (e) {
+    if (e instanceof PathError) e.partial = out;
+    throw e;
+  }
+  return out;
 
-    if (up === "Z") {
-      out.push({ c: "Z" });
-      cx = sx;
-      cy = sy;
-      lastC = lastQ = null;
-      continue;
-    }
-    if (ARG_COUNT[up] === undefined)
-      throw new PathError(`Unknown command "${c}"`);
+  function parseCommands() {
+    while (!sc.done()) {
+      const next = sc.peekCommand();
+      if (next) {
+        cmd = next;
+        sc.i++;
+      } else if (cmd === null || cmd === "Z" || cmd === "z") {
+        throw new PathError(`Unexpected "${d[sc.i]}" at position ${sc.i + 1}`);
+      }
+      const c: string = cmd!;
+      const up = c.toUpperCase();
+      const rel = c !== up;
+      const ox = rel ? cx : 0;
+      const oy = rel ? cy : 0;
 
-    switch (up) {
-      case "M": {
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        sx = cx;
-        sy = cy;
-        out.push({ c: "M", x: cx, y: cy });
-        // Extra coordinate pairs after a moveto are implicit linetos.
-        cmd = rel ? "l" : "L";
+      if (up === "Z") {
+        out.push({ c: "Z" });
+        cx = sx;
+        cy = sy;
         lastC = lastQ = null;
-        break;
+        continue;
       }
-      case "L":
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "L", x: cx, y: cy });
-        lastC = lastQ = null;
-        break;
-      case "H":
-        cx = ox + sc.number();
-        out.push({ c: "L", x: cx, y: cy });
-        lastC = lastQ = null;
-        break;
-      case "V":
-        cy = oy + sc.number();
-        out.push({ c: "L", x: cx, y: cy });
-        lastC = lastQ = null;
-        break;
-      case "C": {
-        const x1 = ox + sc.number();
-        const y1 = oy + sc.number();
-        const x2 = ox + sc.number();
-        const y2 = oy + sc.number();
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "C", x1, y1, x2, y2, x: cx, y: cy });
-        lastC = [x2, y2];
-        lastQ = null;
-        break;
-      }
-      case "S": {
-        const x1: number = lastC ? 2 * cx - lastC[0] : cx;
-        const y1: number = lastC ? 2 * cy - lastC[1] : cy;
-        const x2 = ox + sc.number();
-        const y2 = oy + sc.number();
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "C", x1, y1, x2, y2, x: cx, y: cy });
-        lastC = [x2, y2];
-        lastQ = null;
-        break;
-      }
-      case "Q": {
-        const x1 = ox + sc.number();
-        const y1 = oy + sc.number();
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "Q", x1, y1, x: cx, y: cy });
-        lastQ = [x1, y1];
-        lastC = null;
-        break;
-      }
-      case "T": {
-        const x1: number = lastQ ? 2 * cx - lastQ[0] : cx;
-        const y1: number = lastQ ? 2 * cy - lastQ[1] : cy;
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "Q", x1, y1, x: cx, y: cy });
-        lastQ = [x1, y1];
-        lastC = null;
-        break;
-      }
-      case "A": {
-        const rx = Math.abs(sc.number());
-        const ry = Math.abs(sc.number());
-        const rot = sc.number();
-        const large = sc.flag();
-        const sweep = sc.flag();
-        cx = ox + sc.number();
-        cy = oy + sc.number();
-        out.push({ c: "A", rx, ry, rot, large, sweep, x: cx, y: cy });
-        lastC = lastQ = null;
-        break;
+      if (ARG_COUNT[up] === undefined)
+        throw new PathError(`Unknown command "${c}"`);
+
+      switch (up) {
+        case "M": {
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          sx = cx;
+          sy = cy;
+          out.push({ c: "M", x: cx, y: cy });
+          // Extra coordinate pairs after a moveto are implicit linetos.
+          cmd = rel ? "l" : "L";
+          lastC = lastQ = null;
+          break;
+        }
+        case "L":
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "L", x: cx, y: cy });
+          lastC = lastQ = null;
+          break;
+        case "H":
+          cx = ox + sc.number();
+          out.push({ c: "L", x: cx, y: cy });
+          lastC = lastQ = null;
+          break;
+        case "V":
+          cy = oy + sc.number();
+          out.push({ c: "L", x: cx, y: cy });
+          lastC = lastQ = null;
+          break;
+        case "C": {
+          const x1 = ox + sc.number();
+          const y1 = oy + sc.number();
+          const x2 = ox + sc.number();
+          const y2 = oy + sc.number();
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "C", x1, y1, x2, y2, x: cx, y: cy });
+          lastC = [x2, y2];
+          lastQ = null;
+          break;
+        }
+        case "S": {
+          const x1: number = lastC ? 2 * cx - lastC[0] : cx;
+          const y1: number = lastC ? 2 * cy - lastC[1] : cy;
+          const x2 = ox + sc.number();
+          const y2 = oy + sc.number();
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "C", x1, y1, x2, y2, x: cx, y: cy });
+          lastC = [x2, y2];
+          lastQ = null;
+          break;
+        }
+        case "Q": {
+          const x1 = ox + sc.number();
+          const y1 = oy + sc.number();
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "Q", x1, y1, x: cx, y: cy });
+          lastQ = [x1, y1];
+          lastC = null;
+          break;
+        }
+        case "T": {
+          const x1: number = lastQ ? 2 * cx - lastQ[0] : cx;
+          const y1: number = lastQ ? 2 * cy - lastQ[1] : cy;
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "Q", x1, y1, x: cx, y: cy });
+          lastQ = [x1, y1];
+          lastC = null;
+          break;
+        }
+        case "A": {
+          const rx = Math.abs(sc.number());
+          const ry = Math.abs(sc.number());
+          const rot = sc.number();
+          const large = sc.flag();
+          const sweep = sc.flag();
+          cx = ox + sc.number();
+          cy = oy + sc.number();
+          out.push({ c: "A", rx, ry, rot, large, sweep, x: cx, y: cy });
+          lastC = lastQ = null;
+          break;
+        }
       }
     }
   }
-  return out;
 }
 
 /** Loose bounds from end and control points, for paths without a viewBox. */

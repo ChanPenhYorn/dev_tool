@@ -34,3 +34,11 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 - Search Console Overview: 21 indexed pages, 18 web search clicks in the chart range (about 2026-10-19 to 2026-10-28).
 - Cloudflare page views export for the 24 hours to 2026-10-28 15:15 Cambodia time (UTC+7): **909 in total, 22 between 15:00 on Oct 27 and 09:00 on Oct 28, 887 between 09:00 and 15:15 on Oct 28.** Daytime views match the hours we were working on the site (ad changes, deploys, browser checks), so most are taken to be our own. A shared link with real visitors cannot be ruled out from this export alone; a breakdown by country, referrer and device would settle it.
 - The 22 overnight page views are the best rough guide to real traffic for that day.
+
+## 4. Review around 2026-11-20
+
+Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:
+
+- **Queries and pages:** rewrite titles and descriptions for pages with impressions but few clicks.
+- **Countries:** decide on a Khmer version. Only if Cambodia is a meaningful share of clicks or impressions, or Khmer-language queries appear, test one or two Khmer guides with `hreflang` links to the English pages. Otherwise stay English-only (the site's scope in CLAUDE.md).
+- **Referrers** (Cloudflare Web Analytics): visits from dev.to and linkedin.com decide whether to keep writing dev.to articles.

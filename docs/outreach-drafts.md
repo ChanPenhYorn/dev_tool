@@ -328,7 +328,7 @@ class CheckIconPainter extends CustomPainter {
 
 Use it with `CustomPaint(size: const Size(48, 48), painter: const CheckIconPainter())`.
 
-### Gotchas that cost me time
+### Gotchas worth knowing
 
 - **Default fill is black.** An SVG shape with no `fill` attribute is filled black, and `stroke` defaults to none. `fill="none"` on the root is inherited by every child.
 - **`<line>` is never filled**, even if a fill is inherited. Only its stroke draws.

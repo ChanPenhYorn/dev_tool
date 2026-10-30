@@ -24,6 +24,7 @@ Research (market-research.md) recommends **privacy-first JSON and API-payload de
 | `/tools/json-to-dart/` | Null-safe Dart classes, plain, json_serializable or freezed, Flutter log repair | Done 2026-10-23 (growth-audit.md §6 #1) |
 | `/tools/regex-tester/` | JavaScript regex: highlights, groups, replace preview, worker with 2 s time limit | Done 2026-10-23 at the owner's request, deployed 2026-10-28 (see regex-tester.md) |
 | `/tools/flutter-color/` | Hex, rgb(), hsl() and CSS names to Flutter `Color` and back, opacity via round(opacity × 255), Flutter 3.27+ APIs | Done 2026-10-30 (next-tools-research.md #1) |
+| `/tools/svg-to-flutter/` | SVG markup or path data to a Flutter `CustomPainter`: all path commands, basic shapes, transforms, inherited styles | Done 2026-10-30 (next-tools-research.md #2) |
 | `/guides/` + 3 guides | JWT verification, JSON errors, Unix timestamps | Done |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Required pages | Done (contact address pending) |
 | `/sitemap.xml`, `/robots.txt`, `404.html` | Technical SEO | Done |

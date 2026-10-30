@@ -120,6 +120,23 @@ export const TOOLS: ToolMeta[] = [
     ],
   },
   {
+    slug: "svg-to-flutter",
+    name: "SVG to Flutter CustomPainter",
+    title: "SVG to Flutter CustomPainter – Path Converter",
+    description:
+      "Convert SVG icons or path data to a Flutter CustomPainter with Path code, colours, strokes and transforms. Checked against Chrome's rendering. Runs in your browser.",
+    summary: "Turn an SVG icon or path into Flutter CustomPainter code.",
+    category: "Flutter",
+    keywords: [
+      "svg to flutter",
+      "svg to flutter path",
+      "svg to custompainter",
+      "svg to flutter code",
+      "svg path converter",
+      "flutter custom paint",
+    ],
+  },
+  {
     slug: "jwt-decoder",
     name: "JWT Decoder",
     title: "JWT Decoder – Inspect Header, Payload and Expiry",

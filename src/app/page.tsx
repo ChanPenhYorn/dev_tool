@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { pageMetadata } from "@/lib/metadata";
 import {
+  getGuide,
+  getTool,
   GUIDES,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -19,6 +21,10 @@ export const metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
 });
+
+/** Tools and guides for the Flutter section, in display order. */
+const FLUTTER_TOOLS = ["json-to-dart", "flutter-color", "svg-to-flutter"];
+const FLUTTER_GUIDES = ["flutter-json-type-errors", "flutter-datetime-json"];
 
 const POINTS = [
   {
@@ -54,8 +60,9 @@ export default function Home() {
           Developer tools that keep your data in your browser
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-fg-muted">
-          Format and compare JSON, decode JWTs, encode URLs and convert Unix
-          timestamps. Free, fast and without accounts.
+          Format and compare JSON, decode JWTs, test regexes, encode URLs and
+          Base64, convert timestamps, and generate Flutter code from JSON,
+          colours and SVG. Free, fast and without accounts.
         </p>
       </section>
 
@@ -64,6 +71,50 @@ export default function Home() {
           Tools
         </h2>
         <ToolDirectory tools={TOOLS} />
+      </section>
+
+      <section aria-labelledby="flutter-heading" className="mt-16">
+        <h2 id="flutter-heading" className="text-xl font-semibold">
+          For Flutter developers
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+          Generated Dart is checked on a real Flutter SDK before it is
+          published, and each page says which version.
+        </p>
+        <div className="mt-5 grid gap-6 sm:grid-cols-2">
+          <ul className="space-y-3">
+            {FLUTTER_TOOLS.map((slug) => {
+              const t = getTool(slug);
+              return (
+                <li key={slug}>
+                  <Link href={`/tools/${slug}/`} className="group block">
+                    <span className="font-medium group-hover:text-accent">
+                      {t.name}
+                    </span>
+                    <span className="block text-sm text-fg-muted">
+                      {t.summary}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="space-y-3">
+            {FLUTTER_GUIDES.map((slug) => {
+              const g = getGuide(slug);
+              return (
+                <li key={slug}>
+                  <Link href={`/guides/${slug}/`} className="group block">
+                    <span className="font-medium group-hover:text-accent">
+                      {g.title}
+                    </span>
+                    <span className="block text-sm text-fg-muted">Guide</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="why-heading" className="mt-16">

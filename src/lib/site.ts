@@ -14,7 +14,7 @@ export const SITE_TAGLINE = "Free developer tools that run in your browser";
 /** Named on /about/, in guide bylines and as the guides' schema.org author. */
 export const AUTHOR_NAME = "Yorn Chanpenh";
 export const SITE_DESCRIPTION =
-  "Free JSON formatter, JSON diff, JSON to Dart, JWT decoder, regex tester, URL encoder, Base64 and timestamp converter, all running locally in your browser.";
+  "Free JSON formatter, JSON diff, JWT decoder, regex tester and more, plus Flutter tools: JSON to Dart, hex to Color, SVG to CustomPainter. All in-browser.";
 
 /** Optional public contact address. Leave empty until one exists. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";

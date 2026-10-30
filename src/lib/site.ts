@@ -137,6 +137,23 @@ export const TOOLS: ToolMeta[] = [
     ],
   },
   {
+    slug: "flutter-box-shadow",
+    name: "Flutter BoxShadow Generator",
+    title: "Flutter BoxShadow Generator – CSS box-shadow to Flutter",
+    description:
+      "Design Flutter BoxShadows with a live preview, use Material elevation presets, or convert CSS box-shadow with the correct blurRadius. Runs in your browser.",
+    summary: "Design BoxShadows or convert CSS box-shadow to Flutter.",
+    category: "Flutter",
+    keywords: [
+      "flutter box shadow generator",
+      "flutter shadow generator",
+      "css box shadow to flutter",
+      "boxshadow blurradius",
+      "kElevationToShadow",
+      "flutter drop shadow",
+    ],
+  },
+  {
     slug: "jwt-decoder",
     name: "JWT Decoder",
     title: "JWT Decoder – Inspect Header, Payload and Expiry",

@@ -23,7 +23,12 @@ export const metadata = pageMetadata({
 });
 
 /** Tools and guides for the Flutter section, in display order. */
-const FLUTTER_TOOLS = ["json-to-dart", "flutter-color", "svg-to-flutter"];
+const FLUTTER_TOOLS = [
+  "json-to-dart",
+  "flutter-color",
+  "flutter-box-shadow",
+  "svg-to-flutter",
+];
 const FLUTTER_GUIDES = ["flutter-json-type-errors", "flutter-datetime-json"];
 
 const POINTS = [

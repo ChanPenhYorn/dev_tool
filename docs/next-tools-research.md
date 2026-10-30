@@ -23,7 +23,7 @@ Date: 2026-10-30. Follows growth-audit.md §5–6, whose three picks (JSON to Da
 
 ## Recommendation
 
-1. **Flutter Color converter** (`/tools/flutter-color/`). Small, clear demand wording ("converter", "online"), no web tool in the results, and it links naturally to JSON to Dart and the Flutter guides. Conversions must be checked on a real Flutter SDK, including current opacity APIs, before publishing.
+1. **Flutter Color converter** (`/tools/flutter-color/`). **Built 2026-10-30.** Checks: 1,304 generated Flutter expressions give the expected `toARGB32()` on Flutter 3.47.7 with no `flutter analyze` deprecation warnings; 1,500 random `hsl()`/`rgb()`/`rgba()` inputs and the 149 named colours match Chrome's canvas parser; no horizontal scroll at 375 px. Small, clear demand wording ("converter", "online"), no web tool in the results, and it links naturally to JSON to Dart and the Flutter guides. Conversions must be checked on a real Flutter SDK, including current opacity APIs, before publishing.
 2. **SVG path to Flutter `CustomPainter`.** Strongest gap but the most work: path commands, transforms and viewBox scaling. Scope it to `<path>` data first, and render the generated painter in Flutter to check it.
 3. Revisit BoxShadow/gradient and JSON Schema after Search Console shows which Flutter and JSON pages earn impressions (from about 2026-11-20).
 

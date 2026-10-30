@@ -27,7 +27,8 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 export const PAYPAL_URL = (process.env.NEXT_PUBLIC_PAYPAL_URL ?? "").trim();
 export const PAYPAL_ENABLED = PAYPAL_URL.length > 0;
 
-export type ToolCategory = "JSON" | "Text" | "Encoding" | "Auth" | "Time";
+export type ToolCategory =
+  "JSON" | "Text" | "Encoding" | "Auth" | "Time" | "Flutter";
 
 export interface ToolMeta {
   slug: string;
@@ -99,6 +100,23 @@ export const TOOLS: ToolMeta[] = [
       "null safety",
       "json to dart freezed",
       "freezed json generator",
+    ],
+  },
+  {
+    slug: "flutter-color",
+    name: "Flutter Color Converter",
+    title: "Hex to Flutter Color Converter – Color(0xFF…) and CSS",
+    description:
+      "Convert hex, rgb(), hsl() and CSS names to Flutter Color(0xAARRGGBB), fromARGB, fromRGBO and withValues, or Flutter colours back to CSS. Runs in your browser.",
+    summary: "Convert hex and CSS colours to Flutter Color code and back.",
+    category: "Flutter",
+    keywords: [
+      "hex to flutter color",
+      "flutter color from hex",
+      "flutter color code",
+      "flutter color opacity",
+      "withValues alpha",
+      "css to flutter color",
     ],
   },
   {

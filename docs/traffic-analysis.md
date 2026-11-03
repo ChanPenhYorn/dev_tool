@@ -11,6 +11,8 @@ How to read the site's traffic numbers without counting our own visits. Started 
 | **Cloudflare "Web Traffic" / requests** | Every HTTP request: HTML, JS, CSS, fonts, icons, bots | Not visitors. One page load is many requests. Do not use it for growth. |
 | **Adsterra dashboard** | Ad impressions, CPM, revenue | Ad income. Impressions are lower than page views because of content blockers and unfilled units. |
 
+- **Beware the apex soft 404.** `yornchanpenh.com` is the Cloudflare Pages project `yornchanpenh` (which also owns `www` and `test2`). It returns **HTTP 200 with the homepage** for any unknown path, so scanner probes such as `/.git/config` and `/wp-admin/install.php` are counted as page views. The tool host is a Worker with `not_found_handling: "404-page"` and returns real 404s. Evidence and the fix are in `bot-traffic-audit.md` §1 and §6.
+
 ## 2. Keep our own visits out
 
 - **Owner exclusion:** open https://tool.yornchanpenh.com/exclude/ in every browser and device you use (including the Chrome profile Claude uses for browser tests) and press "Exclude this browser". That browser then loads no ads and, once the manual beacon below is set up, no analytics. The flag is the local-storage key `devpenh-owner` (`src/lib/owner.ts`). Private windows and cleared site data reset it.
@@ -28,12 +30,49 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 | Week ending | Search clicks | Search impressions | CF page views | CF visits | Top referrer | Adsterra impressions | Adsterra revenue | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits; dev.to article published (outreach-drafts.md) |
+| 2026-11-02 | | | | | | | | Not read from the dashboards. Edge-request baseline measured via GraphQL instead — see below. |
 
 ### 2026-10-28 baseline
 
 - Search Console Overview: 21 indexed pages, 18 web search clicks in the chart range (about 2026-10-19 to 2026-10-28).
 - Cloudflare page views export for the 24 hours to 2026-10-28 15:15 Cambodia time (UTC+7): **909 in total, 22 between 15:00 on Oct 27 and 09:00 on Oct 28, 887 between 09:00 and 15:15 on Oct 28.** Daytime views match the hours we were working on the site (ad changes, deploys, browser checks), so most are taken to be our own. A shared link with real visitors cannot be ruled out from this export alone; a breakdown by country, referrer and device would settle it.
 - The 22 overnight page views are the best rough guide to real traffic for that day.
+
+### 2026-11-02 measured baseline
+
+Measured 2026-11-03 from the Cloudflare GraphQL API (`httpRequestsAdaptiveGroups`, HTML responses only). This is **edge request data, not the Web Analytics beacon**, so it is not comparable to the "CF page views" column above. Method, caveats and the rule set: `bot-traffic-audit.md`.
+
+This settles the open question from 2026-10-28. The breakdown by country, device and path says the daytime spike was **not** a shared link arriving — it was bots plus our own sessions.
+
+`tool.yornchanpenh.com` — 11 days to 2026-11-02:
+
+| Stage | Total | Per day | Per week |
+|---|---|---|---|
+| Raw HTML page requests | 13,190 | 1,199 | 8,394 |
+| After scanner-path filter | 11,300 | 1,027 | 7,191 |
+| Plausible human (200 + real browser UA + known OS) | 4,210 | 383 | 2,679 |
+| …of which from Cambodia | 3,180 | 289 | 2,023 |
+| **Plausible human, non-KH** | **1,030** | **94** | **655** |
+
+`yornchanpenh.com` — 13 days to 2026-11-02:
+
+| Stage | Total | Per day | Per week |
+|---|---|---|---|
+| Raw HTML page requests | 12,430 | 956 | 6,693 |
+| After scanner-path filter | 6,000 | 462 | 3,231 |
+| Real paths only | ~1,270 | 98 | ~685 |
+
+What inflates these numbers:
+
+- **Apex soft 404** (§1): only `/` is a real path on the apex. The other 29 top paths are probes.
+- **40% verified bots** on the tool host, 4,630 of them "Monitoring & Analytics" uptime monitors.
+- **23% of tool-host requests are 404s** — path probing.
+- **75.5% of "human" tool-host traffic is from Cambodia** — our own sessions.
+- **Desktop : mobile is 17:1.** Real consumer traffic is about 60% mobile, so the mobile share (730 requests) is the more believable slice.
+
+Revised estimate of real traffic: **~94 non-KH page views per day** on the tool host. The 22 overnight views on 2026-10-28 were the right order of magnitude; the true figure is a little higher and still small.
+
+Revenue implication at Adsterra's ~$1–2 popunder CPM: **~$1–3 per week**. Adsterra's $5 minimum payout means a payment every 2–5 weeks. Do not raise ad density to close that gap — it will not work at this volume.
 
 ## 4. Review around 2026-11-20
 

@@ -30,7 +30,7 @@ afterEach(() => {
 });
 
 async function renderSlot(
-  placement: "top" | "tool-top" | "tool" | "sidebar" = "tool",
+  placement: "top" | "tool-top" | "tool-mid" | "tool" | "sidebar" = "tool",
 ) {
   const { AdSlot } = await import("./AdSlot");
   return render(<AdSlot placement={placement} />);
@@ -77,6 +77,13 @@ describe("AdSlot", () => {
     const { container } = await renderSlot("tool-top");
     expect(screen.queryByTitle("Advertisement")).toBeNull();
     expect(container.innerHTML).toBe("");
+  });
+
+  it("loads the after-tool unit on phones", async () => {
+    viewportWidth = 400;
+    await renderSlot("tool-mid");
+    const frame = screen.getByTitle("Advertisement") as HTMLIFrameElement;
+    expect(frame.src).toContain("unit=rectangle");
   });
 
   it("keeps the ad when the frame reports it loaded", async () => {

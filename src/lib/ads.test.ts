@@ -109,6 +109,12 @@ describe("adUnitFor", () => {
     expect(adUnitFor("tool-top", desktop)).toBe("leaderboard");
   });
 
+  it("shows the after-tool unit on phones only", () => {
+    expect(adUnitFor("tool-mid", phone)).toBe("rectangle");
+    expect(adUnitFor("tool-mid", tablet)).toBeNull();
+    expect(adUnitFor("tool-mid", desktop)).toBeNull();
+  });
+
   it("shows the top banner at every width", () => {
     expect(adUnitFor("top", phone)).toBe("rectangle");
     expect(adUnitFor("top", desktop)).toBe("leaderboard");

@@ -52,6 +52,7 @@ export function AdSlot({ placement }: { placement: AdPlacement }) {
 const WRAPPER: Record<AdPlacement, string> = {
   top: "mt-8",
   "tool-top": "mt-6 hidden md:block",
+  "tool-mid": "mt-10 md:hidden",
   tool: "mt-12",
   sidebar: "hidden lg:block",
   inline: "my-10",
@@ -111,7 +112,13 @@ function AdFrame({ placement }: { placement: AdPlacement }) {
   if (unit === "none") return null;
   if (status === "failed") {
     // A house card above the content pushes it down for nothing; drop it.
-    if (placement === "top" || placement === "tool-top") return null;
+    if (
+      placement === "top" ||
+      placement === "tool-top" ||
+      placement === "tool-mid"
+    ) {
+      return null;
+    }
     return <AdFallback className={WRAPPER[placement]} />;
   }
 

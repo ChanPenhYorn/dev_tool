@@ -104,6 +104,8 @@ export function ToolPage({
         </div>
       </aside>
 
+      <AdSlot placement="tool-mid" />
+
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="prose-content min-w-0 max-w-3xl">{docs}</article>
         <aside className="space-y-8 text-sm">

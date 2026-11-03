@@ -110,11 +110,14 @@ export function isSeparateAdOrigin(
 export type AdUnitName = "leaderboard" | "rectangle" | "native";
 
 /**
- * Where a slot sits. "tool" is the bottom of a tool page, "sidebar" the tool
- * page's desktop sidebar, "inline" between guide sections, "guide" after a
- * guide, and "page" the bottom of the homepage and guide index.
+ * Where a slot sits. "top" is under the heading of the homepage, guide index
+ * and guides (never tool pages, so the tool stays first on screen), "tool" the
+ * bottom of a tool page, "sidebar" the tool page's desktop sidebar, "inline"
+ * between guide sections, "guide" after a guide, and "page" the bottom of the
+ * homepage and guide index.
  */
-export type AdPlacement = "tool" | "sidebar" | "inline" | "guide" | "page";
+export type AdPlacement =
+  "top" | "tool" | "sidebar" | "inline" | "guide" | "page";
 
 /**
  * The unit a placement shows at the current viewport, or null if it shows

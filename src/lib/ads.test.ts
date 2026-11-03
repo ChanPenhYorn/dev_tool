@@ -103,6 +103,11 @@ describe("adUnitFor", () => {
     expect(adUnitFor("sidebar", desktop)).toBe("rectangle");
   });
 
+  it("shows the top banner at every width", () => {
+    expect(adUnitFor("top", phone)).toBe("rectangle");
+    expect(adUnitFor("top", desktop)).toBe("leaderboard");
+  });
+
   it("uses banners for inline and page slots and native after guides", () => {
     expect(adUnitFor("inline", phone)).toBe("rectangle");
     expect(adUnitFor("inline", desktop)).toBe("leaderboard");

@@ -50,6 +50,7 @@ export function AdSlot({ placement }: { placement: AdPlacement }) {
 // Hides a slot with CSS at the widths where adUnitFor gives it no unit, so no
 // space is reserved there before mount.
 const WRAPPER: Record<AdPlacement, string> = {
+  top: "mt-8",
   tool: "mt-12",
   sidebar: "hidden lg:block",
   inline: "my-10",
@@ -107,7 +108,11 @@ function AdFrame({ placement }: { placement: AdPlacement }) {
   }, [frameLoaded, status]);
 
   if (unit === "none") return null;
-  if (status === "failed") return <AdFallback className={WRAPPER[placement]} />;
+  if (status === "failed") {
+    // A house card above the content pushes it down for nothing; drop it.
+    if (placement === "top") return null;
+    return <AdFallback className={WRAPPER[placement]} />;
+  }
 
   const reserved =
     placement === "guide" || placement === "sidebar"

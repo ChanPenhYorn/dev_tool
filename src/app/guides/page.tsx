@@ -20,6 +20,7 @@ export default function Page() {
         Short, practical explanations of the problems these tools help with.
         Examples are checked against real runtimes.
       </p>
+      <AdSlot placement="top" />
       <ul className="mt-8 divide-y divide-border">
         {GUIDES.map((g) => (
           <li key={g.slug} className="py-5">

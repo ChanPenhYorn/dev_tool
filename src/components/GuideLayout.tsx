@@ -106,6 +106,7 @@ export function GuideLayout({
           · Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
         </p>
       </header>
+      <AdSlot placement="top" />
       <article className="prose-content mt-8">
         {blocks.slice(0, midAd === -1 ? undefined : midAd)}
         {midAd !== -1 && (

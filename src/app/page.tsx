@@ -71,7 +71,9 @@ export default function Home() {
         </p>
       </section>
 
-      <section aria-labelledby="tools-heading">
+      <AdSlot placement="top" />
+
+      <section aria-labelledby="tools-heading" className="mt-8">
         <h2 id="tools-heading" className="sr-only">
           Tools
         </h2>

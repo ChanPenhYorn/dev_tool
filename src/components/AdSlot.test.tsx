@@ -29,7 +29,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderSlot(placement: "tool" | "sidebar" = "tool") {
+async function renderSlot(placement: "top" | "tool" | "sidebar" = "tool") {
   const { AdSlot } = await import("./AdSlot");
   return render(<AdSlot placement={placement} />);
 }
@@ -60,6 +60,14 @@ describe("AdSlot", () => {
     expect(screen.queryByTitle("Advertisement")).toBeNull();
     expect(screen.getByText("From DevPenh")).toBeTruthy();
     expect(screen.getByRole("link", { name: "All tools" })).toBeTruthy();
+  });
+
+  it("drops a failed top banner instead of showing the house card", async () => {
+    const { container } = await renderSlot("top");
+    reportStatus("failed");
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+    expect(screen.queryByText("From DevPenh")).toBeNull();
+    expect(container.innerHTML).toBe("");
   });
 
   it("keeps the ad when the frame reports it loaded", async () => {

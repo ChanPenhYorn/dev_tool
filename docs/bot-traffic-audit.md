@@ -85,25 +85,32 @@ measure real traffic) and one affiliate or sponsor slot on
 
 ## 5. WAF rules to apply
 
-Free plan allows 5 custom rules. These three are safe — none of them can match a
-real page on either site.
+Free plan allows 5 custom rules and does not allow the regex `matches` operator
+("not entitled … a Business plan or a WAF Advanced plan is required"), so these
+use `contains`, `ends_with` and `lower()`. These three are safe — none of them can
+match a real page on either site.
+
+**Status: applied 2026-11-03 via the dashboard.** Verified from outside:
+`/.git/config`, `/.env`, `/index.php`, `/wp-login.php`, and the `python-requests`,
+`Go-http-client`, `AhrefsBot` and empty user agents all return 403; normal pages
+and a Googlebot user agent return 200.
 
 **Rule 1 — Block exploit and scanner paths** (action: Block)
 
 ```
-(http.request.uri.path matches ".*(wp-admin|wp-includes|wp-content|wp-login|xmlrpc\.php|wp-config|wlwmanifest\.xml|phpmyadmin|phpinfo\.php|/admin\.php|install\.php|/\.env|/\.git|/\.svn|/\.aws|\.DS_Store|settings\.php|amplify\.yml|media/system/js).*")
+(http.request.uri.path contains "wp-admin") or (http.request.uri.path contains "wp-includes") or (http.request.uri.path contains "wp-content") or (http.request.uri.path contains "wp-login") or (http.request.uri.path contains "wp-config") or (http.request.uri.path contains "xmlrpc.php") or (http.request.uri.path contains "wlwmanifest.xml") or (http.request.uri.path contains "phpmyadmin") or (http.request.uri.path contains "phpinfo.php") or (http.request.uri.path contains "/admin.php") or (http.request.uri.path contains "install.php") or (http.request.uri.path contains "/.env") or (http.request.uri.path contains "/.git") or (http.request.uri.path contains "/.svn") or (http.request.uri.path contains "/.aws") or (http.request.uri.path contains ".DS_Store") or (http.request.uri.path contains "settings.php") or (http.request.uri.path contains "amplify.yml") or (http.request.uri.path contains "media/system/js")
 ```
 
 **Rule 2 — Block empty and scanner user agents** (action: Block)
 
 ```
-(http.user_agent eq "" or http.user_agent matches "(?i).*(sqlmap|nikto|nmap|masscan|zgrab|censys|python-requests|python-urllib|go-http-client|libwww|scrapy|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|headlesschrome|phantomjs).*")
+(http.user_agent eq "") or (lower(http.user_agent) contains "sqlmap") or (lower(http.user_agent) contains "nikto") or (lower(http.user_agent) contains "nmap") or (lower(http.user_agent) contains "masscan") or (lower(http.user_agent) contains "zgrab") or (lower(http.user_agent) contains "censys") or (lower(http.user_agent) contains "python-requests") or (lower(http.user_agent) contains "python-urllib") or (lower(http.user_agent) contains "go-http-client") or (lower(http.user_agent) contains "libwww") or (lower(http.user_agent) contains "scrapy") or (lower(http.user_agent) contains "semrush") or (lower(http.user_agent) contains "ahrefs") or (lower(http.user_agent) contains "mj12bot") or (lower(http.user_agent) contains "dotbot") or (lower(http.user_agent) contains "petalbot") or (lower(http.user_agent) contains "bytespider") or (lower(http.user_agent) contains "headlesschrome") or (lower(http.user_agent) contains "phantomjs")
 ```
 
 **Rule 3 — Block script extensions on a static site** (action: Block)
 
 ```
-(http.request.uri.path matches ".*\.(php|asp|aspx|jsp|cgi|bak|old|sql|env)$")
+(ends_with(http.request.uri.path, ".php")) or (ends_with(http.request.uri.path, ".asp")) or (ends_with(http.request.uri.path, ".aspx")) or (ends_with(http.request.uri.path, ".jsp")) or (ends_with(http.request.uri.path, ".cgi")) or (ends_with(http.request.uri.path, ".bak")) or (ends_with(http.request.uri.path, ".old")) or (ends_with(http.request.uri.path, ".sql")) or (ends_with(http.request.uri.path, ".env"))
 ```
 
 Apply with `node scripts/cloudflare-waf.mjs --apply` (needs a token with

@@ -103,6 +103,12 @@ describe("adUnitFor", () => {
     expect(adUnitFor("sidebar", desktop)).toBe("rectangle");
   });
 
+  it("shows the tool-page top banner from 768px only", () => {
+    expect(adUnitFor("tool-top", phone)).toBeNull();
+    expect(adUnitFor("tool-top", tablet)).toBe("leaderboard");
+    expect(adUnitFor("tool-top", desktop)).toBe("leaderboard");
+  });
+
   it("shows the top banner at every width", () => {
     expect(adUnitFor("top", phone)).toBe("rectangle");
     expect(adUnitFor("top", desktop)).toBe("leaderboard");

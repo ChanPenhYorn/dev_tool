@@ -90,6 +90,8 @@ export function ToolPage({
         <div className="mt-2 text-fg-muted">{intro}</div>
       </header>
 
+      <AdSlot placement="tool-top" />
+
       <section aria-label={`${tool.name} tool`} className="mt-6">
         {children}
       </section>

@@ -29,7 +29,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderSlot(placement: "top" | "tool" | "sidebar" = "tool") {
+async function renderSlot(
+  placement: "top" | "tool-top" | "tool" | "sidebar" = "tool",
+) {
   const { AdSlot } = await import("./AdSlot");
   return render(<AdSlot placement={placement} />);
 }
@@ -67,6 +69,13 @@ describe("AdSlot", () => {
     reportStatus("failed");
     expect(screen.queryByTitle("Advertisement")).toBeNull();
     expect(screen.queryByText("From DevPenh")).toBeNull();
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("loads no tool-page top banner on phones", async () => {
+    viewportWidth = 400;
+    const { container } = await renderSlot("tool-top");
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
     expect(container.innerHTML).toBe("");
   });
 

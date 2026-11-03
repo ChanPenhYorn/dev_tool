@@ -111,13 +111,14 @@ export type AdUnitName = "leaderboard" | "rectangle" | "native";
 
 /**
  * Where a slot sits. "top" is under the heading of the homepage, guide index
- * and guides (never tool pages, so the tool stays first on screen), "tool" the
+ * and guides, "tool-top" between a tool page's intro and the tool (768px and up
+ * only, so phones see the tool first), "tool" the
  * bottom of a tool page, "sidebar" the tool page's desktop sidebar, "inline"
  * between guide sections, "guide" after a guide, and "page" the bottom of the
  * homepage and guide index.
  */
 export type AdPlacement =
-  "top" | "tool" | "sidebar" | "inline" | "guide" | "page";
+  "top" | "tool-top" | "tool" | "sidebar" | "inline" | "guide" | "page";
 
 /**
  * The unit a placement shows at the current viewport, or null if it shows
@@ -131,6 +132,7 @@ export function adUnitFor(
 ): AdUnitName | null {
   if (placement === "guide") return "native";
   if (placement === "sidebar") return viewport.desktop ? "rectangle" : null;
+  if (placement === "tool-top") return viewport.wide ? "leaderboard" : null;
   return viewport.wide ? "leaderboard" : "rectangle";
 }
 

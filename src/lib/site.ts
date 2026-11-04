@@ -39,6 +39,8 @@ export interface ToolMeta {
   description: string;
   summary: string;
   category: ToolCategory;
+  /** ISO date the tool was published, used by the homepage. */
+  added: string;
   keywords: string[];
 }
 
@@ -52,6 +54,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Pretty-print, validate and repair JSON, including Flutter log output.",
     category: "JSON",
+    added: "2026-10-23",
     keywords: [
       "json formatter",
       "json validator",
@@ -72,6 +75,7 @@ export const TOOLS: ToolMeta[] = [
       "Compare two JSON documents and see every added, removed and changed value by path. Ignore array order, match items by ID or skip keys. Runs locally.",
     summary: "Compare two JSON documents and list every difference by path.",
     category: "JSON",
+    added: "2026-10-23",
     keywords: [
       "json diff",
       "compare json",
@@ -91,6 +95,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Turn a JSON response into null-safe Dart classes for Flutter apps.",
     category: "JSON",
+    added: "2026-10-23",
     keywords: [
       "json to dart",
       "json to dart converter",
@@ -111,6 +116,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Infer a JSON Schema with types and required keys from sample JSON.",
     category: "JSON",
+    added: "2026-11-04",
     keywords: [
       "json to json schema",
       "json schema generator",
@@ -128,6 +134,7 @@ export const TOOLS: ToolMeta[] = [
       "Convert hex, rgb(), hsl() and CSS names to Flutter Color(0xAARRGGBB), fromARGB, fromRGBO and withValues, or Flutter colours back to CSS. Runs in your browser.",
     summary: "Convert hex and CSS colours to Flutter Color code and back.",
     category: "Flutter",
+    added: "2026-10-30",
     keywords: [
       "hex to flutter color",
       "flutter color from hex",
@@ -145,6 +152,7 @@ export const TOOLS: ToolMeta[] = [
       "Convert SVG icons or path data to a Flutter CustomPainter with Path code, colours, strokes and transforms. Checked against Chrome's rendering. Runs in your browser.",
     summary: "Turn an SVG icon or path into Flutter CustomPainter code.",
     category: "Flutter",
+    added: "2026-10-30",
     keywords: [
       "svg to flutter",
       "svg to flutter path",
@@ -162,6 +170,7 @@ export const TOOLS: ToolMeta[] = [
       "Design Flutter BoxShadows with a live preview, use Material elevation presets, or convert CSS box-shadow with the correct blurRadius. Runs in your browser.",
     summary: "Design BoxShadows or convert CSS box-shadow to Flutter.",
     category: "Flutter",
+    added: "2026-10-30",
     keywords: [
       "flutter box shadow generator",
       "flutter shadow generator",
@@ -180,6 +189,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Read a JWT's header, claims and expiry without sending it anywhere.",
     category: "Auth",
+    added: "2026-10-23",
     keywords: [
       "jwt decoder",
       "decode jwt",
@@ -197,6 +207,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Test a JavaScript regex with highlighted matches, groups and replace.",
     category: "Text",
+    added: "2026-10-23",
     keywords: [
       "regex tester",
       "regular expression tester",
@@ -214,6 +225,7 @@ export const TOOLS: ToolMeta[] = [
       "Percent-encode or decode text as a URL component, full URI or form value, and break a URL into its parts and query parameters.",
     summary: "Percent-encode or decode text and inspect URL query parameters.",
     category: "Encoding",
+    added: "2026-10-23",
     keywords: [
       "url encode",
       "url decode",
@@ -230,6 +242,7 @@ export const TOOLS: ToolMeta[] = [
       "Encode text or files to Base64 and decode it back, with UTF-8, URL-safe Base64URL, padding options, hex output for binary data and data URIs.",
     summary: "Encode and decode Base64 or Base64URL text and files.",
     category: "Encoding",
+    added: "2026-10-28",
     keywords: [
       "base64 encode",
       "base64 decode",
@@ -248,6 +261,7 @@ export const TOOLS: ToolMeta[] = [
     summary:
       "Convert epoch seconds or milliseconds to UTC/local dates and back.",
     category: "Time",
+    added: "2026-10-23",
     keywords: [
       "unix timestamp converter",
       "posix timestamp",

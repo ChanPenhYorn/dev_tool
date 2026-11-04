@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Lock, Zap, Code2 } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolCard } from "@/components/ToolCard";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -21,6 +22,31 @@ export const metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
 });
+
+/** Curated starting points for the homepage, not a measured usage ranking. */
+const POPULAR_TOOLS = [
+  "json-formatter",
+  "json-diff",
+  "json-to-dart",
+  "jwt-decoder",
+  "base64-encoder",
+  "timestamp-converter",
+].map(getTool);
+
+/** Newest tools first; dates come from the tool registry. */
+const RECENT_TOOLS = [...TOOLS]
+  .sort((a, b) => b.added.localeCompare(a.added))
+  .slice(0, 4);
+
+/** A short set of guides that match the tools shown above. */
+const HOME_GUIDES = [
+  "how-to-debug-api-responses",
+  "common-json-errors",
+  "format-validate-json",
+  "flutter-json-type-errors",
+  "flutter-json-serialization",
+  "json-to-dart-null-safety",
+].map(getGuide);
 
 /** Tools and guides for the Flutter section, in display order. */
 const FLUTTER_TOOLS = [
@@ -53,6 +79,15 @@ const POINTS = [
   },
 ];
 
+function addedLabel(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
 export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4">
@@ -77,11 +112,58 @@ export default function Home() {
 
       <AdSlot placement="top" />
 
-      <section aria-labelledby="tools-heading" className="mt-8">
-        <h2 id="tools-heading" className="sr-only">
-          Tools
+      <section aria-labelledby="popular-heading" className="mt-12">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="popular-heading" className="text-xl font-semibold">
+            Popular tools
+          </h2>
+          <Link href="/tools/" className="text-sm text-accent hover:underline">
+            All tools
+          </Link>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+          Curated starting points for JSON, API and Flutter work.
+        </p>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {POPULAR_TOOLS.map((tool) => (
+            <li key={tool.slug}>
+              <ToolCard tool={tool} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="recent-heading" className="mt-14">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="recent-heading" className="text-xl font-semibold">
+            Recently added
+          </h2>
+          <Link href="/tools/" className="text-sm text-accent hover:underline">
+            All tools
+          </Link>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+          The newest tools, with the date each one was published.
+        </p>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {RECENT_TOOLS.map((tool) => (
+            <li key={tool.slug}>
+              <ToolCard tool={tool} meta={`Added ${addedLabel(tool.added)}`} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="tools-heading" className="mt-16">
+        <h2 id="tools-heading" className="text-xl font-semibold">
+          All tools
         </h2>
-        <ToolDirectory tools={TOOLS} />
+        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+          Search by name or keyword, or filter by category.
+        </p>
+        <div className="mt-5">
+          <ToolDirectory tools={TOOLS} />
+        </div>
       </section>
 
       <section aria-labelledby="flutter-heading" className="mt-16">
@@ -146,14 +228,17 @@ export default function Home() {
       <section aria-labelledby="guides-heading" className="mt-16">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="guides-heading" className="text-xl font-semibold">
-            Guides
+            Related guides
           </h2>
           <Link href="/guides/" className="text-sm text-accent hover:underline">
-            All guides
+            All {GUIDES.length} guides
           </Link>
         </div>
+        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+          Practical fixes for the problems these tools solve.
+        </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-3">
-          {GUIDES.map((g) => (
+          {HOME_GUIDES.map((g) => (
             <li key={g.slug}>
               <Link href={`/guides/${g.slug}/`} className="group block">
                 <span className="font-medium group-hover:text-accent">

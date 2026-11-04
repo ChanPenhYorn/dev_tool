@@ -147,6 +147,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Opens the connection to the ad frame host while the page's
+            JavaScript loads, so the first AdSlot iframe skips DNS, TCP and
+            TLS setup. The frame host is same-site, so the browser reuses the
+            connection for the iframe. */}
+        {ADS_ENABLED && <link rel="preconnect" href={AD_FRAME_ORIGIN} />}
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <a

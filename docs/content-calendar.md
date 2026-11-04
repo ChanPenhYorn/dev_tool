@@ -36,7 +36,7 @@ Date: 2026-10-23. Owner: research track (spec section 6). Strategy: [seo-strateg
 
 - **"Debugging 401 Unauthorized with JWTs"** (Fix). Write it if Search Console shows JWT error queries.
 - **"Diffing API responses between staging and production"** (Learn). Expands #4 if the JSON diff page earns impressions.
-- **"Base64 vs Base64URL"** (Learn). Write it only if a Base64 tool is added, or if JWT pages attract Base64 queries.
+- **"Base64 vs Base64URL"** (Learn). Published 2026-11-04 at `/guides/base64-vs-base64url/`; every example checked with Node.js 22.23.4 and the browser helpers use `btoa`/`atob`. Linked from the Base64 and JWT tools.
 - **"Where to host a small API for free or cheap"** (Commercial). Possible hosting affiliate fit (DigitalOcean etc.). Only with tested, honest recommendations and verified program terms.
 - **"JSON to Dart Models with Null Safety in Flutter"** (Learn/Tool). Published 2026-11-04 at `/guides/json-to-dart-null-safety/`. Chosen from Search Console data (2026-11-04): impressions for "json to dart" (position ~87) and "json to dart with null safety" (position ~91). All Dart examples run on Dart 3.13.7; package examples on json_serializable 6.15.2, freezed 4.0.3, build_runner 2.17.1. No V2 SERP check recorded.
 - **"Flutter Color from Hex: 0xFF, Parsing and Opacity"** (Fix/Tool). Published 2026-11-04 at `/guides/flutter-color-from-hex/`. Source: autocomplete demand recorded in next-tools-research.md ("flutter color from hex", "flutter string hex to color", "hex to flutter color code", "flutter color opacity"). All examples and analyzer messages run on Flutter 3.47.9 / Dart 3.13.7. No V2 SERP check recorded.

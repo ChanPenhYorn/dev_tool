@@ -325,6 +325,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["url-encoder"],
   },
   {
+    slug: "base64-vs-base64url",
+    title: "Base64 vs Base64URL: What Changes and Why",
+    description:
+      "Base64 and Base64URL use different alphabets. See why JWT and URL-safe data use - and _, when padding is optional, and how to decode both.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["base64-encoder", "jwt-decoder", "url-encoder"],
+  },
+  {
     slug: "jwt-decoding-vs-verification",
     title: "JWT Decoding vs. Signature Verification",
     description:

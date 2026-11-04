@@ -70,7 +70,9 @@ export default function Page() {
             The bytes <code>??&gt;&gt;</code> encode to <code>Pz8+Pg==</code> in
             standard Base64 and <code>Pz8-Pg</code> in unpadded Base64URL. The
             decoder here accepts both, with or without padding, and ignores line
-            breaks.
+            breaks. See{" "}
+            <Link href="/guides/base64-vs-base64url/">Base64 vs Base64URL</Link>{" "}
+            for the alphabet mapping, padding rules and browser decoders.
           </p>
 
           <h2>Common mistakes</h2>

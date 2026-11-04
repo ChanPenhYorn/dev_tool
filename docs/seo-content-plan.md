@@ -1,0 +1,41 @@
+# SEO Content Plan
+
+Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md](keyword-opportunities.md). No search volumes or difficulty scores are claimed.
+
+**Rule:** one landing page per tool. Do not add near-duplicate pages such as `/tools/json-validator` or `/tools/url-decoder`; cover variants in the tool page's title, intro, FAQ and tutorials. This follows [seo-strategy.md](seo-strategy.md).
+
+## Tool coverage
+
+| Tool | Landing page | Target query families | Tutorials and guides | Status |
+|---|---|---|---|---|
+| JSON Formatter | `/tools/json-formatter/` | json formatter, json validator, pretty print, api response formatter | [Format and validate JSON](/guides/format-validate-json/), [common JSON errors](/guides/common-json-errors/) | FAQ added 2026-11-04 |
+| JSON Diff | `/tools/json-diff/` | json diff, compare json, ignore array order | [Compare two JSON files](/guides/compare-json-files/) | FAQ added 2026-11-04 |
+| JWT Decoder | `/tools/jwt-decoder/` | jwt decoder, decode jwt, exp claim, is it safe | [Decoding vs verification](/guides/jwt-decoding-vs-verification/) | FAQ added 2026-11-04; next: JWT expiration tutorial |
+| URL Encoder | `/tools/url-encoder/` | url encode, percent encoding, `%20` vs `+` | [URL encoding explained](/guides/url-encoding-explained/) | FAQ added 2026-11-04 |
+| Timestamp Converter | `/tools/timestamp-converter/` | unix timestamp, POSIX timestamp, seconds vs milliseconds | [Unix timestamps explained](/guides/unix-timestamps-explained/), [convert local time to UTC](/guides/convert-local-time-to-utc/) | FAQ and POSIX section added 2026-11-04 |
+| Base64 Encoder | `/tools/base64-encoder/` | base64 encode, base64url, base64 to text | [Base64 vs Base64URL](/guides/base64-vs-base64url/) | Guide and FAQ added 2026-11-04 |
+| Flutter Color | `/tools/flutter-color/` | hex to flutter color, flutter color opacity | [Flutter Color from hex](/guides/flutter-color-from-hex/) | FAQ added 2026-11-04 |
+| SVG to Flutter | `/tools/svg-to-flutter/` | svg to flutter, svg to custompainter | None yet | FAQ added 2026-11-04; next: CustomPainter vs flutter_svg |
+| Flutter BoxShadow | `/tools/flutter-box-shadow/` | flutter box shadow, css box shadow to flutter | None yet | FAQ added 2026-11-04; next: CSS vs Flutter shadows |
+| JSON to Dart | `/tools/json-to-dart/` | json to dart, flutter json model, json_serializable, freezed | [Null safety](/guides/json-to-dart-null-safety/), [JSON serialization](/guides/flutter-json-serialization/) | FAQ and cross-links added 2026-11-04 |
+| JSON to JSON Schema | `/tools/json-to-json-schema/` | json schema generator, json to schema, draft 2020-12 | [Validate with Ajv](/guides/validate-json-schema-ajv/) | FAQ added 2026-11-04 |
+| Regex Tester | `/tools/regex-tester/` | regex tester, javascript regex, capture groups | None yet; page has long docs and FAQ | Next: JavaScript regex flags tutorial |
+| API debugging hub | `/guides/how-to-debug-api-responses/` | debug api response, api debugging workflow | Pillar guide | Links to all tools and guides |
+
+## Page rules
+
+- Tool page first, explanation below it. Keep ads outside tool controls.
+- Every tool page has a visible FAQ answering query variants that the main docs do not cover.
+- Every tutorial links to at least one tool and back to the pillar guide.
+- Test every code sample on the stated runtime. Do not publish a snippet that was not run.
+- Add a new tutorial only when Search Console shows related impressions or the tool page has no matching guide.
+
+## Next three tutorials
+
+1. **JWT expired? Read `exp`, `iat` and `nbf`** — JWT Decoder + Timestamp Converter. Target `jwt token expired error`, `jwt exp claim`.
+2. **Compare staging and production API responses** — JSON Diff + JSON Formatter. Target `compare api responses between environments`.
+3. **SVG to Flutter: CustomPainter or flutter_svg?** — SVG converter. Target `svg to flutter custompainter`, `flutter_svg vs custompainter`.
+
+## Measurement
+
+After 4 weeks, export Search Console queries for `/tools/*` and `/guides/*`. Expand pages with impressions at positions 8–30; revise pages whose title does not match the query. Do not create a new page for every phrasing.

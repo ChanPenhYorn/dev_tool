@@ -380,9 +380,9 @@ export const GUIDES: GuideMeta[] = [
     slug: "unix-timestamps-explained",
     title: "Unix Timestamps Explained: Seconds vs Milliseconds",
     description:
-      "What epoch time is, how to tell seconds from milliseconds, and how to convert timestamps to UTC correctly in common languages.",
+      "What a Unix (POSIX) timestamp is, examples, how to tell seconds from milliseconds, and how to convert timestamps to UTC in JS, Python and SQL.",
     published: "2026-10-23",
-    updated: "2026-10-23",
+    updated: "2026-11-04",
     relatedTools: ["timestamp-converter", "jwt-decoder"],
   },
 ];

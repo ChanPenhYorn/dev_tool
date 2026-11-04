@@ -23,6 +23,90 @@ export default function Page() {
         and comparing times across systems.
       </p>
 
+      <h2>Unix time, POSIX time and epoch time</h2>
+      <p>
+        These are three names for the same number. <strong>POSIX time</strong>{" "}
+        comes from the POSIX standard (IEEE Std 1003.1), which defines
+        &quot;seconds since the Epoch&quot; with every day counted as exactly
+        86,400 seconds. <strong>Unix time</strong> is the everyday name, because
+        Unix systems introduced it, and <strong>epoch time</strong> refers to
+        the starting point, the Unix epoch of 1970-01-01 00:00:00 UTC. A
+        &quot;POSIX timestamp&quot;, a &quot;Unix timestamp&quot; and an
+        &quot;epoch timestamp&quot; are interchangeable; what differs between
+        systems is the unit, covered below.
+      </p>
+      <p>
+        <strong>Unix time vs UTC:</strong> UTC is the time standard that clocks
+        and dates are based on; Unix time is a count of seconds measured from a
+        moment defined in UTC. Converting a Unix timestamp gives a UTC date and
+        time directly, with no offset to apply. The one difference is that
+        Unix time skips leap seconds, so it is not an exact count of the seconds
+        that physically elapsed since 1970 (see the last section).
+      </p>
+      <h3>Unix timestamp examples</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp (seconds)</th>
+            <th>UTC date and time</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>0</code>
+            </td>
+            <td>
+              <code>1970-01-01T00:00:00Z</code>
+            </td>
+            <td>The Unix epoch</td>
+          </tr>
+          <tr>
+            <td>
+              <code>-1</code>
+            </td>
+            <td>
+              <code>1969-12-31T23:59:59Z</code>
+            </td>
+            <td>Negative values are dates before 1970</td>
+          </tr>
+          <tr>
+            <td>
+              <code>1000000000</code>
+            </td>
+            <td>
+              <code>2001-09-09T01:46:40Z</code>
+            </td>
+            <td>The first 10-digit timestamp</td>
+          </tr>
+          <tr>
+            <td>
+              <code>1700000000</code>
+            </td>
+            <td>
+              <code>2023-11-14T22:13:20Z</code>
+            </td>
+            <td>Used in the examples below</td>
+          </tr>
+          <tr>
+            <td>
+              <code>2147483647</code>
+            </td>
+            <td>
+              <code>2038-01-19T03:14:07Z</code>
+            </td>
+            <td>Largest signed 32-bit value</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The same instant in milliseconds is <code>1700000000000</code>, and{" "}
+        <code>1700000000123</code> is <code>2023-11-14T22:13:20.123Z</code>.
+        These values were produced with JavaScript (Node.js 24) and Python 3.9
+        and agree in both.
+      </p>
+
       <h2>A timestamp has no time zone</h2>
       <p>
         <code>1700000000</code> is the same instant everywhere on Earth. Time

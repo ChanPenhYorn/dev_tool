@@ -359,6 +359,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-to-dart", "json-formatter"],
   },
   {
+    slug: "flutter-color-from-hex",
+    title: "Flutter Color from Hex: 0xFF, Parsing and Opacity",
+    description:
+      "Turn #FF5722 into a Flutter Color: why 0xFF comes first, a hex string parser for #RGB and #RRGGBBAA, withValues instead of withOpacity, and Color to hex.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["flutter-color", "flutter-box-shadow", "json-to-dart"],
+  },
+  {
     slug: "convert-local-time-to-utc",
     title: "Convert Local Time to UTC Without DST Bugs",
     description:

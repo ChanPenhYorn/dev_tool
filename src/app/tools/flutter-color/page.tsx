@@ -127,8 +127,13 @@ String colorToHex(Color color) =>
             It throws a <code>FormatException</code> for anything that is not
             hex, and it reads 8 digits as alpha first. If your API sends CSS
             order (<code>#RRGGBBAA</code>), move the last two digits to the
-            front before parsing. For colours in API responses, the{" "}
-            <Link href="/tools/json-to-dart/">JSON to Dart</Link> generator
+            front before parsing. The{" "}
+            <Link href="/guides/flutter-color-from-hex/">
+              Flutter Color from hex guide
+            </Link>{" "}
+            has a fuller helper that handles <code>#RGB</code>, both 8-digit
+            orders and bad input without throwing. For colours in API responses,
+            the <Link href="/tools/json-to-dart/">JSON to Dart</Link> generator
             builds the rest of the model.
           </p>
 

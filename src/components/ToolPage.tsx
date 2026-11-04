@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { absoluteUrl, GUIDES, TOOLS, type ToolMeta } from "@/lib/site";
 import { AdSlot } from "./AdSlot";
 import { JsonLd } from "./JsonLd";
+import { ToolFaq } from "./ToolFaq";
 
 export function ToolPage({
   tool,
@@ -107,7 +108,10 @@ export function ToolPage({
       <AdSlot placement="tool-mid" />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <article className="prose-content min-w-0 max-w-3xl">{docs}</article>
+        <article className="prose-content min-w-0 max-w-3xl">
+          {docs}
+          <ToolFaq slug={tool.slug} />
+        </article>
         <aside className="space-y-8 text-sm">
           {guides.length > 0 && (
             <div>

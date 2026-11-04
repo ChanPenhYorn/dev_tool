@@ -66,6 +66,102 @@ export default function Page() {
         reported column as well.
       </p>
 
+      <h2>Exact JSON.parse errors and fixes</h2>
+      <p>
+        These are the messages from V8, checked with Node.js 20.20.0. Chrome
+        uses the same engine and recent versions add{" "}
+        <code>(line 1 column 9)</code>; the wording can change between versions,
+        so match the pattern and position, not only the exact text.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>V8 message</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>{`{"a": 1,}`}</code>
+            </td>
+            <td>
+              <code>
+                Expected double-quoted property name in JSON at position 8
+              </code>
+            </td>
+            <td>Remove the trailing comma.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{`{'a': 1}`}</code> or <code>{`{a: 1}`}</code>
+            </td>
+            <td>
+              <code>
+                {`Expected property name or '}' in JSON at position 1`}
+              </code>
+            </td>
+            <td>Use a double-quoted key.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{`{ "a": 1 /* comment */ }`}</code>
+            </td>
+            <td>
+              <code>
+                {`Expected ',' or '}' after property value in JSON at position 9`}
+              </code>
+            </td>
+            <td>Remove the comment.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{`{"a": undefined}`}</code>
+            </td>
+            <td>
+              <code>
+                {`Unexpected token 'u', "{"a": undefined}" is not valid JSON`}
+              </code>
+            </td>
+            <td>
+              Use <code>null</code>, or omit the key.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>{`{"a": 1}{"a": 2}`}</code>
+            </td>
+            <td>
+              <code>
+                Unexpected non-whitespace character after JSON at position 8
+              </code>
+            </td>
+            <td>Wrap the objects in an array, or parse JSON Lines.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{`<html>`}</code>
+            </td>
+            <td>
+              <code>{`Unexpected token '<', "<html>" is not valid JSON`}</code>
+            </td>
+            <td>
+              Check the HTTP status and <code>Content-Type</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>Empty body</td>
+            <td>
+              <code>Unexpected end of JSON input</code>
+            </td>
+            <td>
+              Check for a <code>204</code> or failed request.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
       <h2>1. Trailing commas</h2>
       <pre>
         <code>{`{ "name": "Ada", "active": true, }   ✗

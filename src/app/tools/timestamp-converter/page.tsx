@@ -12,8 +12,8 @@ export default function Page() {
       tool={getTool("timestamp-converter")}
       intro={
         <p>
-          Convert Unix epoch timestamps to UTC and local dates, or ISO 8601
-          dates to timestamps. Seconds, milliseconds, microseconds and
+          Convert Unix or POSIX epoch timestamps to UTC and local dates, or ISO
+          8601 dates to timestamps. Seconds, milliseconds, microseconds and
           nanoseconds are detected automatically.
         </p>
       }
@@ -80,6 +80,27 @@ export default function Page() {
             explicitly. JavaScript dates have millisecond precision, so
             microsecond and nanosecond input is truncated to milliseconds (the
             integer part is handled exactly, without floating-point rounding).
+          </p>
+
+          <h2>POSIX timestamp vs Unix timestamp</h2>
+          <p>
+            A <strong>POSIX timestamp</strong> is the same number as a{" "}
+            <strong>Unix timestamp</strong>: seconds since{" "}
+            <code>1970-01-01 00:00:00 UTC</code>. POSIX time comes from the
+            POSIX standard (IEEE Std 1003.1); Unix time is the everyday name,
+            and epoch time refers to the starting point. The names are
+            interchangeable, but the unit is not: POSIX time counts seconds,
+            while JavaScript and many APIs use milliseconds. A millisecond value
+            is a Unix timestamp in milliseconds, not a POSIX timestamp.
+          </p>
+          <p>
+            POSIX time also ignores leap seconds, so every day is exactly 86,400
+            seconds. That matches the converter above, which rejects a seconds
+            field of <code>60</code>. For the full definition and examples, see{" "}
+            <Link href="/guides/unix-timestamps-explained/">
+              Unix timestamps explained
+            </Link>
+            .
           </p>
 
           <h2>UTC and local time</h2>

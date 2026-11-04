@@ -185,6 +185,15 @@ dart run build_runner build`}</code>
     invalid_annotation_target: ignore`}</code>
           </pre>
 
+          <p>
+            For a worked example that uses several real API responses to decide
+            which fields are required and which must be nullable, see{" "}
+            <Link href="/guides/json-to-dart-null-safety/">
+              JSON to Dart models with null safety
+            </Link>
+            . It uses the classes this generator produces.
+          </p>
+
           <h2>Limitations</h2>
           <ul>
             <li>

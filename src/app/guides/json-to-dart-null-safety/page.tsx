@@ -592,7 +592,10 @@ class Order {
         </li>
       </ol>
       <p>
-        When a model still fails at runtime, the{" "}
+        Generate the starting classes with the{" "}
+        <Link href="/tools/json-to-dart/">JSON to Dart generator</Link>, then
+        make the nullability edits above. When a model still fails at runtime,
+        the{" "}
         <Link href="/guides/flutter-json-type-errors/">
           Flutter JSON type errors
         </Link>{" "}

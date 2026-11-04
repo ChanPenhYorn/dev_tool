@@ -241,15 +241,17 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     slug: "timestamp-converter",
-    name: "Unix Timestamp Converter",
-    title: "Unix Timestamp Converter – Epoch to Date and Back",
+    name: "Unix / POSIX Timestamp Converter",
+    title: "Unix / POSIX Timestamp Converter – Epoch to Date",
     description:
-      "Convert Unix timestamps in seconds, milliseconds, microseconds or nanoseconds to UTC and local time, and convert dates back to epoch time.",
+      "Convert Unix or POSIX timestamps in seconds, milliseconds, microseconds or nanoseconds to UTC and local time, and convert dates back to epoch time.",
     summary:
       "Convert epoch seconds or milliseconds to UTC/local dates and back.",
     category: "Time",
     keywords: [
       "unix timestamp converter",
+      "posix timestamp",
+      "posix time",
       "epoch converter",
       "timestamp to date",
       "epoch time",
@@ -330,7 +332,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "common-json-errors",
     title: "Common JSON Syntax Errors and How to Fix Them",
     description:
-      "Trailing commas, single quotes, unquoted keys, raw line breaks and other mistakes that make JSON.parse fail, with fixes.",
+      "Trailing commas, single quotes, unquoted keys, comments and other mistakes that make JSON.parse fail, with the exact V8 error and fix.",
     published: "2026-10-23",
     updated: "2026-10-23",
     relatedTools: ["json-formatter", "json-diff"],
@@ -346,7 +348,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "flutter-json-type-errors",
-    title: `Flutter JSON Errors: "is not a subtype" Explained`,
+    title: `Flutter: type 'String' is not a subtype of type 'Map<String, dynamic>'`,
     description:
       "Fix Dart JSON errors in Flutter: String or List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null and FormatException.",
     published: "2026-10-28",

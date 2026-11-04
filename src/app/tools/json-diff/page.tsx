@@ -182,6 +182,14 @@ export default function Page() {
             </li>
           </ul>
           <p>
+            For a repeatable staging-versus-production comparison, including
+            removing volatile fields with <code>jq</code>, see{" "}
+            <Link href="/guides/compare-api-responses-staging-production/">
+              compare staging and production API responses
+            </Link>
+            .
+          </p>
+          <p>
             <strong>Copy report</strong> produces a plain-text summary (
             <code>+</code> added, <code>-</code> removed, <code>~</code>{" "}
             changed) suitable for pasting into a pull request or ticket. If one

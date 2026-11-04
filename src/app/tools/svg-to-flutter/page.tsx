@@ -47,7 +47,11 @@ export default function Page() {
             To show many SVG files as they are, the <code>flutter_svg</code>{" "}
             package is usually simpler. Generated painter code is useful when
             you want no extra dependency, need to change or animate individual
-            paths, or want to clip or hit-test with a <code>Path</code>.
+            paths, or want to clip or hit-test with a <code>Path</code>. See the{" "}
+            <Link href="/guides/svg-to-flutter-custompainter-vs-flutter-svg/">
+              CustomPainter vs flutter_svg guide
+            </Link>{" "}
+            for tested examples of both.
           </p>
 
           <h2>What is converted</h2>

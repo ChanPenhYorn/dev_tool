@@ -50,7 +50,12 @@ export default function Page() {
             <Link href="/guides/jwt-decoding-vs-verification/">
               JWT decoding vs. signature verification
             </Link>{" "}
-            for the details.
+            for the details. For <code>exp</code>, <code>iat</code> and{" "}
+            <code>nbf</code>, see{" "}
+            <Link href="/guides/jwt-expiration-exp-iat-nbf/">
+              JWT expiration
+            </Link>
+            .
           </p>
 
           <h2>Registered claims</h2>

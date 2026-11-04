@@ -5,7 +5,9 @@
  * storage, the URL or the network, and it is gone after a reload. The target
  * reads it once, so going back and forth does not reload stale input.
  */
-export type HandoffTarget = "json-to-dart" | "json-diff";
+/** Each target is also the tool's slug, so it doubles as its route. */
+export type HandoffTarget =
+  "json-to-dart" | "json-diff" | "json-to-json-schema";
 
 const pending = new Map<HandoffTarget, string>();
 

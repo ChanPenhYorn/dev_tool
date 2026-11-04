@@ -39,9 +39,9 @@ export default function Page() {
         <strong>Unix time vs UTC:</strong> UTC is the time standard that clocks
         and dates are based on; Unix time is a count of seconds measured from a
         moment defined in UTC. Converting a Unix timestamp gives a UTC date and
-        time directly, with no offset to apply. The one difference is that
-        Unix time skips leap seconds, so it is not an exact count of the seconds
-        that physically elapsed since 1970 (see the last section).
+        time directly, with no offset to apply. The one difference is that Unix
+        time skips leap seconds, so it is not an exact count of the seconds that
+        physically elapsed since 1970 (see the last section).
       </p>
       <h3>Unix timestamp examples</h3>
       <table>

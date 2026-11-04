@@ -26,6 +26,7 @@ Research (market-research.md) recommends **privacy-first JSON and API-payload de
 | `/tools/flutter-color/` | Hex, rgb(), hsl() and CSS names to Flutter `Color` and back, opacity via round(opacity × 255), Flutter 3.27+ APIs | Done 2026-10-30 (next-tools-research.md #1) |
 | `/tools/svg-to-flutter/` | SVG markup or path data to a Flutter `CustomPainter`: all path commands, basic shapes, transforms, inherited styles | Done 2026-10-30 (next-tools-research.md #2) |
 | `/tools/flutter-box-shadow/` | BoxShadow editor with a Flutter-faithful preview, Material elevation presets (kElevationToShadow), CSS box-shadow import with blur converted to blurRadius | Done 2026-10-30 (next-tools-research.md, BoxShadow row) |
+| `/tools/json-to-json-schema/` | JSON Schema (draft 2020-12 or draft-07) inferred from sample JSON: integer vs number from the text, merged array items, required = keys in every sample, null in type lists, optional additionalProperties false, strict format detection and examples; formatter hands over input | Done 2026-11-04 (next-tools-research.md #4; checked with Ajv 8.20.0) |
 | `/guides/` + 3 guides | JWT verification, JSON errors, Unix timestamps | Done |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Required pages | Done (contact address pending) |
 | `/sitemap.xml`, `/robots.txt`, `404.html` | Technical SEO | Done |

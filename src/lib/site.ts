@@ -103,6 +103,24 @@ export const TOOLS: ToolMeta[] = [
     ],
   },
   {
+    slug: "json-to-json-schema",
+    name: "JSON to JSON Schema",
+    title: "JSON to JSON Schema Generator – Draft 2020-12",
+    description:
+      "Generate a JSON Schema (draft 2020-12 or draft-07) from sample JSON: types, required keys, nullable fields and merged arrays. Runs in your browser.",
+    summary:
+      "Infer a JSON Schema with types and required keys from sample JSON.",
+    category: "JSON",
+    keywords: [
+      "json to json schema",
+      "json schema generator",
+      "json to json schema converter",
+      "generate json schema from json",
+      "json schema draft 2020-12",
+      "json schema draft-07",
+    ],
+  },
+  {
     slug: "flutter-color",
     name: "Flutter Color Converter",
     title: "Hex to Flutter Color Converter – Color(0xFF…) and CSS",
@@ -306,7 +324,7 @@ export const GUIDES: GuideMeta[] = [
       "Pretty-print, minify and sort JSON, see how formatters change numbers, and validate JSON with tested jq, Python and Node.js commands, in code and in CI.",
     published: "2026-10-28",
     updated: "2026-10-28",
-    relatedTools: ["json-formatter", "json-diff"],
+    relatedTools: ["json-formatter", "json-diff", "json-to-json-schema"],
   },
   {
     slug: "common-json-errors",

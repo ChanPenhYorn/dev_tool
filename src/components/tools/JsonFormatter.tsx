@@ -257,6 +257,13 @@ export function JsonFormatter() {
                 Generate Dart model
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
+              <Button
+                variant="secondary"
+                onClick={() => sendTo("json-to-json-schema")}
+              >
+                Generate JSON Schema
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
               <Button variant="secondary" onClick={() => sendTo("json-diff")}>
                 Compare with another JSON
                 <ArrowRight className="h-4 w-4" aria-hidden />

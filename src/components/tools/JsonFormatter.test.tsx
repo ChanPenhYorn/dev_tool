@@ -26,6 +26,19 @@ describe("JsonFormatter chaining and settings", () => {
     expect(takeHandoff("json-to-dart")).toBe('{"price": 1.0}');
   });
 
+  it("sends the original text to the JSON Schema generator", async () => {
+    const user = userEvent.setup();
+    render(<JsonFormatter />);
+    await user.click(screen.getByLabelText("JSON input"));
+    await user.paste('{"price": 1.0}');
+    await user.click(
+      screen.getByRole("button", { name: /Generate JSON Schema/ }),
+    );
+    expect(push).toHaveBeenCalledWith("/tools/json-to-json-schema/");
+    expect(takeHandoff("json-to-json-schema")).toBe('{"price": 1.0}');
+    expect(takeHandoff("json-to-dart")).toBeNull();
+  });
+
   it("sends the input to JSON diff", async () => {
     const user = userEvent.setup();
     render(<JsonFormatter />);

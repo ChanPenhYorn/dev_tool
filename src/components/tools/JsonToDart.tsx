@@ -1,11 +1,14 @@
 "use client";
 
 import { Undo2, Wand2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { takeHandoff } from "@/lib/handoff";
+import { isBoolean, oneOf, type PrefSchema } from "@/lib/prefs";
 import { parseJson } from "@/lib/tools/json";
 import { repairJson } from "@/lib/tools/jsonRepair";
 import { generateDart, type DartStyle } from "@/lib/tools/jsonToDart";
 import { Alert, Button, CopyButton, Segmented, TextArea } from "../ui";
+import { usePrefs } from "../usePrefs";
 
 const EXAMPLE = `{
   "id": 1024,
@@ -26,16 +29,35 @@ const BROKEN_EXAMPLE = `Body: {id: 1024, name: Ada Lovelace, roles: [admin, edit
 
 const VALID_NAME = /^[A-Za-z][A-Za-z0-9]*$/;
 
+type Prefs = { style: DartStyle; allNullable: boolean };
+const DEFAULT_PREFS: Prefs = { style: "plain", allNullable: false };
+const PREF_SCHEMA: PrefSchema<Prefs> = {
+  style: oneOf("plain", "json_serializable", "freezed"),
+  allNullable: isBoolean,
+};
+
 export function JsonToDart() {
   const [input, setInput] = useState("");
   const [rootName, setRootName] = useState("User");
-  const [style, setStyle] = useState<DartStyle>("plain");
-  const [allNullable, setAllNullable] = useState(false);
+  const [{ style, allNullable }, setPrefs] = usePrefs(
+    "json-to-dart",
+    DEFAULT_PREFS,
+    PREF_SCHEMA,
+  );
+  const setStyle = (v: DartStyle) => setPrefs({ style: v });
+  const setAllNullable = (v: boolean) => setPrefs({ allNullable: v });
   const [repair, setRepair] = useState<
     | { state: "done"; previous: string }
     | { state: "failed"; error: string }
     | null
   >(null);
+
+  // JSON sent from the formatter ("Generate Dart model"); memory only.
+  useEffect(() => {
+    const text = takeHandoff("json-to-dart");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- handed over during client navigation
+    if (text !== null) setInput(text);
+  }, []);
 
   // Any manual edit or new example makes an earlier repair notice stale.
   const changeInput = (value: string) => {

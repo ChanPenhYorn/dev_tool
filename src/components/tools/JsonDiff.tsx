@@ -1,11 +1,13 @@
 "use client";
 
 import {
+  useEffect,
   useMemo,
   useState,
   type ButtonHTMLAttributes,
   type ReactNode,
 } from "react";
+import { takeHandoff } from "@/lib/handoff";
 import { findUnsafeIntegers, parseJson } from "@/lib/tools/json";
 import {
   diffJson,
@@ -54,6 +56,13 @@ const KIND_STYLE: Record<DiffKind, string> = {
 
 export function JsonDiff() {
   const [left, setLeft] = useState("");
+
+  // JSON sent from another tool ("Compare with another JSON"); memory only.
+  useEffect(() => {
+    const text = takeHandoff("json-diff");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- handed over during client navigation
+    if (text !== null) setLeft(text);
+  }, []);
   const [right, setRight] = useState("");
   const [filter, setFilter] = useState<DiffKind | "all">("all");
   const [arrayMode, setArrayMode] = useState<ArrayMode>("index");

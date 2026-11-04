@@ -73,6 +73,16 @@ export default function Page() {
         site loads no ads and no analytics script in that browser.
       </p>
 
+      <p>
+        To let visited pages open offline and to allow installing the site as an
+        app, a service worker saves this site&apos;s own files (pages, scripts,
+        styles and icons) in your browser&apos;s cache storage. It never stores
+        what you type or paste into a tool. Some tools also remember your option
+        choices, such as indentation or output style, under keys starting with{" "}
+        <code>devpenh-prefs:</code>; the input itself is not saved. Clearing
+        site data in your browser removes all of this.
+      </p>
+
       <h2>Hosting and server logs</h2>
       <p>
         Like any website, the pages are delivered by a hosting provider. When

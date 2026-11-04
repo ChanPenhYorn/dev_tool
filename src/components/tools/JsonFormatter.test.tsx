@@ -1,7 +1,63 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { takeHandoff } from "@/lib/handoff";
+import { PREFS_PREFIX } from "@/lib/prefs";
 import { JsonFormatter } from "./JsonFormatter";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+
+beforeEach(() => {
+  localStorage.clear();
+  push.mockClear();
+});
+
+describe("JsonFormatter chaining and settings", () => {
+  it("sends the original text to JSON to Dart, not the reformatted output", async () => {
+    const user = userEvent.setup();
+    render(<JsonFormatter />);
+    await user.click(screen.getByLabelText("JSON input"));
+    await user.paste('{"price": 1.0}');
+    await user.click(
+      screen.getByRole("button", { name: /Generate Dart model/ }),
+    );
+    expect(push).toHaveBeenCalledWith("/tools/json-to-dart/");
+    expect(takeHandoff("json-to-dart")).toBe('{"price": 1.0}');
+  });
+
+  it("sends the input to JSON diff", async () => {
+    const user = userEvent.setup();
+    render(<JsonFormatter />);
+    await user.click(screen.getByLabelText("JSON input"));
+    await user.paste("[1,2]");
+    await user.click(
+      screen.getByRole("button", { name: /Compare with another JSON/ }),
+    );
+    expect(push).toHaveBeenCalledWith("/tools/json-diff/");
+    expect(takeHandoff("json-diff")).toBe("[1,2]");
+  });
+
+  it("remembers settings but never the input", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<JsonFormatter />);
+    await user.click(screen.getByLabelText("JSON input"));
+    await user.paste('{"secret":"value"}');
+    await user.click(screen.getByLabelText("4 spaces"));
+    const stored = localStorage.getItem(PREFS_PREFIX + "json-formatter");
+    expect(stored).toContain('"indent":4');
+    expect(stored).not.toContain("secret");
+    unmount();
+
+    render(<JsonFormatter />);
+    expect(
+      (screen.getByLabelText("4 spaces") as HTMLInputElement).checked,
+    ).toBe(true);
+    expect(
+      (screen.getByLabelText("JSON input") as HTMLTextAreaElement).value,
+    ).toBe("");
+  });
+});
 
 describe("JsonFormatter", () => {
   it("formats valid input and reports stats", async () => {

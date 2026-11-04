@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GUIDES, PAYPAL_ENABLED, SITE_NAME, TOOLS } from "@/lib/site";
+import { InstallButton } from "./InstallButton";
 
 export function SiteFooter() {
   return (
@@ -11,6 +12,7 @@ export function SiteFooter() {
             Tools run entirely in your browser. Your input is not uploaded or
             stored by this site.
           </p>
+          <InstallButton />
         </div>
         <FooterList
           title="Tools"

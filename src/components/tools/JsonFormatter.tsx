@@ -1,7 +1,10 @@
 "use client";
 
-import { Undo2, Wand2 } from "lucide-react";
+import { ArrowRight, Undo2, Wand2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { setHandoff, type HandoffTarget } from "@/lib/handoff";
+import { isBoolean, oneOf, type PrefSchema } from "@/lib/prefs";
 import {
   byteLength,
   findUnsafeIntegers,
@@ -14,6 +17,7 @@ import {
 } from "@/lib/tools/json";
 import { repairJson, type RepairMethod } from "@/lib/tools/jsonRepair";
 import { Alert, Button, CopyButton, Segmented, TextArea } from "../ui";
+import { usePrefs } from "../usePrefs";
 
 const EXAMPLE = `{"id":12345678901234567890,"name":"Ada Lovelace","active":true,"roles":["admin","editor"],"profile":{"city":"Phnom Penh","languages":["en","km"],"lastLogin":null},"score":98.6}`;
 
@@ -21,6 +25,14 @@ const EXAMPLE = `{"id":12345678901234567890,"name":"Ada Lovelace","active":true,
 const BROKEN_EXAMPLE = `Body: {userId: 1024, name: Ada Lovelace, email: ada@example.com, roles: [admin, editor], verified: true, lastLogin: null}`;
 
 type Mode = "format" | "minify";
+
+type Prefs = { indent: Indent; sortKeys: boolean; mode: Mode };
+const DEFAULT_PREFS: Prefs = { indent: 2, sortKeys: false, mode: "format" };
+const PREF_SCHEMA: PrefSchema<Prefs> = {
+  indent: oneOf(2, 4, "tab"),
+  sortKeys: isBoolean,
+  mode: oneOf("format", "minify"),
+};
 
 type Repair =
   | {
@@ -38,9 +50,23 @@ const METHOD_LABEL: Record<RepairMethod, string> = {
 
 export function JsonFormatter() {
   const [input, setInput] = useState("");
-  const [indent, setIndent] = useState<Indent>(2);
-  const [sortKeys, setSortKeys] = useState(false);
-  const [mode, setMode] = useState<Mode>("format");
+  const [{ indent, sortKeys, mode }, setPrefs] = usePrefs(
+    "json-formatter",
+    DEFAULT_PREFS,
+    PREF_SCHEMA,
+  );
+  const setIndent = (v: Indent) => setPrefs({ indent: v });
+  const setSortKeys = (v: boolean) => setPrefs({ sortKeys: v });
+  const setMode = (v: Mode) => setPrefs({ mode: v });
+  const router = useRouter();
+
+  // Sends the original text, not the reformatted output: JSON to Dart reads
+  // number types from the raw text (1.0 stays a double) and large integers
+  // would otherwise arrive rounded. Held in memory only (src/lib/handoff.ts).
+  const sendTo = (target: HandoffTarget) => {
+    setHandoff(target, input);
+    router.push(`/tools/${target}/`);
+  };
   const [repair, setRepair] = useState<Repair | null>(null);
 
   // Any manual edit or new example makes an earlier repair notice stale.
@@ -223,6 +249,19 @@ export function JsonFormatter() {
             {plural(result.stats.arrays, "array")} ·{" "}
             {plural(result.stats.keys, "key")} · depth {result.stats.maxDepth} ·{" "}
             {formatBytes(size)}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => sendTo("json-to-dart")}
+              >
+                Generate Dart model
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button variant="secondary" onClick={() => sendTo("json-diff")}>
+                Compare with another JSON
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+            </div>
           </Alert>
         )}
         {result?.ok && result.unsafe.length > 0 && (

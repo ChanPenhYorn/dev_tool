@@ -1,7 +1,34 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { setHandoff } from "@/lib/handoff";
 import { JsonToDart } from "./JsonToDart";
+
+beforeEach(() => localStorage.clear());
+
+describe("JsonToDart handoff and settings", () => {
+  it("loads JSON handed over from another tool", () => {
+    setHandoff("json-to-dart", '{"price": 1.0}');
+    render(<JsonToDart />);
+    expect(
+      (screen.getByLabelText("JSON input") as HTMLTextAreaElement).value,
+    ).toBe('{"price": 1.0}');
+    expect(
+      (screen.getByLabelText("Dart code") as HTMLTextAreaElement).value,
+    ).toContain("final double price;");
+  });
+
+  it("remembers the output style", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<JsonToDart />);
+    await user.click(screen.getByLabelText("freezed"));
+    unmount();
+    render(<JsonToDart />);
+    expect((screen.getByLabelText("freezed") as HTMLInputElement).checked).toBe(
+      true,
+    );
+  });
+});
 
 const output = () =>
   (screen.getByLabelText("Dart code") as HTMLTextAreaElement).value;

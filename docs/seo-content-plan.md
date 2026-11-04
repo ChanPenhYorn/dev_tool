@@ -9,13 +9,13 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 | Tool | Landing page | Target query families | Tutorials and guides | Status |
 |---|---|---|---|---|
 | JSON Formatter | `/tools/json-formatter/` | json formatter, json validator, pretty print, api response formatter | [Format and validate JSON](/guides/format-validate-json/), [common JSON errors](/guides/common-json-errors/) | FAQ added 2026-11-04 |
-| JSON Diff | `/tools/json-diff/` | json diff, compare json, ignore array order | [Compare two JSON files](/guides/compare-json-files/) | FAQ added 2026-11-04 |
-| JWT Decoder | `/tools/jwt-decoder/` | jwt decoder, decode jwt, exp claim, is it safe | [Decoding vs verification](/guides/jwt-decoding-vs-verification/) | FAQ added 2026-11-04; next: JWT expiration tutorial |
+| JSON Diff | `/tools/json-diff/` | json diff, compare json, ignore array order | [Compare two JSON files](/guides/compare-json-files/), [staging vs production responses](/guides/compare-api-responses-staging-production/) | FAQ added 2026-11-04 |
+| JWT Decoder | `/tools/jwt-decoder/` | jwt decoder, decode jwt, exp claim, is it safe | [Decoding vs verification](/guides/jwt-decoding-vs-verification/), [JWT expiration](/guides/jwt-expiration-exp-iat-nbf/) | FAQ added 2026-11-04 |
 | URL Encoder | `/tools/url-encoder/` | url encode, percent encoding, `%20` vs `+` | [URL encoding explained](/guides/url-encoding-explained/) | FAQ added 2026-11-04 |
 | Timestamp Converter | `/tools/timestamp-converter/` | unix timestamp, POSIX timestamp, seconds vs milliseconds | [Unix timestamps explained](/guides/unix-timestamps-explained/), [convert local time to UTC](/guides/convert-local-time-to-utc/) | FAQ and POSIX section added 2026-11-04 |
 | Base64 Encoder | `/tools/base64-encoder/` | base64 encode, base64url, base64 to text | [Base64 vs Base64URL](/guides/base64-vs-base64url/) | Guide and FAQ added 2026-11-04 |
 | Flutter Color | `/tools/flutter-color/` | hex to flutter color, flutter color opacity | [Flutter Color from hex](/guides/flutter-color-from-hex/) | FAQ added 2026-11-04 |
-| SVG to Flutter | `/tools/svg-to-flutter/` | svg to flutter, svg to custompainter | None yet | FAQ added 2026-11-04; next: CustomPainter vs flutter_svg |
+| SVG to Flutter | `/tools/svg-to-flutter/` | svg to flutter, svg to custompainter | [CustomPainter vs flutter_svg](/guides/svg-to-flutter-custompainter-vs-flutter-svg/) | FAQ and guide added 2026-11-04 |
 | Flutter BoxShadow | `/tools/flutter-box-shadow/` | flutter box shadow, css box shadow to flutter | None yet | FAQ added 2026-11-04; next: CSS vs Flutter shadows |
 | JSON to Dart | `/tools/json-to-dart/` | json to dart, flutter json model, json_serializable, freezed | [Null safety](/guides/json-to-dart-null-safety/), [JSON serialization](/guides/flutter-json-serialization/) | FAQ and cross-links added 2026-11-04 |
 | JSON to JSON Schema | `/tools/json-to-json-schema/` | json schema generator, json to schema, draft 2020-12 | [Validate with Ajv](/guides/validate-json-schema-ajv/) | FAQ added 2026-11-04 |
@@ -32,9 +32,9 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 
 ## Next three tutorials
 
-1. **JWT expired? Read `exp`, `iat` and `nbf`** — JWT Decoder + Timestamp Converter. Target `jwt token expired error`, `jwt exp claim`.
-2. **Compare staging and production API responses** — JSON Diff + JSON Formatter. Target `compare api responses between environments`.
-3. **SVG to Flutter: CustomPainter or flutter_svg?** — SVG converter. Target `svg to flutter custompainter`, `flutter_svg vs custompainter`.
+1. **Debug 401 Unauthorized with JWTs** — JWT Decoder + Timestamp Converter. Target `401 unauthorized jwt`, `jwt token expired error`.
+2. **JSON diff in JavaScript** — JSON Diff. Target `deep compare objects javascript`, `json diff javascript`.
+3. **JavaScript regex flags** — Regex Tester. Target `javascript regex flags`, `regex global multiline`.
 
 ## Measurement
 

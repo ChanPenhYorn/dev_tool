@@ -316,6 +316,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-diff", "json-formatter"],
   },
   {
+    slug: "compare-api-responses-staging-production",
+    title: "Compare Staging and Production API Responses",
+    description:
+      "A repeatable response diff: strip volatile fields with jq, compare JSON by path, and separate real API changes from timestamps and array order.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["json-diff", "json-formatter", "jwt-decoder"],
+  },
+  {
     slug: "url-encoding-explained",
     title: "URL Encoding Explained with Practical Examples",
     description:
@@ -340,6 +349,15 @@ export const GUIDES: GuideMeta[] = [
       "Why anyone can read a JWT, what decoding does and does not prove, and how servers should actually verify tokens.",
     published: "2026-10-23",
     updated: "2026-10-23",
+    relatedTools: ["jwt-decoder", "timestamp-converter"],
+  },
+  {
+    slug: "jwt-expiration-exp-iat-nbf",
+    title: "JWT Expired? Read exp, iat and nbf Correctly",
+    description:
+      "What exp, iat and nbf mean, why a JWT can expire early, and how to handle TokenExpiredError without ignoring the signature.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
@@ -418,6 +436,15 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["flutter-color", "flutter-box-shadow", "json-to-dart"],
+  },
+  {
+    slug: "svg-to-flutter-custompainter-vs-flutter-svg",
+    title: "SVG to Flutter: CustomPainter vs flutter_svg",
+    description:
+      "Choose between generated CustomPainter code and the flutter_svg package, with tested examples for icons, colors and animated paths.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["svg-to-flutter", "flutter-color", "flutter-box-shadow"],
   },
   {
     slug: "validate-json-schema-ajv",

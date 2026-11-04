@@ -1,6 +1,6 @@
 # Ad frame for src/components/AdSlot.tsx. Only the tool site may embed it;
 # keep frame-ancestors in step with PARENT_ORIGINS in index.html.
 /*
-  Content-Security-Policy: frame-ancestors https://tool.yornchanpenh.com http://localhost:3000
+  Content-Security-Policy: frame-ancestors https://devpenh.com http://localhost:3000
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex

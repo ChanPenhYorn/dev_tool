@@ -12,5 +12,5 @@
   // Serve only on the custom domain so search engines see one copy.
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "tool.yornchanpenh.com", "custom_domain": true }],
+  "routes": [{ "pattern": "devpenh.com", "custom_domain": true }],
 }

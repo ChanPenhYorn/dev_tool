@@ -99,3 +99,22 @@ Later the same day the owner asked for the bottom banner on every tool page as o
 - **Tests:** 35 ad tests cover slot validation, placement routing, single push, unfilled fallback, owner exclusion and tool-page exclusion.
 
 Rollback: unset `NEXT_PUBLIC_ADSENSE_ENABLED`; the site falls back to Adsterra only where `NEXT_PUBLIC_ADS_ENABLED=true`.
+
+## 11. Update 2026-11-04: dedicated domain
+
+AdSense rejected the site added as the root `yornchanpenh.com` (2026-11-03). The root there is the portfolio, so the review covered a one-page Flutter site alongside the tools. The owner registered **devpenh.com**, which makes DevPenh its own root.
+
+Changed in this repository:
+
+- `wrangler.jsonc` route is `devpenh.com`; `ad-frame/wrangler.jsonc` route is `ads.devpenh.com`.
+- `npm run deploy` builds with `NEXT_PUBLIC_SITE_URL=https://devpenh.com`, `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.devpenh.com`, `NEXT_PUBLIC_CONTACT_EMAIL=contact@devpenh.com`.
+- Ad frame trusts only `https://devpenh.com` (`PARENT_ORIGINS`, `frame-ancestors`); `/privacy/` names the new frame address.
+- `scripts/indexnow.mjs` and the SVG-to-Flutter generated header use `devpenh.com`.
+- `public/ads.txt` is now served from `https://devpenh.com/ads.txt` by the Worker itself.
+
+Not changed: publisher ID, AdSense unit IDs, ad placements and the Adsterra unit codes.
+
+Still owner work, and it gates the re-review: Cloudflare zone + nameservers, `npm run deploy`, a **301** redirect rule from `tool.yornchanpenh.com/*`, Always Use HTTPS, Email Routing for `contact@devpenh.com`, and adding `https://devpenh.com/` as a new AdSense site (deployment-guide.md, "Migration from tool.yornchanpenh.com").
+
+The single-subdomain effect on rankings is unmeasured: the old host is weeks old with little traffic, so the move costs little now, but the new root starts with no history.
+

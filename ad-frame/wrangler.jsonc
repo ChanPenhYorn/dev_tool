@@ -10,5 +10,5 @@
   },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "ads.yornchanpenh.com", "custom_domain": true }],
+  "routes": [{ "pattern": "ads.devpenh.com", "custom_domain": true }],
 }

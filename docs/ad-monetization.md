@@ -73,6 +73,16 @@ Consequences:
 - After the root domain is approved, the ad code can run on its subdomains, including `tool.yornchanpenh.com` [assumption based on AdSense community guidance; no official page states it plainly].
 - Alternative if the mixed site fails review: give DevPenh its own root domain.
 
+### Dedicated root domain (2026-11-04)
+
+The review did fail (not approved as of 2026-11-03), so the alternative above was taken: the owner registered **devpenh.com** and the site moved there.
+
+- AdSense must be given the site again as `https://devpenh.com/` (root domain, same publisher `ca-pub-8314443080279132`). Do not reuse the `yornchanpenh.com` entry: that property is still the portfolio.
+- This isolates the review to the tools and guides, which is the structural fix for the mixed-site risk. It does not guarantee approval: the publisher account's earlier rejection and thin content still count.
+- `/ads.txt` is now served by the site itself at `https://devpenh.com/ads.txt` (the Worker owns the apex), so the publisher line no longer depends on the portfolio repo.
+- The ad frame moved to `https://ads.devpenh.com`. Its `frame-ancestors` and `PARENT_ORIGINS` were updated in the same change; an old cached build would be refused, which is intended.
+- Reapply only after more guides are live, not on the day the domain goes up.
+
 ### Implementation in this repository (2026-10-29)
 
 The code path is complete and **off by default**. Nothing here implies approval, and no AdSense script is served unless all flags below are set at build time.
@@ -167,7 +177,7 @@ Google supports only a strict CSP with a per-response nonce for AdSense, and a d
 - [ ] Some organic traffic visible in Search Console. Google publishes no minimum. Baseline on 2026-10-28: 18 clicks in the chart range, which is thin.
 - [x] Ad slots designed per section 3 and reviewed on mobile. Code path and placements are implemented; real AdSense fill can only be reviewed after approval.
 - [ ] CMP configured for EEA, UK and Switzerland. Configure Google's CMP in AdSense before setting `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true`.
-- [x] `ads.txt` served from the site root. Correct publisher ID at `https://yornchanpenh.com/ads.txt` and `https://tool.yornchanpenh.com/ads.txt` on 2026-10-29.
+- [x] `ads.txt` served from the site root. Correct publisher ID at `https://yornchanpenh.com/ads.txt` and `https://tool.yornchanpenh.com/ads.txt` on 2026-10-29; since 2026-11-04 the Worker serves it at `https://devpenh.com/ads.txt` directly.
 - [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
 - [ ] Root site added, verification passed, review requested. Not approved as of 2026-11-03.
@@ -190,9 +200,9 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
   - **Top banner (added 2026-11-03, owner request):** under the header of each guide, the homepage and `/guides/`, at every width. Tool pages use the separate `tool-top` slot above. If no ad renders it disappears instead of showing the house card.
   - **Homepage and `/guides/`:** one banner at the bottom. `/tools/` has none, because it is little more than a list of links and AdSense does not allow ads on pages without publisher content.
   - Legal, contact, support and 404 pages have none.
-- Each unit loads `https://ads.yornchanpenh.com/?unit=<name>` in an iframe. The frame is a separate Worker (`ad-frame/wrangler.jsonc`, static file `ad-frame/public/index.html`). Because it is a different origin, the same-origin policy keeps ad code away from tool input, the parent DOM and the tool pages' `localStorage`. The sandbox includes `allow-same-origin`, so the frame keeps its own cookies and storage and Adsterra can fill normally. The slot refuses to load if the frame origin equals the page origin (`isSeparateAdOrigin`).
+- Each unit loads `https://ads.devpenh.com/?unit=<name>` in an iframe. The frame is a separate Worker (`ad-frame/wrangler.jsonc`, static file `ad-frame/public/index.html`). Because it is a different origin, the same-origin policy keeps ad code away from tool input, the parent DOM and the tool pages' `localStorage`. The sandbox includes `allow-same-origin`, so the frame keeps its own cookies and storage and Adsterra can fill normally. The slot refuses to load if the frame origin equals the page origin (`isSeparateAdOrigin`).
 - Before 2026-10-23 the frame was same-origin (`/ads/frame/`) and sandboxed without `allow-same-origin`. Its opaque origin made `document.cookie` throw, and the Adsterra scripts read cookies without catching errors, which plausibly explains empty slots. The cookie error is verified from the script source; that it stopped ads is **[unconfirmed]**.
-- The parent CSP adds `frame-src <frame origin>` only when ads are on. The frame sends `Content-Security-Policy: frame-ancestors https://tool.yornchanpenh.com http://localhost:3000` (`ad-frame/public/_headers`), and posts messages only to those origins.
+- The parent CSP adds `frame-src <frame origin>` only when ads are on. The frame sends `Content-Security-Policy: frame-ancestors https://devpenh.com http://localhost:3000` (`ad-frame/public/_headers`), and posts messages only to those origins.
 - The frame reports `loaded` once its page has at least 20px of visible content, or `failed` if the script errors or nothing renders within 10 s. The slot hides on `failed`, or if no report arrives within 15 s of the frame loading. The slot then shows a small "From DevPenh" card with internal links, so a blocked or unfilled unit never leaves an empty box or a blank gap that looks like a broken page.
 - Content blockers are not circumvented. The site does not proxy, rename or cloak ad scripts: that breaks Adsterra's tracking and terms, and it conflicts with the support page, which tells readers they may block ads. A visitor with a blocker sees the house card instead of an ad. To ask for ad-block recovery, use Adsterra's or AdSense's own anti-adblock feature rather than code in this repository.
 - Native units report their height to the parent with `postMessage`. The parent accepts messages only from the frame origin and its own iframe, and clamps the height to 600px.
@@ -208,7 +218,7 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 ### Open questions
 
-- Fill of the 728×90 banner (desktop) and the Native Banner (guides) from `ads.yornchanpenh.com` **[unconfirmed]**. The 300×250 banner was seen filling on mobile on 2026-10-23, using the original unit codes.
+- Fill of the 728×90 banner (desktop) and the Native Banner (guides) from `ads.devpenh.com` **[unconfirmed]**. The 300×250 banner was seen filling on mobile on 2026-10-23, using the original unit codes.
 - Ad quality: creatives seen on 2026-10-23 included a fake "DOWNLOAD" button and a "WATCH NOW!" clickbait banner. Whether Adsterra lets publishers block such categories **[unconfirmed]**; ask Adsterra support. AdSense reviews the whole site, including other networks' ads.
 - Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
 - Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.

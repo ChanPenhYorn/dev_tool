@@ -62,10 +62,10 @@ describe("adStatusFromMessage", () => {
 });
 
 describe("isSeparateAdOrigin", () => {
-  const page = "https://tool.yornchanpenh.com";
+  const page = "https://devpenh.com";
 
   it("accepts a different origin", () => {
-    expect(isSeparateAdOrigin("https://ads.yornchanpenh.com", page)).toBe(true);
+    expect(isSeparateAdOrigin("https://ads.devpenh.com", page)).toBe(true);
     expect(
       isSeparateAdOrigin("http://localhost:8788", "http://localhost:3000"),
     ).toBe(true);
@@ -77,10 +77,8 @@ describe("isSeparateAdOrigin", () => {
 
   it("rejects values that are not a bare http(s) origin", () => {
     expect(isSeparateAdOrigin("", page)).toBe(false);
-    expect(isSeparateAdOrigin("ads.yornchanpenh.com", page)).toBe(false);
-    expect(isSeparateAdOrigin("https://ads.yornchanpenh.com/", page)).toBe(
-      false,
-    );
+    expect(isSeparateAdOrigin("ads.devpenh.com", page)).toBe(false);
+    expect(isSeparateAdOrigin("https://ads.devpenh.com/", page)).toBe(false);
     expect(isSeparateAdOrigin("javascript:alert(1)", page)).toBe(false);
     expect(isSeparateAdOrigin("data:text/html,x", page)).toBe(false);
   });

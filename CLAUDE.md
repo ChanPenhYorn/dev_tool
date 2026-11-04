@@ -20,10 +20,10 @@ npm run typecheck      # next typegen && tsc --noEmit (typegen creates LayoutPro
 npm run format         # prettier --write .
 npm run build          # static export to out/
 npm run check          # format:check + lint + typecheck + test + build
-npm run deploy         # build for https://tool.yornchanpenh.com with ads on + wrangler deploy (live site!)
+npm run deploy         # build for https://devpenh.com with ads on + wrangler deploy (live site!)
 ```
 
-Production is live at https://tool.yornchanpenh.com on Cloudflare Workers static assets (`wrangler.jsonc`); deploying publishes publicly, so only run it when the user asks. Set `NEXT_PUBLIC_SITE_URL` for production builds; canonical URLs, the sitemap and robots.txt fall back to `https://example.com`.
+Production is live at https://devpenh.com on Cloudflare Workers static assets (`wrangler.jsonc`); deploying publishes publicly, so only run it when the user asks. Set `NEXT_PUBLIC_SITE_URL` for production builds; canonical URLs, the sitemap and robots.txt fall back to `https://example.com`.
 
 ## Architecture
 

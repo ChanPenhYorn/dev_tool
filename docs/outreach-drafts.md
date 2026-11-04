@@ -65,7 +65,7 @@ final tags = (json['tags'] as List).map((e) => e as String).toList();
 
 **A third one that bites later:** a key present in your sample but missing or `null` in some real responses. `json['note'] as String` throws; it needs `String?`. If you generate a model from a single sample, paste an array of several real items so optional keys show up as nullable.
 
-Disclosure: I got tired of writing these by hand, so I built a free JSON to Dart generator that runs in the browser (nothing is uploaded): https://tool.yornchanpenh.com/tools/json-to-dart/ . It reads number types from the raw text, so `1.0` stays a `double`, merges the keys of every array item, makes keys that are missing in some items nullable, and outputs plain Dart, json_serializable or freezed. Feedback on the generated code is welcome, especially cases where it gets a type wrong.
+Disclosure: I got tired of writing these by hand, so I built a free JSON to Dart generator that runs in the browser (nothing is uploaded): https://devpenh.com/tools/json-to-dart/ . It reads number types from the raw text, so `1.0` stays a `double`, merges the keys of every array item, makes keys that are missing in some items nullable, and outputs plain Dart, json_serializable or freezed. Feedback on the generated code is welcome, especially cases where it gets a type wrong.
 
 ## 2. dev.to article
 

@@ -2,13 +2,13 @@
 
 ## Current deployment
 
-Live at **https://tool.yornchanpenh.com**, first deployed 2026-10-23.
+Live at **https://devpenh.com**, first deployed 2026-10-23, moved to the dedicated domain 2026-11-04.
 
-- Host: Cloudflare Workers static assets (no Worker script), Worker name `yornchanpenh-tools`, configured in `wrangler.jsonc`. Wrangler 4.152 no longer creates classic Pages projects without `--force` and routes new projects to Workers static assets instead.
-- The custom domain is attached through `routes[].custom_domain`. Cloudflare created the DNS record automatically because `yornchanpenh.com` is on Cloudflare DNS in the same account.
+- Host: Cloudflare Workers static assets (no Worker script), Worker name `yornchanpenh-tools`, configured in `wrangler.jsonc`. Wrangler 4.152 no longer creates classic Pages projects without `--force` and routes new projects to Workers static assets instead. The Worker name is internal and kept on purpose: renaming it would create a second Worker and leave the old one serving `tool.yornchanpenh.com`.
+- The custom domain is attached through `routes[].custom_domain`. Cloudflare creates the DNS record automatically once `devpenh.com` is on Cloudflare DNS in the same account.
 - `workers_dev` and `preview_urls` are off, so the site exists only on the custom domain (no duplicate `*.workers.dev` copy for search engines).
-- Redeploy: `npm run deploy`. It first deploys the ad frame Worker (`ad-frame/wrangler.jsonc`, custom domain `ads.yornchanpenh.com`), then builds with `NEXT_PUBLIC_SITE_URL=https://tool.yornchanpenh.com`, `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.yornchanpenh.com` and `NEXT_PUBLIC_ADS_ENABLED` **defaulting to `false`** (changed 2026-10-29), then runs `wrangler deploy`. This uses the wrangler OAuth login on this machine.
-- Cloudflare Web Analytics is on for the whole `yornchanpenh.com` zone (automatic setup, EU visitors excluded), checked 2026-10-23. Per-hostname rules need the Pro plan, so it cannot be turned off for `tool.` alone. Since 2026-10-28 the site CSP allows the injected beacon (`static.cloudflareinsights.com` in `script-src`, `cloudflareinsights.com` in `connect-src`), so page views are recorded per page. `/privacy/` discloses this.
+- Redeploy: `npm run deploy`. It first deploys the ad frame Worker (`ad-frame/wrangler.jsonc`, custom domain `ads.devpenh.com`), then builds with `NEXT_PUBLIC_SITE_URL=https://devpenh.com`, `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.devpenh.com` and `NEXT_PUBLIC_ADS_ENABLED` (default `true`), then runs `wrangler deploy`. This uses the wrangler OAuth login on this machine.
+- Cloudflare Web Analytics is enabled on `devpenh.com` (automatic setup, added 2026-11-04; the beacon was confirmed on the live homepage). History before that date belongs to the old `yornchanpenh.com` site and does not carry over. Because the beacon is injected, the CSP already allows it (`static.cloudflareinsights.com` in `script-src`, `cloudflareinsights.com` in `connect-src`), so page views are recorded per page. `/privacy/` discloses this.
 - Verified live: pages return 200, unknown paths return 404 with `404.html`, `_headers` security headers present, hashed assets cached as immutable, canonicals and sitemap use the live domain, tools hydrate with no console errors.
 - Known quirk: `/tools` → `/tools/` is a **307** (temporary) redirect from Workers' `auto-trailing-slash`. All internal links and canonicals already use the trailing slash, so this only affects hand-typed URLs.
 
@@ -22,7 +22,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build   # outputs ./out
 ```
 
 - `NEXT_PUBLIC_SITE_URL` is **required for production**. It sets canonical URLs, Open Graph URLs, the sitemap and `robots.txt`. Without it they point to `https://example.com`.
-- `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`; `npm run deploy` sets `contact@yornchanpenh.com`.
+- `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`; `npm run deploy` sets `contact@devpenh.com`.
 - `NEXT_PUBLIC_ADSENSE_ENABLED=true` loads Google's ad code on the homepage, guide index and guides only. It also needs `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` and the three slot IDs; `npm run deploy` defaults it to `false` (not approved as of 2026-11-03) and `NEXT_PUBLIC_ADS_ENABLED` (Adsterra) to `true`. It never loads on tool pages.
 - `NEXT_PUBLIC_PAYPAL_URL` (optional) turns on `/support/`: it must be the full support link, e.g. `https://paypal.me/yourname` or a `https://www.paypal.com/donate?...` button URL. While unset, the page says contributions are closed and no Support link appears in the footer or sitemap.
 - To opt out of Next.js build telemetry: `npx next telemetry disable`.
@@ -54,9 +54,37 @@ Check each provider's current free-tier limits on their official pricing page be
 ## Domain
 
 1. Brand chosen: **DevPenh** (2026-10-23). "DevKit" was rejected because other developer products use it.
-2. Buy the domain from any registrar (purchase needs your approval).
+2. Domain registered by the owner: **devpenh.com** (2026-11-04). Purchase needs the owner's approval; this repository never buys domains.
 3. Point DNS at the host as its documentation describes, and enable HTTPS (Cloudflare Pages and Netlify do this automatically).
 4. Rebuild with the final `NEXT_PUBLIC_SITE_URL`.
+
+### Migration from tool.yornchanpenh.com (2026-11-04)
+
+Code and config are done:
+
+- `wrangler.jsonc` route `devpenh.com`; `ad-frame/wrangler.jsonc` route `ads.devpenh.com`.
+- `npm run deploy` builds with `NEXT_PUBLIC_SITE_URL=https://devpenh.com`, `NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.devpenh.com` and `NEXT_PUBLIC_CONTACT_EMAIL=contact@devpenh.com`.
+- `scripts/indexnow.mjs` submits `https://devpenh.com`; the ad frame's `PARENT_ORIGINS` and `frame-ancestors` allow `https://devpenh.com`.
+- `public/ads.txt` is served from the new root because the Worker now owns the apex.
+
+Owner actions in the Cloudflare dashboard, in this order:
+
+1. Add `devpenh.com` as a zone and change the registrar's nameservers to the two Cloudflare ones. Wait for the zone to show **Active**.
+2. Run `npm run deploy`. Wrangler creates the `devpenh.com` and `ads.devpenh.com` DNS records and issues the certificates; it removes the old custom-domain routes from both Workers, so `tool.yornchanpenh.com` stops serving.
+3. Add a **Redirect Rule** on the `yornchanpenh.com` zone. **Done 2026-11-04**: Single Redirect "tool.yornchanpenh.com -> devpenh.com", wildcard `http*://tool.yornchanpenh.com/*` to `https://devpenh.com/${2}`, **301**, preserve query string. `${1}` captures the `s` of `https`, so the path is `${2}`. Cloudflare's Redirect Rules only apply to proxied hostnames, so `tool` stays as a proxied placeholder `A 192.0.2.1` record (the edge answers before any origin fetch). The dashboard warns that the rule "may not apply to your traffic" because it reads `http*` as a hostname; the warning is wrong here. Keep this rule for at least a year so old links and rankings transfer. The zone also has an older rule, "Redirect from WWW to root [Template]", for the portfolio; leave it.
+4. Enable **Always Use HTTPS** on the new zone (it was a P0 in growth-audit.md). **Done 2026-11-04.**
+5. Add Cloudflare Email Routing for `contact@devpenh.com` and forward it to the owner's inbox. **Done 2026-11-04** for the route, MX and SPF records (destinations do not need re-verification); send one test message to confirm delivery.
+6. Enable Web Analytics on the new zone. **Done 2026-11-04.**
+7. Redirect `www.devpenh.com` to the apex. **Done 2026-11-04**: proxied placeholder `A www 192.0.2.1` (never on the apex, which belongs to the Worker) and Single Redirect "www -> apex", `http*://www.devpenh.com/*` to `https://devpenh.com/${2}`, 301, preserve query string.
+
+Checked in a browser on 2026-11-04: `https://tool.yornchanpenh.com/tools/json-formatter/?a=1` lands on `https://devpenh.com/tools/json-formatter/?a=1`, and `https://www.devpenh.com/guides/?x=2` lands on `https://devpenh.com/guides/?x=2`. The status codes were not read (curl on the dev machine could not resolve the hosts), so the 301 comes from the rule settings, not a captured response.
+
+Search and ad accounts, after the site is live on the new domain:
+
+1. Search Console: new **Domain property** for `devpenh.com`, DNS TXT verification, submit `https://devpenh.com/sitemap.xml`. Keep the old property so the 301s are visible.
+2. Bing Webmaster Tools: add `devpenh.com` (the IndexNow submissions will point there automatically).
+3. AdSense: add `https://devpenh.com/` as a **new site** (root domain, same publisher `ca-pub-8314443080279132`). Review now covers only the dev tools and guides, not the portfolio. Reapply only after a few more guides are live; the previous rejection is on the publisher account.
+4. Adsterra: add the new domain as a website and confirm the existing unit codes still fill from `ads.devpenh.com`.
 
 ## Search Console
 

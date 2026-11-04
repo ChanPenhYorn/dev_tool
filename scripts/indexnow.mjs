@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const KEY = "33cc82077d3dc12abc1167b412b8dfcf";
-const SITE = "https://tool.yornchanpenh.com";
+const SITE = "https://devpenh.com";
 const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
 
 /** Map of URL to lastmod ("" when absent). */

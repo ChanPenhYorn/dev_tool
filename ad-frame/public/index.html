@@ -41,10 +41,7 @@
 
       // Pages allowed to embed this frame and receive its messages. Keep in
       // step with frame-ancestors in ad-frame/public/_headers.
-      var PARENT_ORIGINS = [
-        "https://tool.yornchanpenh.com",
-        "http://localhost:3000",
-      ];
+      var PARENT_ORIGINS = ["https://devpenh.com", "http://localhost:3000"];
       var ancestor =
         (location.ancestorOrigins && location.ancestorOrigins[0]) ||
         (document.referrer && new URL(document.referrer).origin) ||

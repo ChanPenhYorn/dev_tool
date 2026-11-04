@@ -713,7 +713,7 @@ function convert(input: string, options: SvgOptions): SvgResult {
   const code = [
     ...imports,
     "",
-    `/// Generated from SVG by DevPenh (tool.yornchanpenh.com).`,
+    `/// Generated from SVG by DevPenh (devpenh.com).`,
     `/// Usage: CustomPaint(size: const Size(${f(vw)}, ${f(vh)}), painter: const ${className}())`,
     `class ${className} extends CustomPainter {`,
     `  const ${className}();`,

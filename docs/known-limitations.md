@@ -2,10 +2,10 @@
 
 ## Product
 
-- **Personal subdomain.** The site (brand: DevPenh) runs on tool.yornchanpenh.com. Moving to a dedicated domain later needs 301 redirects to keep search rankings.
-- **Contact is a domain address.** `/contact/` shows `contact@yornchanpenh.com` (set through `NEXT_PUBLIC_CONTACT_EMAIL` in the deploy script). Delivery depends on the Cloudflare Email Routing rule, which is not verified from this repository.
+- **Dedicated domain (2026-11-04).** The site (brand: DevPenh) runs on **https://devpenh.com**. It moved from `tool.yornchanpenh.com`, which 301-redirects to the same path on devpenh.com through a Cloudflare Redirect Rule (deployment-guide.md, "Migration").
+- **Contact is a domain address.** `/contact/` shows `contact@devpenh.com` (set through `NEXT_PUBLIC_CONTACT_EMAIL` in the deploy script). Cloudflare Email Routing was enabled on 2026-11-04 and forwards it to the owner's verified inbox; a test message has not been confirmed from this repository.
 - **Nine guides.** The content calendar lists more topics.
-- **AdSense is not approved.** Applied for the root domain `yornchanpenh.com` with publisher `ca-pub-8314443080279132`; not approved as of 2026-11-03. The code path stays but is off by default.
+- **AdSense is not approved.** Applied for the root domain `yornchanpenh.com` with publisher `ca-pub-8314443080279132`; not approved as of 2026-11-03. A dedicated root domain (`devpenh.com`) was registered on 2026-11-04 so a re-review judges the tools and guides alone instead of the portfolio. The code path stays but is off by default.
 - **Adsterra is on again (2026-11-03).** It was off from 2026-10-29 because creatives included a fake download button and an adult dating banner. Creative quality depends on the Adsterra dashboard filters.
 
 ## Tools

@@ -3,7 +3,7 @@
  * and NEXT_PUBLIC_AD_FRAME_ORIGIN.
  *
  * Ad code never runs in the site's own pages. Each unit loads in an iframe
- * served from a separate origin (ad-frame/, deployed to ads.yornchanpenh.com).
+ * served from a separate origin (ad-frame/, deployed to ads.devpenh.com).
  * The browser's same-origin policy keeps ad scripts away from tool input,
  * storage and the parent DOM, while the frame itself keeps normal cookies and
  * storage so ads can fill. The unit keys live in ad-frame/public/index.html.

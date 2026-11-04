@@ -131,11 +131,11 @@ export default function Page() {
               </p>
               <p>
                 Each Adsterra ad loads in a frame served from a separate
-                address, <code>ads.yornchanpenh.com</code>. Your browser keeps
-                code from that address apart from the tool pages, so ad code
-                cannot see anything you paste or type into a tool, and it cannot
-                read the tool pages&apos; local storage. Ad code may set cookies
-                and use storage within the ad frame. Your browser does contact
+                address, <code>ads.devpenh.com</code>. Your browser keeps code
+                from that address apart from the tool pages, so ad code cannot
+                see anything you paste or type into a tool, and it cannot read
+                the tool pages&apos; local storage. Ad code may set cookies and
+                use storage within the ad frame. Your browser does contact
                 Adsterra and the advertisers it works with to display the ad.
                 They may receive your IP address, browser and device details and
                 the address of the page, and may use cookies or similar

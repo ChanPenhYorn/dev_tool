@@ -163,4 +163,55 @@ describe("AdSlot", () => {
     expect(document.querySelector("ins.adsbygoogle")).toBeNull();
     expect(document.querySelector('script[src*="adsbygoogle"]')).toBeNull();
   });
+  it("hands an unfilled AdSense slot to the Adsterra frame", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="page" />);
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+    await act(async () => {
+      document
+        .querySelector("ins.adsbygoogle")
+        ?.setAttribute("data-ad-status", "unfilled");
+    });
+    expect(document.querySelector("ins.adsbygoogle")).toBeNull();
+    const frame = screen.getByTitle("Advertisement") as HTMLIFrameElement;
+    expect(frame.getAttribute("src")).toBe(`${FRAME_ORIGIN}/?unit=leaderboard`);
+    expect(screen.queryByText("From DevPenh")).toBeNull();
+  });
+
+  it("keeps a filled AdSense slot and loads no Adsterra frame", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="page" />);
+    await act(async () => {
+      document
+        .querySelector("ins.adsbygoogle")
+        ?.setAttribute("data-ad-status", "filled");
+    });
+    expect(document.querySelector("ins.adsbygoogle")).toBeTruthy();
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+  });
+
+  it("shows the house card for an unfilled AdSense slot when Adsterra is off", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "false");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const { AdSlot } = await import("./AdSlot");
+    render(<AdSlot placement="page" />);
+    await act(async () => {
+      document
+        .querySelector("ins.adsbygoogle")
+        ?.setAttribute("data-ad-status", "unfilled");
+    });
+    expect(screen.queryByTitle("Advertisement")).toBeNull();
+    expect(screen.getByText("From DevPenh")).toBeTruthy();
+  });
 });

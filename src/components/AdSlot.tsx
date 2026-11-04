@@ -36,12 +36,19 @@ import { safeLocalStorage } from "./Analytics";
  * because Google's code must run in the page and those pages hold no tool
  * input. Tool pages and sidebars keep the isolated Adsterra frame, or show
  * nothing when Adsterra is off. If AdSense has no slot ID for a placement,
- * Adsterra serves it instead.
+ * Adsterra serves it instead. If AdSense has the slot but no ad for it (site
+ * still in review, no fill, script blocked), Adsterra takes over that slot, so
+ * both can be enabled while Google reviews the site.
  */
 export function AdSlot({ placement }: { placement: AdPlacement }) {
   const adsensePlacement = adsensePlacementFor(placement);
   if (ADSENSE_ENABLED && adsensePlacement && adsenseSlotFor(adsensePlacement)) {
-    return <AdsenseUnit placement={adsensePlacement} />;
+    return (
+      <AdsenseUnit
+        placement={adsensePlacement}
+        fallback={ADS_ENABLED ? <AdFrame placement={placement} /> : undefined}
+      />
+    );
   }
   if (!ADS_ENABLED) return null;
   return <AdFrame placement={placement} />;

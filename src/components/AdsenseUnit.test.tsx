@@ -91,6 +91,29 @@ describe("AdsenseUnit", () => {
     expect(screen.queryByText("From DevPenh")).toBeNull();
   });
 
+  it("renders the fallback instead of the house card when given one", async () => {
+    const { AdsenseUnit } = await import("./AdsenseUnit");
+    render(<AdsenseUnit placement="inline" fallback={<p>Other network</p>} />);
+    await act(async () => {
+      adElement()?.setAttribute("data-ad-status", "unfilled");
+    });
+    expect(adElement()).toBeNull();
+    expect(screen.getByText("Other network")).toBeTruthy();
+    expect(screen.queryByText("From DevPenh")).toBeNull();
+  });
+
+  it("falls back as soon as Google's script fails to load", async () => {
+    const { AdsenseUnit } = await import("./AdsenseUnit");
+    render(<AdsenseUnit placement="page" fallback={<p>Other network</p>} />);
+    await act(async () => {
+      document
+        .querySelector('script[src*="adsbygoogle"]')
+        ?.dispatchEvent(new Event("error"));
+    });
+    expect(adElement()).toBeNull();
+    expect(screen.getByText("Other network")).toBeTruthy();
+  });
+
   it("loads nothing in an owner browser", async () => {
     localStorage.setItem("devpenh-owner", "1");
     await renderUnit("page");

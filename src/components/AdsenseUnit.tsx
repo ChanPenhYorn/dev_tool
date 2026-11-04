@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ADSENSE_CLIENT,
   adsenseSlotFor,
@@ -11,7 +11,7 @@ import { AdFallback } from "./AdFallback";
 import { safeLocalStorage } from "./Analytics";
 
 /**
- * How long a unit may stay empty before the slot shows the house card. AdSense
+ * How long a unit may stay empty before the slot shows its fallback. AdSense
  * writes data-ad-status="unfilled" when it has no ad; without a report (blocked
  * script, no connection) this timer keeps a blank reserved box from staying on
  * the page.
@@ -55,19 +55,34 @@ function loadAdsenseScript(): Promise<void> {
  * the homepage, the guide index and the guides (src/lib/ads.ts). Renders
  * nothing unless NEXT_PUBLIC_ADSENSE_ENABLED=true, the consent platform is
  * confirmed, and the placement's slot ID is set.
+ *
+ * When Google has no ad for the unit (site not approved yet, no fill, script
+ * blocked or slow) it renders `fallback` instead, which AdSlot sets to the
+ * Adsterra frame. Without a fallback it shows the house card, or nothing for
+ * the mid-article unit.
  */
-export function AdsenseUnit({ placement }: { placement: AdsensePlacement }) {
+export function AdsenseUnit({
+  placement,
+  fallback,
+}: {
+  placement: AdsensePlacement;
+  fallback?: ReactNode;
+}) {
   const slot = adsenseSlotFor(placement);
   if (!slot) return null;
-  return <AdsenseUnitFrame placement={placement} slot={slot} />;
+  return (
+    <AdsenseUnitFrame placement={placement} slot={slot} fallback={fallback} />
+  );
 }
 
 function AdsenseUnitFrame({
   placement,
   slot,
+  fallback,
 }: {
   placement: AdsensePlacement;
   slot: string;
+  fallback?: ReactNode;
 }) {
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
@@ -104,9 +119,9 @@ function AdsenseUnitFrame({
 
     if (!pushed.current) {
       pushed.current = true;
-      void loadAdsenseScript().catch(() => {
-        // The timeout below shows the fallback when the script cannot load.
-      });
+      // A blocked or failed script can never fill the unit, so fall back now
+      // rather than after the timeout.
+      void loadAdsenseScript().catch(() => setUnfilled(true));
       try {
         const win = window as Window & { adsbygoogle?: unknown[] };
         (win.adsbygoogle = win.adsbygoogle || []).push({});
@@ -124,6 +139,7 @@ function AdsenseUnitFrame({
   if (hidden) return null;
 
   if (unfilled) {
+    if (fallback !== undefined) return <>{fallback}</>;
     // A mid-article house card interrupts reading; drop the slot instead.
     if (placement === "inline") return null;
     return <AdFallback className={WRAPPER[placement]} />;

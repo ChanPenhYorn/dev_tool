@@ -84,7 +84,8 @@ Search and ad accounts, after the site is live on the new domain:
 1. Search Console: new **Domain property** for `devpenh.com`, submit `https://devpenh.com/sitemap.xml`. Keep the old property so the 301s are visible. **Done 2026-11-04**: ownership was verified automatically through the domain name provider, and the sitemap was accepted with 29 discovered pages. The Change of Address tool does not apply, because the old site was a subdomain of the portfolio domain.
 2. Bing Webmaster Tools: add `devpenh.com`. **Done 2026-11-04**: verified with the DNS-only CNAME `d43c0e36c7c531fa8902f63a5dc43342.devpenh.com` → `verify.bing.com` (keep it, or verification lapses), and `https://devpenh.com/sitemap.xml` submitted. IndexNow accepted all 29 URLs the same day (HTTP 202).
 3. AdSense: add `https://devpenh.com/` as a **new site** (root domain, same publisher `ca-pub-8314443080279132`). Review now covers only the dev tools and guides, not the portfolio. Reapply only after a few more guides are live; the previous rejection is on the publisher account.
-4. Adsterra: add the new domain as a website and confirm the existing unit codes still fill from `ads.devpenh.com`.
+   Owner decision 2026-11-04: wait; not added yet.
+4. Adsterra: add the new domain as a website and confirm the existing unit codes still fill from `ads.devpenh.com`. **Added 2026-11-04** as `https://devpenh.com` (category Other, adult ads off, one 728×90 Banner unit created by the form and not used in code); status was "Pending" with activation expected in minutes. The site still uses the existing unit codes in `ad-frame/public/index.html`; whether they fill from `ads.devpenh.com` is **[unconfirmed]**.
 
 ## Search Console
 

@@ -90,6 +90,8 @@ Free plan allows 5 custom rules and does not allow the regex `matches` operator
 use `contains`, `ends_with` and `lower()`. These three are safe — none of them can
 match a real page on either site.
 
+**devpenh.com (2026-11-04):** the same three rules were added to the new `devpenh.com` zone as custom rules 1–3 (Block, Active) after the move; the zone had none, and the rule preview showed 380 matching requests (9.3% of traffic) in the previous 30 days. Checked in a browser: `/wp-admin/` and `/test.php` get the Cloudflare block page, `/tools/json-formatter/` loads normally. The rule 1 match count is the dashboard preview, not a measured block count.
+
 **Status: applied 2026-11-03 via the dashboard.** Verified from outside:
 `/.git/config`, `/.env`, `/index.php`, `/wp-login.php`, and the `python-requests`,
 `Go-http-client`, `AhrefsBot` and empty user agents all return 403; normal pages

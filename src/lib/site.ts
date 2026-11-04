@@ -330,7 +330,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "flutter-json-type-errors",
     title: `Flutter JSON Errors: "is not a subtype" Explained`,
     description:
-      "Fix Flutter and Dart JSON errors: List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null errors and FormatException.",
+      "Fix Dart JSON errors in Flutter: String or List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null and FormatException.",
     published: "2026-10-28",
     updated: "2026-10-30",
     relatedTools: [

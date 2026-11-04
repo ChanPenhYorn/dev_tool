@@ -15,9 +15,9 @@ How to read the site's traffic numbers without counting our own visits. Started 
 
 ## 2. Keep our own visits out
 
-- **Owner exclusion:** open https://tool.yornchanpenh.com/exclude/ in every browser and device you use (including the Chrome profile Claude uses for browser tests) and press "Exclude this browser". That browser then loads no ads and, once the manual beacon below is set up, no analytics. The flag is the local-storage key `devpenh-owner` (`src/lib/owner.ts`). Private windows and cleared site data reset it.
+- **Owner exclusion:** open https://devpenh.com/exclude/ in every browser and device you use (including the Chrome profile Claude uses for browser tests) and press "Exclude this browser". That browser then loads no ads and, once the manual beacon below is set up, no analytics. The flag is the local-storage key `devpenh-owner` (`src/lib/owner.ts`). Private windows and cleared site data reset it.
 - **Manual beacon (owner action, needed for analytics exclusion):** Cloudflare's automatic injection ignores the flag. To make it honour the flag:
-  1. Cloudflare dashboard → Web Analytics → tool.yornchanpenh.com → Manage site. Copy the site token from the JS snippet. The token is public; it appears in every page.
+  1. Cloudflare dashboard → Web Analytics → devpenh.com → Manage site. Copy the site token from the JS snippet. The token is public; it appears in every page.
   2. Switch automatic setup off for the site, so the beacon is not loaded twice.
   3. Deploy with `NEXT_PUBLIC_CF_ANALYTICS_TOKEN=<token> npm run deploy` (or add it to the deploy script). `src/components/Analytics.tsx` then loads the beacon, except in excluded browsers.
   Until then, ad exclusion works but analytics still count the owner.
@@ -73,6 +73,22 @@ What inflates these numbers:
 Revised estimate of real traffic: **~94 non-KH page views per day** on the tool host. The 22 overnight views on 2026-10-28 were the right order of magnitude; the true figure is a little higher and still small.
 
 Revenue implication at Adsterra's ~$1–2 popunder CPM: **~$1–3 per week**. Adsterra's $5 minimum payout means a payment every 2–5 weeks. Do not raise ad density to close that gap — it will not work at this volume.
+
+### 2026-11-04 Search Console baseline (before the move to devpenh.com)
+
+Read from the old `yornchanpenh.com` domain property, Performance, last 28 days (data to 2026-11-01), filtered to `tool.yornchanpenh.com`: **20 clicks, 422 impressions, average CTR 4.7%, average position 22.6.** The clicks went to the homepage, `/about/` and `/guides/`; no guide or tool page had more than one click.
+
+| Page | Clicks | Impressions | Avg. position |
+|---|---|---|---|
+| `/` | 11 | 40 | 6.4 |
+| `/guides/common-json-errors/` | 1 | 73 | 35.3 |
+| `/guides/flutter-json-type-errors/` | 0 | 66 | 7.0 |
+| `/guides/unix-timestamps-explained/` | 0 | 48 | 52.4 |
+| `/guides/compare-json-files/` | 0 | 22 | 24.7 |
+
+Top queries by impressions: "posix timestamp" (12, position 55.7), "unix timestamp" (11, 16.5), "json to dart" (6, 86.7), "type string is not a subtype of type map string dynamic" (5, 8.6). Tool pages barely appear yet; guides bring the impressions.
+
+The new `devpenh.com` Domain property starts from zero. On 2026-11-04 indexing was requested (URL Inspection → Request indexing) for `/`, `/tools/json-formatter/`, `/tools/json-to-dart/`, `/guides/common-json-errors/` and `/guides/unix-timestamps-explained/`; all showed "Discovered – currently not indexed" before the request. Google allows roughly 10 such requests per day per property [unconfirmed exact limit]. A Bing Site Scan (100 pages) was queued the same day.
 
 ## 4. Review around 2026-11-20
 

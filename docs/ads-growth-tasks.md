@@ -7,10 +7,10 @@ Date: 2026-11-04. Ordered by expected impact. Code work and owner/account work a
 ### 1. Confirm CMP, then decide AdSense state
 
 - [ ] Owner: open AdSense → Privacy & messaging → GDPR message. Confirm a certified message is live for EEA, UK and Switzerland.
-- [ ] If no message is live, build and deploy with `NEXT_PUBLIC_ADSENSE_ENABLED=false` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=false`.
-- [ ] If the message is live, keep the flags as they are and record the date checked here.
+- [x] Deploy defaults changed to `NEXT_PUBLIC_ADSENSE_ENABLED=false` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=false` until the CMP is verified. Done 2026-11-04.
+- [ ] If the message is live and AdSense is approved, set both flags back to `true` and record the date checked here.
 
-Why: `package.json` currently defaults both flags to `true`. AdSense is not approved, and the privacy page says a consent message appears. Do not serve Google ads without a live CMP in the required regions.
+Why: `package.json` now defaults both flags to `false`. AdSense is not approved, and the privacy page says a consent message appears. Do not serve Google ads without a live CMP in the required regions.
 
 Files: `package.json`, `src/lib/ads.ts`, `src/app/privacy/page.tsx`, `docs/ad-monetization.md`.
 

@@ -191,7 +191,12 @@ dart run build_runner build`}</code>
             <Link href="/guides/json-to-dart-null-safety/">
               JSON to Dart models with null safety
             </Link>
-            . It uses the classes this generator produces.
+            . It uses the classes this generator produces. For package setup and
+            the json_serializable vs freezed decision, see{" "}
+            <Link href="/guides/flutter-json-serialization/">
+              Flutter JSON serialization
+            </Link>
+            .
           </p>
 
           <h2>Limitations</h2>

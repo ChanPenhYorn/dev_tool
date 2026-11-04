@@ -391,7 +391,11 @@ jsonDecode('');
             JSON to Dart models with null safety
           </Link>{" "}
           guide shows how to choose required and nullable fields from your
-          samples.
+          samples. For code generation with json_serializable or freezed, see{" "}
+          <Link href="/guides/flutter-json-serialization/">
+            Flutter JSON serialization
+          </Link>
+          .
         </li>
         <li>
           Use Dart 3 pattern matching to check the shape and types in one step,

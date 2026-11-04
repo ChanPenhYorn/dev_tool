@@ -443,9 +443,14 @@ variants: (json['variants'] as List<dynamic>?)?.map((e) => Variant.fromJson(e as
 
       <h2>Plain Dart, json_serializable or freezed</h2>
       <p>
-        The JSON to Dart tool writes all three styles from the same input. They
-        differ in what you maintain by hand:
+        The JSON to Dart tool writes all three styles from the same input. This
+        section is a short comparison; the{" "}
+        <Link href="/guides/flutter-json-serialization/">
+          Flutter JSON serialization guide
+        </Link>{" "}
+        covers package setup, build_runner and freezed pitfalls in detail.
       </p>
+      <p>They differ in what you maintain by hand:</p>
       <table>
         <thead>
           <tr>

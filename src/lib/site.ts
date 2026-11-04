@@ -379,6 +379,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-to-dart", "json-formatter"],
   },
   {
+    slug: "flutter-json-serialization",
+    title: "Flutter JSON Serialization: json_serializable vs freezed",
+    description:
+      "Compare json_serializable and freezed for Flutter JSON models: setup, nested classes, custom keys, equality, copyWith and build_runner fixes.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
+  },
+  {
     slug: "flutter-color-from-hex",
     title: "Flutter Color from Hex: 0xFF, Parsing and Opacity",
     description:

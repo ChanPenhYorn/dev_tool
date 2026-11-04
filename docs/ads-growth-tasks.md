@@ -86,6 +86,7 @@ Choose from real Search Console impressions, not a generic list:
 
 - JSON: exact `JSON.parse` errors, JSON null vs missing, large API responses.
 - Flutter: JSON to Dart from an API response, `freezed` vs `json_serializable`, nested JSON parsing.
+  - [x] `Flutter JSON Serialization: json_serializable vs freezed` published 2026-11-04.
 - API/auth: JWT `exp` and `iat`, 401 debugging, staging vs production response diffs.
 - Utilities: Base64 vs Base64URL, POSIX vs Unix timestamps.
 

@@ -29,7 +29,11 @@ const FLUTTER_TOOLS = [
   "flutter-box-shadow",
   "svg-to-flutter",
 ];
-const FLUTTER_GUIDES = ["flutter-json-type-errors", "flutter-datetime-json"];
+const FLUTTER_GUIDES = [
+  "flutter-json-type-errors",
+  "flutter-json-serialization",
+  "flutter-datetime-json",
+];
 
 const POINTS = [
   {

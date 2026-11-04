@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Lock, Zap, Code2 } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
+import { HomeToolDiscovery } from "@/components/HomeToolDiscovery";
 import { JsonLd } from "@/components/JsonLd";
-import { ToolCard } from "@/components/ToolCard";
-import { ToolDirectory } from "@/components/ToolDirectory";
 import { pageMetadata } from "@/lib/metadata";
 import {
   getGuide,
@@ -110,61 +109,14 @@ export default function Home() {
         </p>
       </section>
 
-      <AdSlot placement="top" />
-
-      <section aria-labelledby="popular-heading" className="mt-12">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="popular-heading" className="text-xl font-semibold">
-            Popular tools
-          </h2>
-          <Link href="/tools/" className="text-sm text-accent hover:underline">
-            All tools
-          </Link>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-          Curated starting points for JSON, API and Flutter work.
-        </p>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {POPULAR_TOOLS.map((tool) => (
-            <li key={tool.slug}>
-              <ToolCard tool={tool} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="recent-heading" className="mt-14">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="recent-heading" className="text-xl font-semibold">
-            Recently added
-          </h2>
-          <Link href="/tools/" className="text-sm text-accent hover:underline">
-            All tools
-          </Link>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-          The newest tools, with the date each one was published.
-        </p>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {RECENT_TOOLS.map((tool) => (
-            <li key={tool.slug}>
-              <ToolCard tool={tool} meta={`Added ${addedLabel(tool.added)}`} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="tools-heading" className="mt-16">
-        <h2 id="tools-heading" className="text-xl font-semibold">
-          All tools
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-          Search by name or keyword, or filter by category.
-        </p>
-        <div className="mt-5">
-          <ToolDirectory tools={TOOLS} />
-        </div>
-      </section>
+      <HomeToolDiscovery
+        tools={TOOLS}
+        popular={POPULAR_TOOLS}
+        recent={RECENT_TOOLS.map((tool) => ({
+          tool,
+          meta: `Added ${addedLabel(tool.added)}`,
+        }))}
+      />
 
       <section aria-labelledby="flutter-heading" className="mt-16">
         <h2 id="flutter-heading" className="text-xl font-semibold">

@@ -40,6 +40,7 @@ Date: 2026-10-23. Owner: research track (spec section 6). Strategy: [seo-strateg
 - **"Where to host a small API for free or cheap"** (Commercial). Possible hosting affiliate fit (DigitalOcean etc.). Only with tested, honest recommendations and verified program terms.
 - **"JSON to Dart Models with Null Safety in Flutter"** (Learn/Tool). Published 2026-11-04 at `/guides/json-to-dart-null-safety/`. Chosen from Search Console data (2026-11-04): impressions for "json to dart" (position ~87) and "json to dart with null safety" (position ~91). All Dart examples run on Dart 3.13.7; package examples on json_serializable 6.15.2, freezed 4.0.3, build_runner 2.17.1. No V2 SERP check recorded.
 - **"Flutter Color from Hex: 0xFF, Parsing and Opacity"** (Fix/Tool). Published 2026-11-04 at `/guides/flutter-color-from-hex/`. Source: autocomplete demand recorded in next-tools-research.md ("flutter color from hex", "flutter string hex to color", "hex to flutter color code", "flutter color opacity"). All examples and analyzer messages run on Flutter 3.47.9 / Dart 3.13.7. No V2 SERP check recorded.
+- **"Validate JSON with JSON Schema in JavaScript (Ajv)"** (Learn/Tool). Published 2026-11-04 at `/guides/validate-json-schema-ajv/`. Supports the JSON to JSON Schema tool (`/tools/json-to-json-schema/`). All snippets run on Node.js 24.21.0 with ajv 8.20.0, ajv-formats 3.0.1, express 5.3.0. No V2 SERP check done.
 
 ## Per-article publishing checklist
 

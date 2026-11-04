@@ -386,6 +386,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["flutter-color", "flutter-box-shadow", "json-to-dart"],
   },
   {
+    slug: "validate-json-schema-ajv",
+    title: "Validate JSON with JSON Schema in JavaScript (Ajv)",
+    description:
+      "Validate JSON in Node.js with Ajv: draft 2020-12 vs draft-07, reading validate.errors, allErrors, strict mode and union types, ajv-formats and CSP limits.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["json-to-json-schema", "json-formatter"],
+  },
+  {
     slug: "convert-local-time-to-utc",
     title: "Convert Local Time to UTC Without DST Bugs",
     description:

@@ -15,14 +15,17 @@ export default function Page() {
           Paste sample JSON to get a JSON Schema that describes it: the type of
           every value, which keys are required, which can be <code>null</code>,
           and one merged schema for the items of each array. The output uses
-          draft 2020-12 by default, or draft-07 for older validators.
+          draft 2020-12 by default, or draft-07 for older validators. Then check
+          another document against the generated schema, or against a schema you
+          paste, and see each error with its path.
         </p>
       }
       privacy={
         <p>
-          The JSON is read and the schema is generated in your browser. Nothing
-          is uploaded, logged or stored by this site. Only the option settings
-          are remembered on this device, never the JSON or the title.
+          The JSON is read, the schema is generated and documents are validated
+          in your browser. Nothing is uploaded, logged or stored by this site.
+          Only the option settings are remembered on this device, never the
+          JSON, the title, the document you validate or a schema you paste.
         </p>
       }
       docs={
@@ -42,6 +45,12 @@ export default function Page() {
               Copy the schema, then review it. It describes the sample, not the
               API&apos;s contract, so tighten or loosen it where you know
               better.
+            </li>
+            <li>
+              To check another response, paste it into{" "}
+              <strong>Document to validate</strong>. Choose{" "}
+              <strong>My schema</strong> to edit the generated schema or paste
+              your own before validating.
             </li>
           </ol>
 
@@ -183,7 +192,68 @@ export default function Page() {
             </li>
           </ul>
 
-          <h2>Validating with the schema</h2>
+          <h2>Validating a document on this page</h2>
+          <p>
+            The validation panel uses{" "}
+            <a href="https://github.com/cfworker/cfworker/tree/main/packages/json-schema">
+              @cfworker/json-schema
+            </a>{" "}
+            4.1.4 (MIT). It reads the schema directly instead of compiling it to
+            JavaScript code, so it runs under this site&apos;s strict Content
+            Security Policy. It supports drafts 4, 7, 2019-09 and 2020-12; the
+            draft is taken from the schema&apos;s <code>$schema</code>, and a
+            schema without one is read as 2020-12 (draft-06 is read as
+            draft-07). Every problem is listed, up to 100, with the path of the
+            failing value (such as <code>$[0].tags[1]</code>), the keyword that
+            failed and a short message. A rejected extra key is shown at the key
+            itself; for <code>anyOf</code>, <code>oneOf</code> and{" "}
+            <code>not</code> only the combined failure is shown.
+          </p>
+          <ul>
+            <li>
+              <strong>
+                <code>format</code> is always checked
+              </strong>{" "}
+              for the formats the library knows, including{" "}
+              <code>date-time</code>, <code>date</code>, <code>time</code>,{" "}
+              <code>email</code>, <code>uri</code>, <code>uuid</code>,{" "}
+              <code>ipv4</code>, <code>ipv6</code> and <code>hostname</code>.
+              Draft 2020-12 treats <code>format</code> as an annotation by
+              default, so a strict 2020-12 validator may accept a value this
+              panel rejects. Unknown formats are ignored. The library&apos;s
+              patterns are its own, so they can accept values the generator
+              would not label (it allows a space in <code>date-time</code>, for
+              example).
+            </li>
+            <li>
+              <strong>
+                <code>$ref</code> must point inside the schema.
+              </strong>{" "}
+              Remote schemas are never downloaded, so a <code>$ref</code> to
+              another URL is reported as an error.
+            </li>
+            <li>
+              The library documents a few unsupported parts of the official test
+              suite, including <code>$dynamicRef</code>,{" "}
+              <code>$vocabulary</code>, some <code>unevaluatedProperties</code>{" "}
+              and <code>unevaluatedItems</code> edge cases, and
+              internationalised email and host-name formats.
+            </li>
+            <li>
+              Before validating, the schema gets a basic structure check (for
+              example, <code>&quot;type&quot;: &quot;strin&quot;</code> or a{" "}
+              <code>pattern</code> that is not a valid regular expression). It
+              is not a full check against the draft&apos;s meta-schema.
+            </li>
+            <li>
+              Validation runs on the page as you type. A very slow{" "}
+              <code>pattern</code> in a schema you paste can freeze the tab, and
+              extremely deep documents are reported as too deeply nested rather
+              than validated.
+            </li>
+          </ul>
+
+          <h2>Validating with the schema in Node.js</h2>
           <p>
             In Node.js, <a href="https://ajv.js.org/">Ajv</a> validates draft
             2020-12 schemas with its <code>ajv/dist/2020</code> build, and the{" "}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Undo2, Wand2 } from "lucide-react";
+import { RotateCcw, Undo2, Wand2 } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { takeHandoff } from "@/lib/handoff";
 import { isBoolean, oneOf, type PrefSchema } from "@/lib/prefs";
@@ -11,6 +11,7 @@ import {
   type RequiredMode,
   type SchemaDraft,
 } from "@/lib/tools/jsonSchema";
+import { DRAFT_LABEL, validateJson } from "@/lib/tools/jsonSchemaValidate";
 import { Alert, Button, CopyButton, Segmented, TextArea } from "../ui";
 import { usePrefs } from "../usePrefs";
 
@@ -36,11 +37,27 @@ const EXAMPLE = `[
   }
 ]`;
 
+// A document that breaks the schema generated from EXAMPLE in several ways.
+const INVALID_DOCUMENT = `[
+  {
+    "id": "1026",
+    "name": "Grace Hopper",
+    "email": "grace@example.com",
+    "rating": 5,
+    "created_at": "2026-11-05T08:00:00Z",
+    "tags": ["admin", 7],
+    "address": { "postal_code": "12000" }
+  }
+]`;
+
 // What Flutter's debugPrint/print shows for a Map: no quotes anywhere.
 const BROKEN_EXAMPLE = `Body: {id: 1024, name: Ada Lovelace, roles: [admin, editor], address: {city: Phnom Penh}}`;
 
+type SchemaSource = "generated" | "mine";
+
 type Prefs = {
   draft: SchemaDraft;
+  validateWith: SchemaSource;
   required: RequiredMode;
   noAdditional: boolean;
   formats: boolean;
@@ -52,6 +69,7 @@ const DEFAULT_PREFS: Prefs = {
   noAdditional: false,
   formats: false,
   examples: false,
+  validateWith: "generated",
 };
 const PREF_SCHEMA: PrefSchema<Prefs> = {
   draft: oneOf("2020-12", "draft-07"),
@@ -59,6 +77,7 @@ const PREF_SCHEMA: PrefSchema<Prefs> = {
   noAdditional: isBoolean,
   formats: isBoolean,
   examples: isBoolean,
+  validateWith: oneOf("generated", "mine"),
 };
 
 function Check({
@@ -132,6 +151,23 @@ export function JsonSchema() {
   }, [input, title, prefs]);
 
   const output = result?.ok ? result.schema : "";
+
+  // Second step: validate another document. Kept in memory only.
+  const [doc, setDoc] = useState("");
+  const [mySchema, setMySchema] = useState("");
+  const useMine = prefs.validateWith === "mine";
+
+  const chooseSource = (v: SchemaSource) => {
+    setPrefs({ validateWith: v });
+    if (v === "mine" && mySchema === "") setMySchema(output);
+  };
+
+  const validation = useMemo(() => {
+    if (doc.trim() === "") return null;
+    const schemaText = useMine ? mySchema : output;
+    if (schemaText.trim() === "") return { missingSchema: true as const };
+    return validateJson(doc, schemaText);
+  }, [doc, useMine, mySchema, output]);
 
   return (
     <div className="space-y-4">
@@ -291,6 +327,162 @@ export function JsonSchema() {
           </Alert>
         )}
       </div>
+
+      <section
+        aria-labelledby="validate-heading"
+        className="space-y-4 border-t border-border pt-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="validate-heading" className="text-base font-semibold">
+            Validate JSON against this schema
+          </h2>
+          <Segmented<SchemaSource>
+            label="Validate with"
+            value={prefs.validateWith}
+            onChange={chooseSource}
+            options={[
+              { value: "generated", label: "Generated schema" },
+              { value: "mine", label: "My schema" },
+            ]}
+          />
+        </div>
+
+        <div className={useMine ? "grid gap-4 lg:grid-cols-2" : ""}>
+          <TextArea
+            id="validate-document"
+            label="Document to validate"
+            value={doc}
+            onChange={setDoc}
+            placeholder="Paste another JSON document, such as a newer API response."
+            invalid={
+              validation !== null &&
+              "ok" in validation &&
+              !validation.ok &&
+              validation.source === "document"
+            }
+            describedBy="validate-status"
+            rows={useMine ? 14 : 10}
+            actions={
+              <>
+                <Button
+                  variant="ghost"
+                  onClick={() => setDoc(INVALID_DOCUMENT)}
+                  title="A document with errors against the example's schema"
+                >
+                  Failing sample
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setDoc("")}
+                  disabled={doc === ""}
+                >
+                  Clear document
+                </Button>
+              </>
+            }
+          />
+          {useMine && (
+            <TextArea
+              id="validate-schema"
+              label="Your schema"
+              value={mySchema}
+              onChange={setMySchema}
+              placeholder="Paste or edit a JSON Schema."
+              invalid={
+                validation !== null &&
+                "ok" in validation &&
+                !validation.ok &&
+                validation.source === "schema"
+              }
+              describedBy="validate-status"
+              rows={14}
+              actions={
+                <Button
+                  variant="ghost"
+                  onClick={() => setMySchema(output)}
+                  disabled={output === "" || mySchema === output}
+                  title="Replace with the schema generated above"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden />
+                  Use generated
+                </Button>
+              }
+            />
+          )}
+        </div>
+
+        <div id="validate-status" className="space-y-2" aria-live="polite">
+          {validation === null && (
+            <p className="text-sm text-fg-muted">
+              Paste a JSON document to check it against{" "}
+              {useMine ? "your schema" : "the generated schema"}.
+            </p>
+          )}
+          {validation !== null && "missingSchema" in validation && (
+            <Alert tone="warning">
+              {useMine
+                ? "Paste a schema, or choose Use generated."
+                : "Generate a schema above first, or choose My schema to paste one."}
+            </Alert>
+          )}
+          {validation !== null && "ok" in validation && !validation.ok && (
+            <Alert tone="error">
+              <strong>
+                {validation.source === "schema"
+                  ? useMine
+                    ? "Problem in your schema"
+                    : "Problem in the schema"
+                  : "Problem in the document"}
+              </strong>
+              {validation.line !== undefined && (
+                <>
+                  {" "}
+                  at line {validation.line}, column {validation.column}
+                </>
+              )}
+              : {validation.message}
+            </Alert>
+          )}
+          {validation !== null && "ok" in validation && validation.ok && (
+            <>
+              {validation.valid ? (
+                <Alert tone="success">
+                  <strong>Valid.</strong> The document matches the{" "}
+                  {DRAFT_LABEL[validation.draft]} schema.
+                </Alert>
+              ) : (
+                <Alert tone="error">
+                  <strong>
+                    {validation.total === 1
+                      ? "1 problem"
+                      : `${validation.total} problems`}
+                  </strong>{" "}
+                  against the {DRAFT_LABEL[validation.draft]} schema
+                  {validation.total > validation.errors.length &&
+                    ` (showing the first ${validation.errors.length})`}
+                  .
+                  <ol className="mt-2 space-y-1 text-fg">
+                    {validation.errors.map((e, i) => (
+                      <li key={i} className="break-words">
+                        <code className="font-mono text-[13px]">{e.path}</code>
+                        {" — "}
+                        {e.message}{" "}
+                        <span className="text-fg-muted">({e.keyword})</span>
+                      </li>
+                    ))}
+                  </ol>
+                </Alert>
+              )}
+              {!validation.draftFromSchema && (
+                <p className="text-sm text-fg-muted">
+                  The schema has no recognised <code>$schema</code>, so it was
+                  read as draft 2020-12.
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

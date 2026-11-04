@@ -386,7 +386,12 @@ jsonDecode('');
           hand. The <Link href="/tools/json-to-dart/">JSON to Dart</Link>{" "}
           generator builds typed lists, makes fields nullable when they are
           missing or null in some items, reads decimals with{" "}
-          <code>(… as num).toDouble()</code>, and runs in your browser.
+          <code>(… as num).toDouble()</code>, and runs in your browser. The{" "}
+          <Link href="/guides/json-to-dart-null-safety/">
+            JSON to Dart models with null safety
+          </Link>{" "}
+          guide shows how to choose required and nullable fields from your
+          samples.
         </li>
         <li>
           Use Dart 3 pattern matching to check the shape and types in one step,

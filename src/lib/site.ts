@@ -350,6 +350,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-to-dart", "timestamp-converter"],
   },
   {
+    slug: "json-to-dart-null-safety",
+    title: "JSON to Dart Models with Null Safety in Flutter",
+    description:
+      "Turn JSON into null-safe Dart classes with fromJson and toJson: required vs nullable fields, int vs double, nested lists, json_serializable and freezed.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    relatedTools: ["json-to-dart", "json-formatter"],
+  },
+  {
     slug: "convert-local-time-to-utc",
     title: "Convert Local Time to UTC Without DST Bugs",
     description:

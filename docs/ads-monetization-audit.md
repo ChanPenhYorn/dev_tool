@@ -118,3 +118,11 @@ Still owner work, and it gates the re-review: Cloudflare zone + nameservers, `np
 
 The single-subdomain effect on rankings is unmeasured: the old host is weeks old with little traffic, so the move costs little now, but the new root starts with no history.
 
+## 12. Update 2026-11-04: Adsterra allows one unit per size
+
+Checked in the Adsterra dashboard: a website can have only one unit per format and size. `devpenh.com` already has `728x90_1`, `300x250_1` and `NativeBanner_1`; those sizes are disabled in the Create Ad Unit dialog. The planned split into a separate unit per placement is therefore not possible on Adsterra.
+
+One new unit was created: **Banner 160x600** (`160x600_1`, key `14d4b03f724306e688a333d29045371f`). The desktop tool sidebar now uses it instead of the shared 300×250. This gives the sidebar its own statistics and a taller, usually more viewable placement. `PLACEMENT_KEYS` in `ad-frame/public/index.html` remains in place for AdSense or a future network that supports per-placement units; Adsterra uses the shared units for every placement except the sidebar and guide native.
+
+AdSense can still separate `page`, `guide` and `inline` by slot ID if the site is approved.
+

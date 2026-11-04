@@ -23,7 +23,7 @@ import { safeLocalStorage } from "./Analytics";
 
 /**
  * A labelled ad unit. Banner placements show a 728x90 unit on wide screens and
- * a 300x250 one on narrow screens; "sidebar" shows 300x250 on desktop only;
+ * a 300x250 one on narrow screens; "sidebar" shows 160x600 on desktop only;
  * "guide" shows a native unit (adUnitFor). Renders nothing unless ads are
  * enabled for the build. If no ad renders (content blocker,
  * network error, or no fill) it shows a small house card instead of an empty
@@ -130,9 +130,11 @@ function AdFrame({ placement }: { placement: AdPlacement }) {
   }
 
   const reserved =
-    placement === "guide" || placement === "sidebar"
-      ? "min-h-[250px]"
-      : "min-h-[250px] md:min-h-[90px]";
+    placement === "sidebar"
+      ? "min-h-[600px]"
+      : placement === "guide"
+        ? "min-h-[250px]"
+        : "min-h-[250px] md:min-h-[90px]";
   const size = unit ? AD_SIZES[unit] : null;
 
   return (
@@ -145,7 +147,7 @@ function AdFrame({ placement }: { placement: AdPlacement }) {
           <iframe
             ref={ref}
             title="Advertisement"
-            src={`${AD_FRAME_ORIGIN}/?unit=${unit}`}
+            src={`${AD_FRAME_ORIGIN}/?unit=${unit}&placement=${encodeURIComponent(placement)}`}
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"

@@ -107,7 +107,7 @@ export function isSeparateAdOrigin(
   return url.origin === frameOrigin && url.origin !== pageOrigin;
 }
 
-export type AdUnitName = "leaderboard" | "rectangle" | "native";
+export type AdUnitName = "leaderboard" | "rectangle" | "skyscraper" | "native";
 
 /**
  * Where a slot sits. "top" is under the heading of the homepage, guide index
@@ -139,7 +139,7 @@ export function adUnitFor(
   viewport: { wide: boolean; desktop: boolean },
 ): AdUnitName | null {
   if (placement === "guide") return "native";
-  if (placement === "sidebar") return viewport.desktop ? "rectangle" : null;
+  if (placement === "sidebar") return viewport.desktop ? "skyscraper" : null;
   if (placement === "tool-top") return viewport.wide ? "leaderboard" : null;
   if (placement === "tool-mid") return viewport.wide ? null : "rectangle";
   return viewport.wide ? "leaderboard" : "rectangle";
@@ -150,6 +150,7 @@ export const AD_SIZES: Record<AdUnitName, { width?: number; height: number }> =
   {
     leaderboard: { width: 728, height: 90 },
     rectangle: { width: 300, height: 250 },
+    skyscraper: { width: 160, height: 600 },
     native: { height: 250 },
   };
 

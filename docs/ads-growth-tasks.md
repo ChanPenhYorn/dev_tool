@@ -1,0 +1,138 @@
+# Ads Growth Tasks
+
+Date: 2026-11-04. Ordered by expected impact. Code work and owner/account work are separated. Do not deploy without owner approval.
+
+## P0 — this week
+
+### 1. Confirm CMP, then decide AdSense state
+
+- [ ] Owner: open AdSense → Privacy & messaging → GDPR message. Confirm a certified message is live for EEA, UK and Switzerland.
+- [ ] If no message is live, build and deploy with `NEXT_PUBLIC_ADSENSE_ENABLED=false` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=false`.
+- [ ] If the message is live, keep the flags as they are and record the date checked here.
+
+Why: `package.json` currently defaults both flags to `true`. AdSense is not approved, and the privacy page says a consent message appears. Do not serve Google ads without a live CMP in the required regions.
+
+Files: `package.json`, `src/lib/ads.ts`, `src/app/privacy/page.tsx`, `docs/ad-monetization.md`.
+
+Done when: the production build matches the real CMP/approval state, and this document records which one is true.
+
+### 2. Confirm Adsterra fill on the new domain
+
+- [ ] Owner: open a tool page, a guide and the homepage on a phone using mobile data, not the work machine.
+- [ ] Check Adsterra → Websites → `devpenh.com` → each unit for impressions.
+- [ ] If units stay at zero, create new units under `devpenh.com` and replace the keys in `ad-frame/public/index.html`.
+
+Why: the owner’s work machine intercepts ad requests, so empty slots there prove nothing. The new `devpenh.com` units had unconfirmed fill on 2026-11-04.
+
+Files: `ad-frame/public/index.html`.
+
+Done when: each used unit has at least one real impression from a phone on mobile data.
+
+### 3. Run one network during review
+
+- [ ] Owner: choose the review network.
+  - Reapplying to AdSense: turn Adsterra off for the review build.
+  - Staying on Adsterra: keep AdSense off.
+- [ ] Record the decision in `docs/ad-monetization.md`.
+
+Why: Google holds the publisher responsible for every network on the site. Adsterra creatives seen earlier included a fake download button and an adult dating banner. Running both also makes it unclear which network earns.
+
+Done when: only one network is enabled in the production build during any AdSense review.
+
+### 4. Block bad Adsterra categories
+
+- [ ] Owner: in Adsterra, block adult, dating, fake download, malware and deceptive-button categories where the dashboard allows it.
+- [ ] Check the live creatives after the change.
+
+Why: bad creatives hurt trust and AdSense review. This does not require code.
+
+Done when: the blocked categories are listed in `docs/ad-monetization.md` with the date checked.
+
+### 5. Fix the four pages that already have search demand
+
+- [x] `timestamp-converter`: add “POSIX” to the title and H1, and add a short “POSIX timestamp vs Unix timestamp” section. Done 2026-11-04.
+- [x] `flutter-json-type-errors`: put the exact error text in the title or H1. Done 2026-11-04.
+- [x] `common-json-errors`: add exact `JSON.parse` error strings and before/after fixes. Done 2026-11-04; messages checked with Node.js 20.20.0.
+- [x] `json-to-dart` and `json-to-dart-null-safety`: strengthen internal links between the tool, the guide and the Flutter error guide. Done 2026-11-04.
+
+Files: `src/lib/site.ts`, `src/app/tools/timestamp-converter/page.tsx`, `src/app/guides/common-json-errors/page.tsx`, `src/app/guides/flutter-json-type-errors/page.tsx`, `src/app/guides/json-to-dart-null-safety/page.tsx`.
+
+Done when: the changed pages pass `npm run check`, and each target query appears once in the visible title/H1 or opening paragraph without keyword stuffing.
+
+### 6. Get the new domain indexed
+
+- [ ] Owner: in Search Console, request indexing for the remaining pages in batches (about 10 per day).
+- [ ] Owner: submit `https://devpenh.com/sitemap.xml` to Google and Bing.
+- [ ] Code: keep the 33-URL sitemap and the 301 from the old host working.
+
+Done when: Search Console shows the sitemap accepted and the page count is no longer “Discovered — currently not indexed” for the main tool and guide pages.
+
+### 7. Split ad units by placement — blocked by Adsterra
+
+- [x] Code: pass the placement to the frame and support a per-placement key with fallback to the shared unit. Done 2026-11-04.
+- [x] Owner: checked the Adsterra dashboard. **One unit per size per website.** `728x90`, `300x250` and `Native Banner` already exist under `devpenh.com` and cannot be duplicated, so the planned per-placement split is not possible on Adsterra.
+- [x] Owner: created `160x600_1` (key `14d4b03f724306e688a333d29045371f`) for the desktop tool sidebar. The sidebar now uses this unique size, so its statistics are separate.
+- [ ] Later: use separate AdSense slot IDs for `page`, `guide` and `inline` after approval. Those slots do support separate reporting.
+
+Why: the shared banner units still hide which placement earns. Adsterra cannot fix that; AdSense can later.
+
+Done when: reporting separates at least the sidebar (done) and, after AdSense approval, the content placements.
+
+## P1 — next 2–4 weeks
+
+### 8. Publish one guide per week in the existing clusters
+
+Choose from real Search Console impressions, not a generic list:
+
+- JSON: exact `JSON.parse` errors, JSON null vs missing, large API responses.
+- Flutter: JSON to Dart from an API response, `freezed` vs `json_serializable`, nested JSON parsing.
+- API/auth: JWT `exp` and `iat`, 401 debugging, staging vs production response diffs.
+- Utilities: Base64 vs Base64URL, POSIX vs Unix timestamps.
+
+Each guide must link to at least one tool, link back to the pillar guide, and record the runtime used for tested code.
+
+### 9. Deepen tool documentation
+
+- [ ] Add “How to use”, one realistic example, limitations and a short FAQ to the thinnest pages first.
+- [ ] Start with `timestamp-converter`, `url-encoder`, `base64-encoder`, `jwt-decoder` and `json-formatter`.
+- [ ] Keep the tool above the docs. No ads inside the tool.
+
+Why: tools barely rank; guides bring the impressions. Tool pages need more indexable, unique explanation.
+
+### 10. Add internal links
+
+- [ ] Pillar guide links to every tool and every guide.
+- [ ] Each tool links to its two most relevant guides.
+- [ ] Each guide links to the tool it demonstrates, using descriptive anchor text.
+- [ ] Homepage links to the newest guide and the two strongest tools.
+
+### 11. Distribution and links
+
+- [ ] Cross-post one guide to dev.to with a canonical link back.
+- [ ] Answer one relevant Stack Overflow question with a disclosed link to the tool.
+- [ ] Add the live site and repository link to the GitHub README.
+- [ ] Record referrers in `docs/traffic-analysis.md`.
+
+### 12. Measure weekly
+
+- [ ] Search Console: clicks, impressions, CTR and position by page and query.
+- [ ] Adsterra: impressions, RPM and revenue by placement.
+- [ ] Cloudflare Web Analytics: page views and referrers, with owner exclusion on.
+- [ ] Update the table in `docs/traffic-analysis.md`; leave missing values blank.
+
+## P2 — only after about 10k pageviews/month
+
+- [ ] Reapply to AdSense with Adsterra off, CMP live, and more original content.
+- [x] Add a 160×600 desktop sidebar unit. Done 2026-11-04.
+- [ ] Compare sidebar RPM and Core Web Vitals after a week; remove it if it does not improve.
+- [ ] Remove placements that earn nothing.
+- [ ] Add disclosed affiliate links only where a guide already recommends the product.
+- [ ] Revisit EthicalAds at 50k+ pageviews/month (published requirement).
+
+## Do not do
+
+- No popunder, Social Bar, interstitial or auto-refresh units.
+- No more ad slots until traffic grows.
+- No ad inside tool input, tool output or code blocks.
+- No AdSense + Adsterra during an AdSense review.
+- No deploying or creating accounts without owner approval.

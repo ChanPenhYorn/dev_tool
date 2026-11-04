@@ -84,6 +84,7 @@ describe("AdSlot", () => {
     await renderSlot("tool-mid");
     const frame = screen.getByTitle("Advertisement") as HTMLIFrameElement;
     expect(frame.src).toContain("unit=rectangle");
+    expect(frame.src).toContain("placement=tool-mid");
   });
 
   it("keeps the ad when the frame reports it loaded", async () => {
@@ -178,7 +179,9 @@ describe("AdSlot", () => {
     });
     expect(document.querySelector("ins.adsbygoogle")).toBeNull();
     const frame = screen.getByTitle("Advertisement") as HTMLIFrameElement;
-    expect(frame.getAttribute("src")).toBe(`${FRAME_ORIGIN}/?unit=leaderboard`);
+    expect(frame.getAttribute("src")).toBe(
+      `${FRAME_ORIGIN}/?unit=leaderboard&placement=page`,
+    );
     expect(screen.queryByText("From DevPenh")).toBeNull();
   });
 

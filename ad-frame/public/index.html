@@ -33,10 +33,32 @@
           width: 300,
           height: 250,
         },
+        skyscraper: {
+          key: "14d4b03f724306e688a333d29045371f",
+          src: "https://bauval.org/22/14d4b03f724306e688a333d29045371f",
+          width: 160,
+          height: 600,
+        },
         native: {
           key: "ce91d8dee6fe52fa96e7b9bf48f63a54",
           src: "https://bauval.org/21/ce91d8dee6fe52fa96e7b9bf48f63a54",
         },
+      };
+
+      // Optional per-placement unit keys for networks that allow more than
+      // one unit per size. Adsterra does not: devpenh.com has one 728x90,
+      // one 300x250 and one native unit, and those sizes are disabled in
+      // its Create Ad Unit dialog. An empty value falls back to the shared
+      // unit above, so the site keeps working without overrides.
+      var PLACEMENT_KEYS = {
+        top: { leaderboard: "", rectangle: "" },
+        "tool-top": { leaderboard: "" },
+        "tool-mid": { rectangle: "" },
+        tool: { leaderboard: "", rectangle: "" },
+        sidebar: { skyscraper: "" },
+        inline: { leaderboard: "", rectangle: "" },
+        guide: { native: "" },
+        page: { leaderboard: "", rectangle: "" },
       };
 
       // Pages allowed to embed this frame and receive its messages. Keep in
@@ -65,10 +87,31 @@
       }
       var handlers = " onerror=\"reportStatus('failed')\"";
 
-      var name = new URLSearchParams(location.search).get("unit");
-      var unit = Object.prototype.hasOwnProperty.call(UNITS, name)
+      var params = new URLSearchParams(location.search);
+      var name = params.get("unit");
+      var placement = params.get("placement");
+      var baseUnit = Object.prototype.hasOwnProperty.call(UNITS, name)
         ? UNITS[name]
         : null;
+      var placementKeys =
+        placement &&
+        Object.prototype.hasOwnProperty.call(PLACEMENT_KEYS, placement)
+          ? PLACEMENT_KEYS[placement]
+          : null;
+      var placementKey =
+        placementKeys &&
+        Object.prototype.hasOwnProperty.call(placementKeys, name)
+          ? placementKeys[name]
+          : "";
+      var unit = baseUnit;
+      if (baseUnit && placementKey) {
+        unit = {
+          key: placementKey,
+          src: baseUnit.src.replace(baseUnit.key, placementKey),
+          width: baseUnit.width,
+          height: baseUnit.height,
+        };
+      }
 
       // document.write keeps the scripts parser-inserted, exactly as the
       // pasted Adsterra snippets would be.

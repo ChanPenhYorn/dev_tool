@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  AD_SIZES,
   adHeightFromMessage,
   adsensePlacementFor,
   adsenseSlotFor,
@@ -95,10 +96,10 @@ describe("adUnitFor", () => {
     expect(adUnitFor("tool", desktop)).toBe("leaderboard");
   });
 
-  it("shows the sidebar unit on desktop only", () => {
+  it("shows the sidebar skyscraper on desktop only", () => {
     expect(adUnitFor("sidebar", phone)).toBeNull();
     expect(adUnitFor("sidebar", tablet)).toBeNull();
-    expect(adUnitFor("sidebar", desktop)).toBe("rectangle");
+    expect(adUnitFor("sidebar", desktop)).toBe("skyscraper");
   });
 
   it("shows the tool-page top banner from 768px only", () => {
@@ -124,6 +125,15 @@ describe("adUnitFor", () => {
     expect(adUnitFor("page", tablet)).toBe("leaderboard");
     expect(adUnitFor("guide", phone)).toBe("native");
     expect(adUnitFor("guide", desktop)).toBe("native");
+  });
+});
+
+describe("AD_SIZES", () => {
+  it("matches the Adsterra unit sizes", () => {
+    expect(AD_SIZES.leaderboard).toEqual({ width: 728, height: 90 });
+    expect(AD_SIZES.rectangle).toEqual({ width: 300, height: 250 });
+    expect(AD_SIZES.skyscraper).toEqual({ width: 160, height: 600 });
+    expect(AD_SIZES.native).toEqual({ height: 250 });
   });
 });
 

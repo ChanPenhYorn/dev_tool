@@ -192,14 +192,14 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 
 ### Formats
 
-- **Used:** Banner 728×90 and 300×250 (tool pages, between guide sections, homepage and guide index), Native Banner (guide pages, after the article).
+- **Used:** Banner 728×90 and 300×250 (tool pages, between guide sections, homepage and guide index), 160×600 skyscraper (desktop tool sidebar, added 2026-11-04), Native Banner (guide pages, after the article).
 - **Not used:** Popunder, Social Bar, interstitials and in-page push. They are pop-up or floating formats and break the house rules in section 3.
 
 ### How it works
 
 - `src/components/AdSlot.tsx` renders a labelled, space-reserving slot. It renders nothing unless the build sets `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_AD_FRAME_ORIGIN` (`src/lib/ads.ts`).
 - Placements (`adUnitFor` in `src/lib/ads.ts`, updated 2026-10-28):
-  - **Tool pages:** from 768px up, a 728×90 banner between the intro and the tool (added 2026-11-03; none on phones, per rule 2, so the tool stays first on small screens; it disappears instead of showing the house card if no ad renders), under 768px a 300×250 unit after the tool and privacy note, before the docs (added 2026-11-03, also dropped if unfilled), a banner at the bottom of the page at every width, and on desktop (1024px and up) also a 300×250 banner in the sidebar, below the related guides and tools lists. The owner asked for the bottom banner on every tool page on 2026-10-28.
+  - **Tool pages:** from 768px up, a 728×90 banner between the intro and the tool (added 2026-11-03; none on phones, per rule 2, so the tool stays first on small screens; it disappears instead of showing the house card if no ad renders), under 768px a 300×250 unit after the tool and privacy note, before the docs (added 2026-11-03, also dropped if unfilled), a banner at the bottom of the page at every width, and on desktop (1024px and up) also a 160×600 skyscraper in the sidebar, below the related guides and tools lists. The owner asked for the bottom banner on every tool page on 2026-10-28; the sidebar switched from 300×250 to 160×600 on 2026-11-04 after Adsterra confirmed it allows one unit per size per website.
   - **Guides:** a banner before the middle `h2` of any guide with four or more sections (all guides as of 2026-10-28), plus the native unit after the article. With the top banner that is the three allowed by rule 3, and the inline unit always sits between sections, never inside a code block.
   - **Top banner (added 2026-11-03, owner request):** under the header of each guide, the homepage and `/guides/`, at every width. Tool pages use the separate `tool-top` slot above. If no ad renders it disappears instead of showing the house card.
   - **Homepage and `/guides/`:** one banner at the bottom. `/tools/` has none, because it is little more than a list of links and AdSense does not allow ads on pages without publisher content.

@@ -23,7 +23,13 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-semibold tracking-tight"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-fg">
+          {/*
+            Fixed brand colours, not the theme accent: src/app/icon.svg and the
+            favicon use #2357d9 with a white mark, while the dark theme changes
+            --accent to #7ea2ff. Keeping this fixed makes the header logo and
+            favicon match in both themes.
+          */}
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#2357d9] text-white">
             {/* Same mark as src/app/icon.svg, so the logo matches the favicon. */}
             <svg viewBox="4 6 24 20" className="h-4 w-4" aria-hidden>
               <path

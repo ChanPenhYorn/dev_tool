@@ -11,8 +11,8 @@ Drafts for the owner to post by hand. Written 2026-10-28.
 | daily.dev | Not posted, by decision: its content guidelines (updated 2026-10-21) remove AI-generated content and content made mainly for self-promotion or backlinks. Only share there an article the owner writes personally. |
 | 1. Reddit, r/FlutterDev | Not posted |
 | 2. dev.to article | Published 2026-10-28 by the owner: https://dev.to/chanpenh/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt-hf6 |
-| 4. Stack Overflow answer: "String is not a subtype of Map<String, dynamic>" | Drafted 2026-11-04, not posted |
-| 5. dev.to short post: JSON to Dart with null safety (canonical to devpenh.com) | Drafted 2026-11-04, not posted |
+| 4. Stack Overflow answer: "String is not a subtype of Map<String, dynamic>" | Drafted 2026-11-04. **Do not post as written:** Stack Overflow bans AI-generated answers. Use it only as notes for an answer the owner writes personally. |
+| 5. dev.to short post: JSON to Dart with null safety (canonical to devpenh.com) | Published 2026-11-04 at the owner's request from the owner's account: https://dev.to/chanpenh/your-dart-model-is-right-for-one-json-response-and-wrong-for-the-next-1gcg . dev.to AI disclosure set to "Fully Autonomous" (written by AI, not edited by the owner), canonical URL confirmed on the live page. |
 | 6. Short share message (Discord, Telegram, Facebook groups) | Drafted 2026-11-04, not posted |
 
 Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dart run`) on 2026-10-28. The `Order` / `Item` model is the actual output of `generateDart` in `src/lib/tools/jsonToDart.ts` (plain style) for the sample JSON shown; it passed `dart analyze` with no issues and a decode and encode round trip.

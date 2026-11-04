@@ -11,6 +11,9 @@ Drafts for the owner to post by hand. Written 2026-10-28.
 | daily.dev | Not posted, by decision: its content guidelines (updated 2026-10-21) remove AI-generated content and content made mainly for self-promotion or backlinks. Only share there an article the owner writes personally. |
 | 1. Reddit, r/FlutterDev | Not posted |
 | 2. dev.to article | Published 2026-10-28 by the owner: https://dev.to/chanpenh/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt-hf6 |
+| 4. Stack Overflow answer: "String is not a subtype of Map<String, dynamic>" | Drafted 2026-11-04, not posted |
+| 5. dev.to short post: JSON to Dart with null safety (canonical to devpenh.com) | Drafted 2026-11-04, not posted |
+| 6. Short share message (Discord, Telegram, Facebook groups) | Drafted 2026-11-04, not posted |
 
 Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dart run`) on 2026-10-28. The `Order` / `Item` model is the actual output of `generateDart` in `src/lib/tools/jsonToDart.ts` (plain style) for the sample JSON shown; it passed `dart analyze` with no issues and a decode and encode round trip.
 
@@ -344,3 +347,105 @@ Use it with `CustomPaint(size: const Size(48, 48), painter: const CheckIconPaint
 I wrote a small converter and tested it the boring way: twelve SVGs covering every path command, all four arc flag combinations, rotated and too-small arc radii, basic shapes, nested transforms and real Figma and Inkscape exports were drawn by the generated painters in `flutter test` (via `PictureRecorder` → `toImage`) and compared pixel by pixel with Chrome's rendering of the same files. Differences stayed under 0.6% of pixels, all on anti-aliased edges. Flipping a single arc flag on purpose produced 6.8% strongly different pixels, so the check does catch real mistakes.
 
 The converter is free and runs in the browser (disclosure: I built it): [SVG to Flutter CustomPainter](https://tool.yornchanpenh.com/tools/svg-to-flutter/). It lists anything it could not convert instead of silently dropping it.
+
+## 4. Stack Overflow answer: "type 'String' is not a subtype of type 'Map<String, dynamic>'"
+
+Drafted 2026-11-04. Every line of code and both error messages were run on Dart 3.13.7 (`dart run`) the same day.
+
+**How to use it:** search Stack Overflow for this error and answer only a question whose code really shows one of these two causes. Adapt the names to the asker's code. Stack Overflow requires that answers stand on their own and that you disclose any link to your own site; never post the same text on several questions (that is flagged as spam). Prefer questions without an accepted answer, or add only what existing answers miss.
+
+**Answer:**
+
+> This error means a `String` reached code that expects a decoded map. There are two usual causes.
+>
+> **1. The body was never decoded.** `response.body` is a `String`. Passing it straight to `fromJson` fails:
+>
+> ```dart
+> User.fromJson(response.body);
+> // type 'String' is not a subtype of type 'Map<String, dynamic>'
+> ```
+>
+> Decode it first:
+>
+> ```dart
+> final user = User.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+> ```
+>
+> **2. The server double-encoded the JSON.** If the body looks like `"{\"id\": 1}"` (a JSON string that contains JSON), one `jsonDecode` returns a `String`, and you get the same error. The real fix belongs on the server; as a client-side workaround, decode again when the first result is a string:
+>
+> ```dart
+> Object? value = jsonDecode(response.body);
+> if (value is String) value = jsonDecode(value);
+> final json = value as Map<String, dynamic>;
+> ```
+>
+> To see which case you have, print `response.body` and check whether it starts with `{` or with `"`.
+>
+> (Disclosure: I run devpenh.com. Other JSON type errors in Flutter, such as `List<dynamic>` vs `List<String>` and `int` vs `double`, are collected with fixes at https://devpenh.com/guides/flutter-json-type-errors/ .)
+
+## 5. dev.to short post: JSON to Dart with null safety
+
+Drafted 2026-11-04. A short version of the guide at https://devpenh.com/guides/json-to-dart-null-safety/, not a copy. The front matter sets `canonical_url` so search engines treat the guide as the original and the dev.to post does not compete with it. Code and errors are taken from the guide, where they were run on Dart 3.13.7.
+
+```
+---
+title: Your Dart model is right for one JSON response and wrong for the next
+published: false
+tags: flutter, dart, json, beginners
+canonical_url: https://devpenh.com/guides/json-to-dart-null-safety/
+---
+```
+
+Generating a Dart model from one sample response is fast, and it is usually wrong in a few places. Here is a product item from an API:
+
+```json
+{
+  "id": 102,
+  "name": "USB-C cable",
+  "price": 5,
+  "discount": 0.15,
+  "tags": [],
+  "note": "Ships in 2 days"
+}
+```
+
+A model built from this item alone guesses:
+
+```dart
+price: json['price'] as int,                        // 5 looked like an int
+discount: (json['discount'] as num).toDouble(),     // never null in this item
+tags: json['tags'] as List<dynamic>,                // [] says nothing about the items
+note: json['note'] as String,                       // missing from other items
+```
+
+The next item has `"price": 24.5` and `"discount": null`, and decoding it fails:
+
+```
+type 'double' is not a subtype of type 'int' in type cast
+```
+
+Fix that and it fails on the next field:
+
+```
+type 'Null' is not a subtype of type 'num' in type cast
+```
+
+The rule of thumb under sound null safety:
+
+| In your samples, the key is | Field type |
+|---|---|
+| Present with a value in every item | `required String name` |
+| Missing from some items | `String? note` |
+| `null` in some items | `double? discount` |
+| A whole number in one item, fractional in another | `double`, read with `(json['price'] as num).toDouble()` |
+
+So build models from several real responses, not one: the empty list, the item without a discount, the one with a note. The full guide covers `late` (and why it does not help here), nested lists, dates and json_serializable vs freezed: https://devpenh.com/guides/json-to-dart-null-safety/
+
+Disclosure: I built the free JSON to Dart generator on that site (https://devpenh.com/tools/json-to-dart/). Paste an array of items and it merges them, so keys missing from some items come out nullable. It runs in the browser; nothing is uploaded.
+
+## 6. Short share message
+
+Drafted 2026-11-04 for Flutter Discord servers, Telegram and Facebook groups (including Cambodian developer groups). Post only in a channel that allows sharing resources (often `#showcase` or `#resources`), once per group, and stay to answer questions. Translate it into Khmer for Khmer-language groups if that reads more naturally.
+
+> I made a set of free Flutter and JSON tools that run fully in the browser (nothing is uploaded): JSON to Dart models (plain, json_serializable or freezed), hex/rgb to Flutter `Color`, SVG to `CustomPainter`, BoxShadow, plus a JSON formatter and diff. There is also a guide to the common `is not a subtype` JSON errors in Flutter. https://devpenh.com
+> Feedback welcome, especially if a generated model gets a type wrong.

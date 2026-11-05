@@ -334,6 +334,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-diff", "json-formatter"],
   },
   {
+    slug: "javascript-regex-flags",
+    title: "JavaScript Regex Flags Explained: g, i, m, s, u, v, y, d",
+    description:
+      "What each JavaScript regex flag changes, with tested examples: g with lastIndex and matchAll, m vs s, u and v for Unicode, sticky y for tokenizers, and d for indices.",
+    published: "2026-11-05",
+    updated: "2026-11-05",
+    relatedTools: ["regex-tester"],
+  },
+  {
     slug: "url-encoding-explained",
     title: "URL Encoding Explained with Practical Examples",
     description:

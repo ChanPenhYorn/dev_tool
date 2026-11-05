@@ -166,7 +166,12 @@ export default function Page() {
             <code>v</code> (an extended form of <code>u</code>). The tester does
             not offer them as checkboxes: <code>d</code> does not change what
             matches, and <code>v</code> was only added to browsers in 2023, so
-            older ones reject it.
+            older ones reject it. Every flag, with tested examples, is covered
+            in{" "}
+            <Link href="/guides/javascript-regex-flags/">
+              JavaScript regex flags explained
+            </Link>
+            .
           </p>
 
           <h2>Practical examples</h2>

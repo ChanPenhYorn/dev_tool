@@ -30,10 +30,10 @@ Done when: each used unit has at least one real impression from a phone on mobil
 
 ### 3. Run one network during review
 
-- [ ] Owner: choose the review network.
+- [x] Owner: choose the review network. **2026-11-05: AdSense rejected the site ("Meet AdSense program policies", no specific reason given). Owner chose to reapply with Adsterra off; `package.json` deploy default is now `NEXT_PUBLIC_ADS_ENABLED=false`.**
   - Reapplying to AdSense: turn Adsterra off for the review build.
   - Staying on Adsterra: keep AdSense off.
-- [ ] Record the decision in `docs/ad-monetization.md`.
+- [x] Record the decision in `docs/ad-monetization.md`.
 
 Why: Google holds the publisher responsible for every network on the site. Adsterra creatives seen earlier included a fake download button and an adult dating banner. Running both also makes it unclear which network earns.
 

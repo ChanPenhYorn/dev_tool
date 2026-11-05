@@ -11,6 +11,15 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 const KEY = "33cc82077d3dc12abc1167b412b8dfcf";
 const SITE = "https://devpenh.com";
 const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
+// IndexNow engines are meant to share submissions, but since 2026-11-04 Bing
+// (and api.indexnow.org, which forwards to it) answers 403 for this host
+// while Yandex accepts the same request. Ping each endpoint directly so one
+// refusal does not silence the others.
+const ENDPOINTS = [
+  "https://api.indexnow.org/indexnow",
+  "https://www.bing.com/indexnow",
+  "https://yandex.com/indexnow",
+];
 
 /** Map of URL to lastmod ("" when absent). */
 function parseSitemap(xml) {
@@ -43,18 +52,26 @@ async function submit() {
     console.log("indexnow: no changed URLs");
     return;
   }
-  const res = await fetch("https://api.indexnow.org/indexnow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: new URL(SITE).host,
-      key: KEY,
-      keyLocation: `${SITE}/${KEY}.txt`,
-      urlList: changed,
-    }),
+  const body = JSON.stringify({
+    host: new URL(SITE).host,
+    key: KEY,
+    keyLocation: `${SITE}/${KEY}.txt`,
+    urlList: changed,
   });
+  console.log(`indexnow: submitting ${changed.length} URLs`);
   // 200 and 202 mean accepted. A failed ping must not fail the deploy.
-  console.log(`indexnow: submitted ${changed.length} URLs, HTTP ${res.status}`);
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body,
+      });
+      console.log(`  ${new URL(endpoint).host}: HTTP ${res.status}`);
+    } catch (err) {
+      console.warn(`  ${new URL(endpoint).host}: failed (${err.message})`);
+    }
+  }
   for (const url of changed) console.log(`  ${url}`);
 }
 

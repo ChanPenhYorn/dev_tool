@@ -31,7 +31,7 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 |---|---|---|---|---|---|---|---|---|
 | 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits; dev.to article published (outreach-drafts.md) |
 | 2026-11-02 | | | | | | | | Not read from the dashboards. Edge-request baseline measured via GraphQL instead — see below. |
-| 2026-11-05 | | | 4.44k edge (24 h) | 1.36k edge | | 0 from 11-05 (Adsterra off) | | Mostly monitors, our own work and bots; see 2026-11-05 export below |
+| 2026-11-05 | | | 4.44k edge / 165 beacon (24 h) | 1.36k edge / 93 beacon | | 0 from 11-05 (Adsterra off) | | Mostly monitors, our own work and bots; see 2026-11-05 export below |
 
 ### 2026-10-28 baseline
 
@@ -113,6 +113,8 @@ Owner's Cloudflare "Analytics" PDF for 2026-11-04 08:24 to 2026-11-05 08:24 (UTC
 - Ad frame views (487) stop from 2026-11-05, when Adsterra was switched off for the AdSense reapplication.
 
 Conclusion: real external visitors are a small fraction of 4.44k and cannot be counted from this export. Use Web Analytics (the beacon) with owner exclusion, and Search Console clicks, for growth decisions.
+
+**Same day, Web Analytics (beacon, "Exclude bots = Yes", last 24 hours to about 10:45 UTC+7):** 165 page views, **93 visits**. By country: Cambodia 71, United States 15, Netherlands 3, Poland 2, Germany 1, Indonesia 1. Referrers: direct 65, **www.google.com 14**, devpenh.com 14 (internal). Top landing paths: `/` 56, `/tools/json-formatter/` 13, `/guides/common-json-errors/` 6, `/about/` 4, `/guides/` 3. Devices: desktop 73, mobile 20. Hosts include `ads.devpenh.com` 18 (ad-frame loads). So about 22 visits came from outside Cambodia, and 14 visits arrived from Google search: those are the real external audience for the day. Page load time 670 ms; Core Web Vitals 99–100% good. Note: Web Analytics has a separate `devpenh.com` site (automatic setup); owner visits are still counted until the manual beacon in section 2 is set up.
 
 ## 4. Review around 2026-11-20
 

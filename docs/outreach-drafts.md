@@ -524,3 +524,77 @@ The full checklist, with a tested Express middleware that returns a useful `WWW-
 Disclosure: I run that site. Its JWT decoder (https://devpenh.com/tools/jwt-decoder/) decodes tokens in the browser, so you can inspect a real token from a failing request without sending it anywhere.
 
 *This post was written with AI assistance; the code and error messages were run and checked before publishing.*
+
+## 8. Link-building drafts (2026-11-05)
+
+Drafted for the owner to post from their own accounts. Facts checked on 2026-11-05: 12 tools and 23 guides live; every tool runs in the browser and uploads nothing; the source repository is **private**, so none of these drafts call the site open source. Each platform's own rules must be read before posting; nothing here has been submitted.
+
+### 8a. awesome-flutter pull request
+
+Repository: https://github.com/Solido/awesome-flutter (README, section **Utilities**, which already lists web tools such as FlutterIcon). No CONTRIBUTING file or PR template was found on 2026-11-05. Entries follow the pattern `- [Name](url) - Description by [Author](profile).`; replace `<github-username>` with the owner's GitHub profile.
+
+Line to add at the end of the Utilities list:
+
+```
+- [DevPenh Flutter tools](https://devpenh.com/tools/) - Browser-based JSON to Dart model generator (plain, json_serializable, freezed), hex to Flutter `Color`, SVG to `CustomPainter` and CSS box-shadow to `BoxShadow` converters; nothing is uploaded by [Yorn Chanpenh](https://github.com/<github-username>).
+```
+
+PR title: `Add DevPenh Flutter tools to Utilities`
+
+PR description:
+
+```
+Adds a small set of free web utilities for Flutter developers to the Utilities section, next to FlutterIcon:
+
+- JSON to Dart: null-safe models from a real API response, as plain classes, json_serializable or freezed. Paste several items and keys missing from some become nullable.
+- Hex/RGB to Flutter Color, SVG path to CustomPainter, CSS box-shadow to BoxShadow.
+
+Everything runs in the browser; no input is sent to a server. Disclosure: I made it.
+```
+
+### 8b. AlternativeTo listing
+
+Submit at https://alternativeto.net/ (needs an account; the owner creates it).
+
+- Name: DevPenh
+- URL: https://devpenh.com/
+- Category / tags: Developer Tools; json, json-formatter, flutter, dart, jwt, developer-utilities
+- Platforms: Web (Online)
+- License: Free (not open source)
+- Short description (≤ 140 characters):
+  `Free developer tools that run in your browser: JSON formatter, diff, JSON to Dart, JWT decoder, regex tester and Flutter converters.`
+- Long description:
+  `DevPenh is a set of free developer utilities that run entirely in the browser, so pasted data is never uploaded. It includes a JSON formatter and validator that can repair Flutter/Dart Map log output, a JSON diff that can ignore array order, a JSON to JSON Schema generator with validation, JSON to Dart model generation (plain, json_serializable or freezed), a JWT decoder, timestamp, Base64 and URL converters, a regex tester and Flutter converters for colors, SVG paths and box shadows. Each tool has documentation, and the site publishes tested guides on JSON, JWT and Flutter topics.`
+- Suggested "alternative to": JSONLint, JSON Formatter (jsonformatter.org), jwt.io, regex101, quicktype. Only add those the listing form accepts.
+
+### 8c. Product Hunt
+
+Launch from the owner's account. Product Hunt does not allow fake upvotes or asking for votes in bulk; share the launch normally.
+
+- Name: DevPenh
+- Tagline (≤ 60 characters): `Developer tools that never upload your data`
+- Description (≤ 260 characters):
+  `12 free developer tools that run entirely in your browser: JSON formatter and diff, JSON to Dart and JSON Schema, JWT decoder, regex tester, timestamp, Base64 and URL converters, and Flutter helpers for colors, SVG and shadows. Nothing you paste leaves your device.`
+- Topics: Developer Tools, Productivity, Web App
+- First comment from the maker:
+  `Hi, I'm Chanpenh, a Flutter developer in Phnom Penh. I built DevPenh because I kept pasting API responses and tokens into random online tools without knowing where the data went. Every tool here runs in the browser, so nothing is uploaded. The parts I use most: the JSON formatter can turn a Flutter print(map) log back into JSON, and JSON to Dart merges several sample items so missing keys become nullable. Feedback on what breaks or what is missing is very welcome.`
+
+### 8d. r/FlutterDev post
+
+Claude cannot post on Reddit (the browser extension blocks reddit.com); the owner posts. Read the subreddit rules in the sidebar first: self-promotion is usually limited, so post once, answer comments, and do not repost.
+
+Title: `I made a JSON to Dart generator that merges several API samples so missing keys become nullable (runs in the browser)`
+
+Body:
+
+```
+Generating a model from one sample response is fast and usually wrong: a price that is 5 in one item is 24.5 in the next, and a key that exists in one item is missing in another. You only find out at runtime with "type 'double' is not a subtype of type 'int'" or "type 'Null' is not a subtype of type 'String'".
+
+So the generator takes an array of real items and merges them: a key missing from some items becomes nullable, a number that is sometimes fractional becomes double, and you can output plain classes, json_serializable or freezed.
+
+https://devpenh.com/tools/json-to-dart/
+
+It runs entirely in the browser; nothing is uploaded. There is also a write-up of the null-safety rules it follows: https://devpenh.com/guides/json-to-dart-null-safety/
+
+Disclosure: I built it. If it generates a wrong type for your JSON, I'd like to see the sample.
+```

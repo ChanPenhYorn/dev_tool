@@ -186,6 +186,7 @@ Google supports only a strict CSP with a per-response nonce for AdSense, and a d
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
 - [ ] Root site added, verification passed, review requested. Not approved as of 2026-11-03.
 - [ ] **2026-11-05: rejected** with "Your account wasn't approved. Meet AdSense program policies" and no specific reason. Likely factor (unconfirmed): Adsterra banners were live during review, and earlier Adsterra creatives included a fake download button and an adult dating banner. Decision: reapply with only one network, so the deploy default is now `NEXT_PUBLIC_ADS_ENABLED=false` (Adsterra off) until AdSense decides. Thin organic traffic and the unconfigured CMP are still open above.
+- [ ] **2026-11-05 readiness check.** devpenh.com: no ad code live, `ads.txt` correct, old hosts 301 to it, robots allows all, sitemap submitted, tool and guide pages have 600 to 2,300 words of main content, About/Contact/Privacy/Terms present. Open risk: the account was opened with `yornchanpenh.com`, and its root page is a Flutter web portfolio whose crawlable HTML is a short summary plus "Enable JavaScript to see the full portfolio". If Google reviews that site for the account, it can look like low-value content regardless of devpenh.com [inference, not confirmed by Google]. While rejected, AdSense hides the Sites page and Account settings return 403, so which site is under review could not be checked.
 
 ## 6. Adsterra integration
 

@@ -32,7 +32,7 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 
 ## Next three tutorials
 
-1. **Debug 401 Unauthorized with JWTs** — JWT Decoder + Timestamp Converter. Target `401 unauthorized jwt`, `jwt token expired error`.
+1. **Debug 401 Unauthorized with JWTs** (published 2026-11-05 as `/guides/debug-401-unauthorized-jwt/`) — JWT Decoder + Timestamp Converter. Target `401 unauthorized jwt`, `jwt token expired error`.
 2. **JSON diff in JavaScript** — JSON Diff. Target `deep compare objects javascript`, `json diff javascript`.
 3. **JavaScript regex flags** — Regex Tester. Target `javascript regex flags`, `regex global multiline`.
 

@@ -226,7 +226,11 @@ try {
         </li>
       </ol>
       <p>
-        Decoding alone never proves that a token is valid. For the difference
+        If the 401 is not about expiry at all, work through the{" "}
+        <Link href="/guides/debug-401-unauthorized-jwt/">
+          401 Unauthorized debugging checklist
+        </Link>
+        . Decoding alone never proves that a token is valid. For the difference
         between reading claims and verifying a signature, see{" "}
         <Link href="/guides/jwt-decoding-vs-verification/">
           JWT decoding vs signature verification

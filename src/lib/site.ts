@@ -361,6 +361,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
+    slug: "debug-401-unauthorized-jwt",
+    title: "401 Unauthorized with a JWT? A Debugging Checklist",
+    description:
+      "Find why an API returns 401 for a JWT: missing Bearer prefix, quoted tokens, wrong secret or algorithm, aud and iss mismatches, expiry and CORS preflight.",
+    published: "2026-11-05",
+    updated: "2026-11-05",
+    relatedTools: ["jwt-decoder", "timestamp-converter"],
+  },
+  {
     slug: "format-validate-json",
     title: "How to Format and Validate JSON (jq, Python, Node)",
     description:

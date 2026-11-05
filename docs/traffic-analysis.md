@@ -21,6 +21,7 @@ How to read the site's traffic numbers without counting our own visits. Started 
   2. Switch automatic setup off for the site, so the beacon is not loaded twice.
   3. Deploy with `NEXT_PUBLIC_CF_ANALYTICS_TOKEN=<token> npm run deploy` (or add it to the deploy script). `src/components/Analytics.tsx` then loads the beacon, except in excluded browsers.
   Until then, ad exclusion works but analytics still count the owner.
+- **Done 2026-11-05 for devpenh.com:** site token `3c77d230182a4e6eafd6d0113d41d8cf` (public; read from the automatically injected beacon) is the default in `npm run deploy`, and the Web Analytics site was switched to "Enable with JS Snippet installation" so Cloudflare no longer injects its own copy. From then on, browsers excluded on `/exclude/` send no analytics.
 - **Quick sanity check:** real search traffic arrives around the clock, because US and EU daytime is night in Cambodia. A spike only during our working hours is most likely us.
 
 ## 3. Weekly log

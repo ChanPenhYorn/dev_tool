@@ -119,20 +119,20 @@ Conclusion: real external visitors are a small fraction of 4.44k and cannot be c
 
 ### Google indexing requests: what is left (updated 2026-11-05)
 
-The owner requested indexing (Search Console → URL Inspection → Request indexing) for every sitemap URL except these 8. Request about 5 per day and stop at "Quota Exceeded". Bing has all 42 sitemap URLs.
+The owner requested indexing (Search Console → URL Inspection → Request indexing) for every sitemap URL except the ones below. Bing has all 42 sitemap URLs.
+
+Pending (request these):
 
 ```
 https://devpenh.com/guides/how-to-debug-api-responses/
 https://devpenh.com/guides/how-to-monitor-an-api-endpoint/
-https://devpenh.com/tools/
-https://devpenh.com/guides/
-https://devpenh.com/about/
-https://devpenh.com/contact/
-https://devpenh.com/privacy/
-https://devpenh.com/terms/
 ```
 
-The last four are low priority; Google finds them through the footer. New pages published after 2026-11-05 must be added here.
+Optional, only with spare quota (hub pages Google also reaches from the homepage menu): `https://devpenh.com/tools/`, `https://devpenh.com/guides/`.
+
+Not needed (no search demand; linked from every page's footer): `/about/`, `/contact/`, `/privacy/`, `/terms/`.
+
+New pages published after 2026-11-05 must be added to the pending list.
 
 ## 4. Review around 2026-11-20
 

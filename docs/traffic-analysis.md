@@ -100,6 +100,7 @@ The new `devpenh.com` Domain property starts from zero. On 2026-11-04 indexing w
 - The Bing Site Scan finished: 39 pages, 0 errors and 1 warning. The warning is "Title too long" (over 70 characters) for `/guides/flutter-json-type-errors/`, whose 80-character title is the exact error text people search for. It was kept on purpose and should be revisited only if that page's click-through rate turns out low.
 - Bing URL Submission accepted 7 URLs: the 5 new guides, `/` and `/tools/`.
 - Bing IndexNow still returns 403 `UserForbiddedToAccessSite` for both `www.bing.com/indexnow` and `api.indexnow.org`; Yandex returns 200.
+- About 10:20 (UTC+7) the same day, requests went through again for `/guides/debug-401-unauthorized-jwt/` and `/guides/deep-compare-objects-javascript/` (both "URL is unknown to Google"). The next one, `/guides/javascript-regex-flags/`, returned "Quota Exceeded". So this property gets about 6 requests per day, and the counter appears to reset around midnight Pacific time [inference from timing; Google does not publish the limit]. Still to request: `/guides/javascript-regex-flags/`, `/tools/jwt-decoder/` ("Discovered – currently not indexed"), `/tools/url-encoder/`, `/tools/base64-encoder/`, `/tools/regex-tester/`.
 
 ### 2026-11-05 edge analytics export (first full day on devpenh.com)
 

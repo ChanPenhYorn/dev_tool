@@ -117,6 +117,23 @@ Conclusion: real external visitors are a small fraction of 4.44k and cannot be c
 
 **Same day, Web Analytics (beacon, "Exclude bots = Yes", last 24 hours to about 10:45 UTC+7):** 165 page views, **93 visits**. By country: Cambodia 71, United States 15, Netherlands 3, Poland 2, Germany 1, Indonesia 1. Referrers: direct 65, **www.google.com 14**, devpenh.com 14 (internal). Top landing paths: `/` 56, `/tools/json-formatter/` 13, `/guides/common-json-errors/` 6, `/about/` 4, `/guides/` 3. Devices: desktop 73, mobile 20. Hosts include `ads.devpenh.com` 18 (ad-frame loads). So about 22 visits came from outside Cambodia, and 14 visits arrived from Google search: those are the real external audience for the day. Page load time 670 ms; Core Web Vitals 99–100% good. Note: Web Analytics has a separate `devpenh.com` site (automatic setup); owner visits are still counted until the manual beacon in section 2 is set up.
 
+### Google indexing requests: what is left (updated 2026-11-05)
+
+The owner requested indexing (Search Console → URL Inspection → Request indexing) for every sitemap URL except these 8. Request about 5 per day and stop at "Quota Exceeded". Bing has all 42 sitemap URLs.
+
+```
+https://devpenh.com/guides/how-to-debug-api-responses/
+https://devpenh.com/guides/how-to-monitor-an-api-endpoint/
+https://devpenh.com/tools/
+https://devpenh.com/guides/
+https://devpenh.com/about/
+https://devpenh.com/contact/
+https://devpenh.com/privacy/
+https://devpenh.com/terms/
+```
+
+The last four are low priority; Google finds them through the footer. New pages published after 2026-11-05 must be added here.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

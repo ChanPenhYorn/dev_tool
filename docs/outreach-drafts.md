@@ -13,6 +13,7 @@ Drafts for the owner to post by hand. Written 2026-10-28.
 | 2. dev.to article | Published 2026-10-28 by the owner: https://dev.to/chanpenh/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt-hf6 |
 | 4. Stack Overflow answer: "String is not a subtype of Map<String, dynamic>" | Drafted 2026-11-04. **Do not post as written:** Stack Overflow bans AI-generated answers. Use it only as notes for an answer the owner writes personally. |
 | 5. dev.to short post: JSON to Dart with null safety (canonical to devpenh.com) | Published 2026-11-04 at the owner's request from the owner's account: https://dev.to/chanpenh/your-dart-model-is-right-for-one-json-response-and-wrong-for-the-next-1gcg . dev.to AI disclosure set to "Fully Autonomous" (written by AI, not edited by the owner), canonical URL confirmed on the live page. |
+| 7. dev.to short post: 401 Unauthorized with a JWT (canonical to devpenh.com) | Published 2026-11-05 at the owner's request from the owner's account: https://dev.to/chanpenh/401-unauthorized-with-a-valid-jwt-five-causes-i-check-first-1272 . Tags javascript, node, webdev, security. AI disclosure "Fully Autonomous"; canonical URL confirmed on the live page. |
 | 6. Short share message (Discord, Telegram, Facebook groups) | Drafted 2026-11-04, not posted |
 
 Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dart run`) on 2026-10-28. The `Order` / `Item` model is the actual output of `generateDart` in `src/lib/tools/jsonToDart.ts` (plain style) for the sample JSON shown; it passed `dart analyze` with no issues and a decode and encode round trip.
@@ -449,3 +450,75 @@ Drafted 2026-11-04 for Flutter Discord servers, Telegram and Facebook groups (in
 
 > I made a set of free Flutter and JSON tools that run fully in the browser (nothing is uploaded): JSON to Dart models (plain, json_serializable or freezed), hex/rgb to Flutter `Color`, SVG to `CustomPainter`, BoxShadow, plus a JSON formatter and diff. There is also a guide to the common `is not a subtype` JSON errors in Flutter. https://devpenh.com
 > Feedback welcome, especially if a generated model gets a type wrong.
+
+## 7. dev.to short post: 401 Unauthorized with a JWT
+
+Drafted 2026-11-05. A short version of https://devpenh.com/guides/debug-401-unauthorized-jwt/, not a copy, with `canonical_url` pointing to the guide. Error messages and outputs are from the guide, where they were run on Node.js 24.21.0 with jsonwebtoken 9.0.2, express 5.1.0 and cors 2.8.5.
+
+```
+---
+title: 401 Unauthorized with a valid JWT? Five causes I check first
+published: false
+tags: javascript, node, webdev, security
+canonical_url: https://devpenh.com/guides/debug-401-unauthorized-jwt/
+---
+```
+
+"The token is fine, it works in Postman, but the API returns 401." A 401 with a JWT is one of two problems: the token never reached the verifier in the right shape, or it arrived and failed a check. These are the causes I check first. Every error message below was run on Node.js 24 with `jsonwebtoken` 9.0.2.
+
+**1. Read the response header first**
+
+A good API says why it rejected you:
+
+```
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer realm="api", error="invalid_token", error_description="token expired"
+```
+
+No `error` attribute usually means the server found no token at all. `error="invalid_token"` means it found one and verification failed.
+
+**2. The header is not exactly `Bearer <token>`**
+
+All of these fail inside the library with the same unhelpful message:
+
+```js
+jwt.verify("Bearer " + token, secret);     // JsonWebTokenError: invalid token
+jwt.verify(JSON.stringify(token), secret); // JsonWebTokenError: invalid token  (quotes from localStorage)
+jwt.verify(token + "\n", secret);          // JsonWebTokenError: invalid token  (copied from a terminal)
+jwt.verify("", secret);                    // JsonWebTokenError: jwt must be provided
+```
+
+`Bearer undefined` on the client ends up as the last one.
+
+**3. The verifier and the token disagree**
+
+```
+invalid signature                                    -> different secret/key, often another environment
+jwt expired                                          -> exp is in the past
+jwt audience invalid. expected: api://orders         -> token issued for another API
+jwt issuer invalid. expected: https://auth.example.com -> staging token sent to production
+invalid algorithm                                    -> RS256 token, HS256 verifier
+```
+
+Decode the token (no secret needed) and compare `alg`, `aud`, `iss` and `exp` with your verify options.
+
+**4. It only fails in the browser**
+
+If curl works and the browser shows a CORS error, look for the `OPTIONS` preflight. Browsers never attach the token to it, so an auth middleware that runs first answers 401 and the browser reports a CORS failure. Put CORS before auth:
+
+```js
+app.use(cors({ origin: "http://localhost:5173" }));
+app.use(requireAuth);
+```
+
+**5. A redirect dropped the header**
+
+`fetch` (browsers and Node) removes `Authorization` when a redirect goes to another origin, so an `http` to `https` or a host redirect can silently strip it.
+
+One trap that does *not* give a 401: an `exp` set with `Date.now()` (milliseconds) passes verification, because the token now expires tens of thousands of years from now.
+
+The full checklist, with a tested Express middleware that returns a useful `WWW-Authenticate` header, is here: https://devpenh.com/guides/debug-401-unauthorized-jwt/
+
+Disclosure: I run that site. Its JWT decoder (https://devpenh.com/tools/jwt-decoder/) decodes tokens in the browser, so you can inspect a real token from a failing request without sending it anywhere.
+
+*This post was written with AI assistance; the code and error messages were run and checked before publishing.*

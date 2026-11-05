@@ -415,6 +415,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
+    slug: "print-dart-map-as-json",
+    title: "Print a Dart Map as JSON in Flutter, and Convert It Back",
+    description:
+      "Why print(map) in Flutter is not JSON, how to print real or pretty JSON with jsonEncode, fix DateTime and Instance of errors, and convert a logged Map back to JSON.",
+    published: "2026-11-05",
+    updated: "2026-11-05",
+    relatedTools: ["json-formatter", "json-to-dart"],
+  },
+  {
     slug: "flutter-json-type-errors",
     title: `Flutter: type 'String' is not a subtype of type 'Map<String, dynamic>'`,
     description:

@@ -17,6 +17,15 @@ export type RepairResult =
 export function repairJson(input: string): RepairResult {
   const text = input.trim();
   if (text === "") return { ok: false, error: "Nothing to repair." };
+  // Dart prints an object without toString() as "Instance of 'User'". The
+  // field values are not in the text, so any "repair" would invent data.
+  if (/Instance of '[^']*'/.test(text)) {
+    return {
+      ok: false,
+      error:
+        "The text contains \"Instance of '…'\", which is how Dart prints an object that has no toString(). Its fields are not in the log, so they cannot be recovered. Print jsonEncode(value) instead; jsonEncode calls the object's toJson() method.",
+    };
+  }
 
   const segments = splitSegments(text);
   if (segments.length === 0) {

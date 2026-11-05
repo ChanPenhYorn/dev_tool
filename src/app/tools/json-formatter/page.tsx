@@ -94,8 +94,11 @@ export default function Page() {
           <p>
             Printing a <code>Map</code> in Dart or Flutter (<code>print</code>,{" "}
             <code>debugPrint</code>, or an HTTP logging interceptor) produces
-            text that looks like JSON but has no quotes at all. The repair adds
-            the quotes and keeps nested maps and lists:
+            text that looks like JSON but has no quotes at all (see{" "}
+            <Link href="/guides/print-dart-map-as-json/">
+              how to print a Dart Map as real JSON
+            </Link>
+            ). The repair adds the quotes and keeps nested maps and lists:
           </p>
           <pre>
             <code>{`{userId: 1024, name: Ada Lovelace, roles: [admin, editor], verified: true, lastLogin: null}

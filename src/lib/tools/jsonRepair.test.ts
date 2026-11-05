@@ -86,6 +86,24 @@ describe("repairJson – Dart/Flutter map output", () => {
   });
 });
 
+describe("repairJson – Dart objects without toString()", () => {
+  it("refuses Instance of '…' instead of inventing data", () => {
+    for (const input of [
+      "[Instance of 'User']",
+      "{user: Instance of 'User', id: 7}",
+    ]) {
+      const r = repairJson(input);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error).toContain("jsonEncode");
+    }
+  });
+
+  it("still repairs a value that merely mentions the word instance", () => {
+    const r = repairJson("{note: one instance of it, id: 7}");
+    expect(r.ok).toBe(true);
+  });
+});
+
 describe("repairJson – JavaScript / Python style", () => {
   it("fixes single quotes, unquoted keys, trailing commas and comments", () => {
     const r = ok("{a: 1, 'b': 'two', c: [1, 2,], // note\n d: undefined}");

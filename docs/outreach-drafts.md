@@ -7,6 +7,7 @@ Drafts for the owner to post by hand. Written 2026-10-28.
 | LinkedIn share of the dev.to article | Posted 2026-10-28 from the owner's account (text approved in chat; paid boost declined) |
 | dev.to replies to Lycore Development and Ahmed ZNOUDA | Posted 2026-10-30 at the owner's request |
 | dev.to reply to Ahmed ZNOUDA's follow-up (`flutter test --platform chrome` in CI) | Posted 2026-11-05 at the owner's request; text approved in chat |
+| Old-domain links in dev.to posts 2 and 3 | Replaced on 2026-11-05 at the owner's request: `tool.yornchanpenh.com/tools/json-to-dart/`, `/guides/flutter-json-type-errors/` and `/tools/svg-to-flutter/` now point to `https://devpenh.com/...`. Only the links changed; checked on the live posts. Search Console showed Google still picking `tool.yornchanpenh.com/` as the canonical for the homepage, and these were the last links pointing there. |
 | 3. dev.to SVG article | Published 2026-10-30 (see section 3) |
 | LinkedIn share of the SVG article | Posted 2026-10-30 from the owner's account at the owner's request |
 | daily.dev | Not posted, by decision: its content guidelines (updated 2026-10-21) remove AI-generated content and content made mainly for self-promotion or backlinks. Only share there an article the owner writes personally. |

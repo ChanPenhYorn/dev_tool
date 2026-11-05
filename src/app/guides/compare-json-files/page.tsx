@@ -261,9 +261,12 @@ isDeepStrictEqual(JSON.parse('{"n":1.0}'), JSON.parse('{"n":1}')); // true`}</co
       <p>
         <code>isDeepStrictEqual</code> ignores key order and distinguishes
         types. It answers only &quot;equal or not&quot;; for a list of changes,
-        use a diff library or the tool. In tests,{" "}
-        <code>expect(actual).toEqual(expected)</code> in Vitest or Jest prints a
-        structural diff on failure.
+        use a diff library, the tool, or the short function in{" "}
+        <Link href="/guides/deep-compare-objects-javascript/">
+          deep compare objects in JavaScript
+        </Link>
+        . In tests, <code>expect(actual).toEqual(expected)</code> in Vitest or
+        Jest prints a structural diff on failure.
       </p>
 
       <h3>Python</h3>

@@ -325,6 +325,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["json-diff", "json-formatter", "jwt-decoder"],
   },
   {
+    slug: "deep-compare-objects-javascript",
+    title: "Deep Compare Objects in JavaScript and List the Differences",
+    description:
+      "Why === and JSON.stringify fail, when to use isDeepStrictEqual, assert or lodash isEqual, and a tested 30-line function that lists JSON differences by path.",
+    published: "2026-11-05",
+    updated: "2026-11-05",
+    relatedTools: ["json-diff", "json-formatter"],
+  },
+  {
     slug: "url-encoding-explained",
     title: "URL Encoding Explained with Practical Examples",
     description:

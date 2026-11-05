@@ -90,6 +90,16 @@ Top queries by impressions: "posix timestamp" (12, position 55.7), "unix timesta
 
 The new `devpenh.com` Domain property starts from zero. On 2026-11-04 indexing was requested (URL Inspection → Request indexing) for `/`, `/tools/json-formatter/`, `/tools/json-to-dart/`, `/guides/common-json-errors/` and `/guides/unix-timestamps-explained/`; all showed "Discovered – currently not indexed" before the request. Google allows roughly 10 such requests per day per property [unconfirmed exact limit]. A Bing Site Scan (100 pages) was queued the same day.
 
+2026-11-05 follow-up:
+
+- Google URL Inspection showed these as already indexed: `/guides/jwt-expiration-exp-iat-nbf/`, `/guides/compare-api-responses-staging-production/`, `/tools/json-to-json-schema/` and `/tools/timestamp-converter/`.
+- Indexing was requested for `/guides/flutter-json-serialization/`, `/guides/base64-vs-base64url/`, `/guides/svg-to-flutter-custompainter-vs-flutter-svg/` and `/tools/json-diff/`. `/tools/json-diff/` was "URL is unknown to Google"; the others were "Discovered – currently not indexed".
+- The fifth request, for `/tools/jwt-decoder/`, returned "Quota Exceeded". The daily limit is lower than 10 for this property, or the earlier requests counted toward it [unconfirmed]. Retry `/tools/jwt-decoder/` first.
+- The sitemap was resubmitted. Google had last read it on 2026-11-04 with 29 pages; it now lists 38. The Overview shows 8 HTTPS pages, and the Performance and Indexing reports are still "Processing data".
+- The Bing Site Scan finished: 39 pages, 0 errors and 1 warning. The warning is "Title too long" (over 70 characters) for `/guides/flutter-json-type-errors/`, whose 80-character title is the exact error text people search for. It was kept on purpose and should be revisited only if that page's click-through rate turns out low.
+- Bing URL Submission accepted 7 URLs: the 5 new guides, `/` and `/tools/`.
+- Bing IndexNow still returns 403 `UserForbiddedToAccessSite` for both `www.bing.com/indexnow` and `api.indexnow.org`; Yandex returns 200.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

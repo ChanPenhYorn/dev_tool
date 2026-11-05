@@ -6,7 +6,7 @@ Date: 2026-11-04. Ordered by expected impact. Code work and owner/account work a
 
 ### 1. Confirm CMP, then decide AdSense state
 
-- [ ] Owner: open AdSense → Privacy & messaging → GDPR message. Confirm a certified message is live for EEA, UK and Switzerland.
+- [x] Owner: open AdSense → Privacy & messaging → GDPR message. Confirm a certified message is live for EEA, UK and Switzerland. Done 2026-11-05: the existing Google CMP message in AdSense → Privacy & messaging → European regulations (published for `yornchanpenh.com` on 2026-10-29) now also covers `devpenh.com` (site name DevPenh, privacy policy `https://devpenh.com/privacy/`, existing DevPenh logo). Choices: Consent, Do not consent, Manage options; English; "Optimize consent message" left on. Status Published, Last modified 2026-11-05. Google says it can take up to an hour to show. It only appears where Google's ad tag runs, so nothing shows on devpenh.com until AdSense is enabled.
 - [x] Deploy defaults changed to `NEXT_PUBLIC_ADSENSE_ENABLED=false` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=false` until the CMP is verified. Done 2026-11-04.
 - [ ] If the message is live and AdSense is approved, set both flags back to `true` and record the date checked here.
 

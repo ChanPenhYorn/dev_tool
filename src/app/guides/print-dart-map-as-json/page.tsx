@@ -261,7 +261,7 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         </li>
         <li>
           Log <code>jsonEncode(value)</code>, or{" "}
-          <code>JsonEncoder.withIndent(&apos; &apos;).convert(value)</code> for
+          <code>{`JsonEncoder.withIndent('  ').convert(value)`}</code> for
           pretty output.
         </li>
         <li>

@@ -31,6 +31,7 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 |---|---|---|---|---|---|---|---|---|
 | 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits; dev.to article published (outreach-drafts.md) |
 | 2026-11-02 | | | | | | | | Not read from the dashboards. Edge-request baseline measured via GraphQL instead — see below. |
+| 2026-11-05 | | | 4.44k edge (24 h) | 1.36k edge | | 0 from 11-05 (Adsterra off) | | Mostly monitors, our own work and bots; see 2026-11-05 export below |
 
 ### 2026-10-28 baseline
 
@@ -99,6 +100,18 @@ The new `devpenh.com` Domain property starts from zero. On 2026-11-04 indexing w
 - The Bing Site Scan finished: 39 pages, 0 errors and 1 warning. The warning is "Title too long" (over 70 characters) for `/guides/flutter-json-type-errors/`, whose 80-character title is the exact error text people search for. It was kept on purpose and should be revisited only if that page's click-through rate turns out low.
 - Bing URL Submission accepted 7 URLs: the 5 new guides, `/` and `/tools/`.
 - Bing IndexNow still returns 403 `UserForbiddedToAccessSite` for both `www.bing.com/indexnow` and `api.indexnow.org`; Yandex returns 200.
+
+### 2026-11-05 edge analytics export (first full day on devpenh.com)
+
+Owner's Cloudflare "Analytics" PDF for 2026-11-04 08:24 to 2026-11-05 08:24 (UTC+7): **4.44k page views, 1.36k visits.** This is edge data, not the Web Analytics beacon: it includes `ads.devpenh.com` (487 page views; the beacon is disabled there), GoogleBot 94, BingBot 53, ChromeHeadless 74 and Curl 56. Read it as follows:
+
+- **Uptime monitors, about 750.** The third-largest user agent (750) starts `Mozilla/5.0+(compatible;`, which is the format of UptimeRobot's user agent [inference from the truncated string]. The owner runs three monitors (affiliate-research.md); at a 5-minute interval that is up to 864 requests a day. They probably explain much of `/` (1.19k) and `/contact/` (311) [unconfirmed which URLs the monitors hit].
+- **Our own work, most of Cambodia's 1.97k.** Cambodia (1.97k) is close to macOS (2k), and page views peak during our working sessions (about 11:00–14:00 and 20:00–21:00) while deploying and browser-testing. The Hong Kong and Singapore data centres (1.08k and 830) are where Cambodian traffic is usually served.
+- **United States, 2k, mostly automated.** Served from Ashburn, Seattle, Columbus, Newark, Portland and Chicago. Unknown OS (1.58k) and unknown browser (1.45k) are large. Some real US visitors may be in it, but this export cannot separate them.
+- **Mobile, 710** (iOS 251, Android 116 by OS). This is the most likely human share, including the owner's phone.
+- Ad frame views (487) stop from 2026-11-05, when Adsterra was switched off for the AdSense reapplication.
+
+Conclusion: real external visitors are a small fraction of 4.44k and cannot be counted from this export. Use Web Analytics (the beacon) with owner exclusion, and Search Console clicks, for growth decisions.
 
 ## 4. Review around 2026-11-20
 

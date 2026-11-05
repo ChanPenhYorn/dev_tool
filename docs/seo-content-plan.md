@@ -36,6 +36,13 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 2. **JSON diff in JavaScript** (published 2026-11-05 as `/guides/deep-compare-objects-javascript/`) — JSON Diff. Target `deep compare objects javascript`, `json diff javascript`.
 3. **JavaScript regex flags** (published 2026-11-05 as `/guides/javascript-regex-flags/`) — Regex Tester. Target `javascript regex flags`, `regex global multiline`.
 
+## Long-tail strategy (2026-11-05)
+
+Search Console for the old host showed the site ranking for long, specific queries ("unixtimestamp" 2, "compare two jsons" 6, "type string is not a subtype of type map string dynamic" 9) and not at all for head terms such as "json formatter", where long-established sites dominate. So new pages target specific problems the tools solve that competitors do not.
+
+- Published 2026-11-05: `/guides/print-dart-map-as-json/` ("dart map to json", "flutter print json pretty", jsonEncode errors). Linked from the JSON formatter's repair section. Output from Dart 3.13.7 and the site's own `repairJson`. The same work made the repair refuse `Instance of '…'` logs instead of inventing data.
+- Next candidates: strengthen the pages already near page 1 with examples, FAQ and internal links; outside links (awesome-flutter PR, AlternativeTo, Product Hunt, r/FlutterDev) need the owner's accounts.
+
 ## Measurement
 
 After 4 weeks, export Search Console queries for `/tools/*` and `/guides/*`. Expand pages with impressions at positions 8–30; revise pages whose title does not match the query. Do not create a new page for every phrasing.

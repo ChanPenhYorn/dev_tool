@@ -19,7 +19,7 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 | Flutter BoxShadow | `/tools/flutter-box-shadow/` | flutter box shadow, css box shadow to flutter | None yet | FAQ added 2026-11-04; next: CSS vs Flutter shadows |
 | JSON to Dart | `/tools/json-to-dart/` | json to dart, flutter json model, json_serializable, freezed | [Null safety](/guides/json-to-dart-null-safety/), [JSON serialization](/guides/flutter-json-serialization/) | FAQ and cross-links added 2026-11-04 |
 | JSON to JSON Schema | `/tools/json-to-json-schema/` | json schema generator, json to schema, draft 2020-12 | [Validate with Ajv](/guides/validate-json-schema-ajv/) | FAQ added 2026-11-04 |
-| Regex Tester | `/tools/regex-tester/` | regex tester, javascript regex, capture groups | None yet; page has long docs and FAQ | Next: JavaScript regex flags tutorial |
+| Regex Tester | `/tools/regex-tester/` | regex tester, javascript regex, capture groups | `/guides/javascript-regex-flags/` | Guide published 2026-11-05 |
 | API debugging hub | `/guides/how-to-debug-api-responses/` | debug api response, api debugging workflow | Pillar guide | Links to all tools and guides |
 
 ## Page rules
@@ -34,7 +34,7 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 
 1. **Debug 401 Unauthorized with JWTs** (published 2026-11-05 as `/guides/debug-401-unauthorized-jwt/`) — JWT Decoder + Timestamp Converter. Target `401 unauthorized jwt`, `jwt token expired error`.
 2. **JSON diff in JavaScript** (published 2026-11-05 as `/guides/deep-compare-objects-javascript/`) — JSON Diff. Target `deep compare objects javascript`, `json diff javascript`.
-3. **JavaScript regex flags** — Regex Tester. Target `javascript regex flags`, `regex global multiline`.
+3. **JavaScript regex flags** (published 2026-11-05 as `/guides/javascript-regex-flags/`) — Regex Tester. Target `javascript regex flags`, `regex global multiline`.
 
 ## Measurement
 

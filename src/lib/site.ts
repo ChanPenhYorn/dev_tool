@@ -425,11 +425,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "flutter-json-type-errors",
-    title: `Flutter: type 'String' is not a subtype of type 'Map<String, dynamic>'`,
+    title: `type 'String' is not a subtype of type 'Map<String, dynamic>'`,
     description:
-      "Fix Dart JSON errors in Flutter: String or List<dynamic> is not a subtype of Map<String, dynamic>, int is not a subtype of double, Null and FormatException.",
+      "Why Flutter throws this and the fix: jsonDecode the body before fromJson, or decode twice for double-encoded JSON. Plus List<dynamic>, int vs double and Null errors.",
     published: "2026-10-28",
-    updated: "2026-10-30",
+    updated: "2026-11-05",
     relatedTools: [
       "json-to-dart",
       "json-formatter",
@@ -441,7 +441,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "flutter-datetime-json",
     title: "Parse DateTime from JSON in Flutter and Dart",
     description:
-      "Parse API dates in Dart: ISO strings with and without offsets, FormatException: Invalid date format, Unix seconds vs milliseconds, and toIso8601String.",
+      "Fix FormatException: Invalid date format and time zone bugs when reading JSON dates in Flutter: ISO 8601 with and without offsets, Unix seconds vs milliseconds.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-to-dart", "timestamp-converter"],

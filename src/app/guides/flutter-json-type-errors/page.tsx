@@ -8,6 +8,9 @@ const guide = getGuide(SLUG);
 
 export const metadata = pageMetadata({
   title: guide.title,
+  // The exact error text is what people search for; a site-name suffix
+  // would push it past the length search results show.
+  absoluteTitle: true,
   description: guide.description,
   path: `/guides/${SLUG}/`,
 });
@@ -31,6 +34,37 @@ export default function Page() {
         <code>_InternalLinkedHashMap&lt;String, dynamic&gt;</code> where newer
         ones print <code>_Map&lt;String, dynamic&gt;</code> [not re-tested
         here]; the cause and fix are the same.
+      </p>
+
+      <h2>
+        Short answer: &apos;String&apos; is not a subtype of type
+        &apos;Map&lt;String, dynamic&gt;&apos;
+      </h2>
+      <p>
+        A value holding JSON <em>text</em> reached code that expects a decoded
+        map. It happens when the value is typed <code>dynamic</code>, for
+        example a field that the API sends as a string containing JSON:
+      </p>
+      <pre>
+        <code>{`final envelope = jsonDecode(r'{"user": "{\\"id\\": 1}"}') as Map<String, dynamic>;
+
+User.fromJson(envelope['user']);
+// _TypeError: type 'String' is not a subtype of type 'Map<String, dynamic>'
+
+User.fromJson(jsonDecode(envelope['user']) as Map<String, dynamic>); // works`}</code>
+      </pre>
+      <p>
+        The fix is to call <code>jsonDecode</code> on the text first. If the
+        value is typed <code>String</code>, such as <code>response.body</code>{" "}
+        from the <code>http</code> package, Dart rejects{" "}
+        <code>User.fromJson(response.body)</code> at compile time instead (
+        <code>
+          The argument type &apos;String&apos; can&apos;t be assigned to the
+          parameter type &apos;Map&lt;String, dynamic&gt;&apos;
+        </code>
+        ). If the whole response body is a JSON string that itself contains
+        JSON, the server double-encoded it; section 8 below has the workaround.
+        Checked on Dart 3.13.7.
       </p>
 
       <h2>Quick lookup</h2>
@@ -297,8 +331,10 @@ final id = raw is String ? int.parse(raw) : raw as int;`}</code>
       </p>
       <ul>
         <li>
-          Calling <code>User.fromJson(response.body)</code> without{" "}
-          <code>jsonDecode</code> first.
+          Passing JSON text held in a <code>dynamic</code> value to{" "}
+          <code>fromJson</code> without <code>jsonDecode</code> first. (A value
+          typed <code>String</code>, such as <code>response.body</code>, is
+          rejected at compile time instead.)
         </li>
         <li>
           Double-encoded JSON: the server returned a JSON string that itself

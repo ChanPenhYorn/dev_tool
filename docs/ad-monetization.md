@@ -185,6 +185,7 @@ Google supports only a strict CSP with a per-response nonce for AdSense, and a d
 - [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
 - [ ] Root site added, verification passed, review requested. Not approved as of 2026-11-03.
+- [ ] **2026-11-05: rejected** with "Your account wasn't approved. Meet AdSense program policies" and no specific reason. Likely factor (unconfirmed): Adsterra banners were live during review, and earlier Adsterra creatives included a fake download button and an adult dating banner. Decision: reapply with only one network, so the deploy default is now `NEXT_PUBLIC_ADS_ENABLED=false` (Adsterra off) until AdSense decides. Thin organic traffic and the unconfigured CMP are still open above.
 
 ## 6. Adsterra integration
 

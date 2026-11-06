@@ -598,3 +598,45 @@ It runs entirely in the browser; nothing is uploaded. There is also a write-up o
 
 Disclosure: I built it. If it generates a wrong type for your JSON, I'd like to see the sample.
 ```
+
+## 9. Cross-posts and launch listings (2026-11-06)
+
+Checked on 2026-11-06 (see the notes): Flutter Weekly (`flutterweekly.net`) now redirects to an unrelated GitHub organisation, so it is treated as discontinued. JavaScript Weekly and Node Weekly show no public link-submission path; Cooperpress lists only a general contact form and `editor@cooperpress.com` without saying it takes suggestions, so they are low priority. DevHunt's "Submit" link leads to a login. Hashnode's and Medium's help pages could not be fetched (DNS failure and HTTP 403), so the canonical steps below are from general knowledge and marked [unverified]; confirm on screen before publishing.
+
+### 9a. Hashnode and Medium cross-posts
+
+Republish the existing dev.to posts unchanged. Each copy must point search engines at the original, so it does not compete with it.
+
+| Post | Canonical URL to set |
+|---|---|
+| Why your Flutter JSON model crashes at runtime | https://dev.to/chanpenh/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt-hf6 |
+| Draw an SVG icon in Flutter without a package | https://dev.to/chanpenh/draw-an-svg-icon-in-flutter-without-a-package-svg-path-commands-to-custompainter-2fa1 |
+| Your Dart model is right for one JSON response and wrong for the next | https://devpenh.com/guides/json-to-dart-null-safety/ |
+| 401 Unauthorized with a valid JWT? Five causes I check first | https://devpenh.com/guides/debug-401-unauthorized-jwt/ |
+
+- **Hashnode:** create a blog, paste the post's Markdown, and in the article settings enable the "originally published" / canonical URL option with the URL above [unverified option name]. Use the same tags as on dev.to.
+- **Medium:** use "Import a story" with the dev.to URL; Medium is generally understood to add a canonical link to the source automatically [unverified]. For posts 3 and 4, after importing, check the story's advanced settings and set the canonical to the devpenh.com guide if Medium allows it.
+- Keep the AI-assistance note at the end of each post, as on dev.to, and check each platform's current AI-content policy first.
+
+### 9b. DevHunt listing
+
+Submit at https://devhunt.org/ ("Submit", needs an account). Free listing; ignore the paid advertising options.
+
+- Name: DevPenh
+- Website: https://devpenh.com/
+- Tagline: `Developer tools that never upload your data`
+- Description: `12 free tools that run entirely in your browser: JSON formatter and diff, JSON to Dart and JSON Schema, JWT decoder, regex tester, timestamp, Base64 and URL converters, and Flutter helpers for colors, SVG and shadows. Nothing you paste leaves your device, and every tool links to tested guides.`
+- Categories: Developer tools, Productivity
+- Pricing: Free
+
+### 9c. Optional: Cooperpress newsletters
+
+Only if the owner wants to try; there is no documented submission route. A short note to `editor@cooperpress.com` (JavaScript Weekly, Node Weekly) suggesting one specific guide, not the whole site:
+
+```
+Subject: Link suggestion: deep compare objects in JavaScript and list the differences
+
+Hi, in case it fits a future issue of JavaScript Weekly: a short guide on why === and JSON.stringify fail for object comparison, when to use util.isDeepStrictEqual or lodash isEqual, and a tested 30-line function that lists JSON differences by path.
+https://devpenh.com/guides/deep-compare-objects-javascript/
+Disclosure: I wrote it. Thanks, Yorn Chanpenh
+```

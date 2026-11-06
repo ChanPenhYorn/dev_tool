@@ -33,6 +33,7 @@ Fill in once a week from the dashboards. Never estimate a missing value; leave i
 | 2026-10-28 | 18 (about 10/19–10/28) | | 909 (24 h, see below) | | | | | Mostly our own visits; dev.to article published (outreach-drafts.md) |
 | 2026-11-02 | | | | | | | | Not read from the dashboards. Edge-request baseline measured via GraphQL instead — see below. |
 | 2026-11-05 | | | 4.44k edge / 165 beacon (24 h) | 1.36k edge / 93 beacon | | 0 from 11-05 (Adsterra off) | | Mostly monitors, our own work and bots; see 2026-11-05 export below |
+| 2026-11-05 (7 d) | | | 3.72k edge (Cambodia excluded) | 1.5k edge (Cambodia excluded) | | 0 from 11-05 | | About 60–70% automated; beacon not read for the same window, so no comparison is recorded. See the 7-day export below |
 
 ### 2026-10-28 baseline
 
@@ -116,6 +117,30 @@ Owner's Cloudflare "Analytics" PDF for 2026-11-04 08:24 to 2026-11-05 08:24 (UTC
 Conclusion: real external visitors are a small fraction of 4.44k and cannot be counted from this export. Use Web Analytics (the beacon) with owner exclusion, and Search Console clicks, for growth decisions.
 
 **Same day, Web Analytics (beacon, "Exclude bots = Yes", last 24 hours to about 10:45 UTC+7):** 165 page views, **93 visits**. By country: Cambodia 71, United States 15, Netherlands 3, Poland 2, Germany 1, Indonesia 1. Referrers: direct 65, **www.google.com 14**, devpenh.com 14 (internal). Top landing paths: `/` 56, `/tools/json-formatter/` 13, `/guides/common-json-errors/` 6, `/about/` 4, `/guides/` 3. Devices: desktop 73, mobile 20. Hosts include `ads.devpenh.com` 18 (ad-frame loads). So about 22 visits came from outside Cambodia, and 14 visits arrived from Google search: those are the real external audience for the day. Page load time 670 ms; Core Web Vitals 99–100% good. Note: Web Analytics has a separate `devpenh.com` site (automatic setup); owner visits are still counted until the manual beacon in section 2 is set up.
+
+### 2026-11-05 7-day edge analytics export
+
+Owner's Cloudflare "Analytics" PDF for 2026-10-29 21:36 to 2026-11-05 21:36 (UTC+7), filter **Country does not equal Cambodia**: **3.72k page views, 1.5k visits, 2.5 pages/visit, 77% desktop.** Same caveat as the day-1 export: this is edge data and includes every non-browser client. The `100.0%` increase flags mean there is no earlier baseline for the window, not that traffic grew.
+
+What the export shows:
+
+- **`Mozilla/5.0+(compatible; …` = 1.23k page views (33%)**, equal to the `/` page-view count. That is one generic UA pattern fetching only the homepage — the uptime monitors, same source as the 750 in the day-1 export, at a lower rate. It inflates `/` and every visit total; it does not touch the tools.
+- **`/contact/` = 433 page views (12%)**, the third path. A contact page is not a landing page for a JS-tools site; this is scanner and monitor behaviour, as on day 1 (311).
+- **Unknown/Others is 2.18k OS (59%) and 2.1k browser (56%).** Real browsers do not report that.
+- **Crawlers and headless clients count as visits:** GoogleBot 115, BingBot 54, ChromeHeadless 74. The headless figure is inside the window before Rule 2 (`bot-traffic-audit.md`) took effect on 11-03, so it should drop next week.
+- **United States 2.71k (73%)**, served from Ashburn 1.03k, Seattle 469, Columbus 335, Newark 214, Chicago 160, Portland 152, San Jose 124. Australia 155 equals the Sydney colo count exactly. Country and data-centre totals matching one-to-one is what bot egress looks like, not an audience.
+- **`ads.devpenh.com` 369 page views** (host card). That is ad-frame traffic from before Adsterra was switched off on 11-05; confirm it reads zero next week.
+
+Cross-check against the beacon: 165 page views and 93 visits in 24 hours on 11-05 (section above, which still counted the owner). Scaled over a week that is about 1.15k page views — so the human share of 3.72k is roughly 20–30%, and part of that is us until owner exclusion is complete.
+
+Reading of the export: about 60–70% automated, with the remainder dominated by `/tools/*` spread (`json-formatter` 476, `json-to-dart` 80, `base64-encoder` 69, `flutter-color` 68, `jwt-decoder` 67) and `/about/` 91, `/tools/` 84, `/guides/` 81. The crawl counts (GoogleBot 115, BingBot 54) are the useful part: indexing is reaching the new guides.
+
+Actions from this export:
+
+1. Keep growth decisions on Search Console clicks and Web Analytics (beacon, bots excluded, owner excluded per section 2). Do not quote the 3.72k.
+2. Clean future exports in the dashboard: Analytics → Web Traffic → add filters `User agent does not contain "compatible"`, `User agent does not contain "bot"`, and `Host is not ads.devpenh.com`; save the view. The "Top user agents" card proves that filter dimension is available on this zone. Bot-score filtering needs Bot Management (paid) and is not an option here.
+3. Move uptime monitors off `/` onto a path that is not a page (for example `/robots.txt`), so the homepage count means landing pages. Keep the monitors running: blocking them would hide outages (`bot-traffic-audit.md` §5).
+4. Re-read the same 7-day view after 2026-11-12. Expected after the WAF rules: `/contact/` and the `compatible` UA down sharply; `json-formatter` roughly flat.
 
 ### Google indexing requests: what is left (updated 2026-11-05)
 

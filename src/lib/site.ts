@@ -398,11 +398,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "common-json-errors",
-    title: "Common JSON Syntax Errors and How to Fix Them",
+    title: "JSON.parse Errors: Unexpected Character and Other Fixes",
     description:
-      "Trailing commas, single quotes, unquoted keys, comments and other mistakes that make JSON.parse fail, with the exact V8 error and fix.",
+      "Fix JSON.parse errors such as unexpected character at line 1 column 1, trailing commas and single quotes, with the exact Chrome, Safari and Firefox messages.",
     published: "2026-10-23",
-    updated: "2026-10-23",
+    updated: "2026-11-06",
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
@@ -502,11 +502,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "unix-timestamps-explained",
-    title: "Unix Timestamps Explained: Seconds vs Milliseconds",
+    title: "Unix (POSIX) Timestamps: Seconds vs Milliseconds",
     description:
       "What a Unix (POSIX) timestamp is, examples, how to tell seconds from milliseconds, and how to convert timestamps to UTC in JS, Python and SQL.",
     published: "2026-10-23",
-    updated: "2026-11-04",
+    updated: "2026-11-06",
     relatedTools: ["timestamp-converter", "jwt-decoder"],
   },
 ];

@@ -15,6 +15,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
+      <h2>What is a Unix timestamp?</h2>
       <p>
         A Unix timestamp (also called epoch time or POSIX time) is the number of
         seconds that have elapsed since <strong>1970-01-01 00:00:00 UTC</strong>

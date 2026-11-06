@@ -47,6 +47,24 @@ export default function Page() {
             </td>
           </tr>
           <tr>
+            <td>Safari (JavaScriptCore)</td>
+            <td>
+              <code>
+                JSON Parse error: Property name must be a string literal
+              </code>
+            </td>
+          </tr>
+          <tr>
+            <td>Firefox (SpiderMonkey)</td>
+            <td>
+              <code>
+                JSON.parse: unexpected character at line 1 column N of the JSON
+                data
+              </code>{" "}
+              [wording from MDN; not run here]
+            </td>
+          </tr>
+          <tr>
             <td>
               Python 3.9 (<code>json</code> module)
             </td>
@@ -60,10 +78,86 @@ export default function Page() {
         </tbody>
       </table>
       <p>
-        Other browsers and newer Python versions word it differently. The
-        position points at where the parser gave up, which is often just{" "}
-        <em>after</em> the real mistake. Look at the character before the
-        reported column as well.
+        The V8 line is from Node.js 24.21.0 and the Safari line from the
+        JavaScriptCore engine on macOS 27.2. Newer Python versions word it
+        differently. The position points at where the parser gave up, which is
+        often just <em>after</em> the real mistake. Look at the character before
+        the reported column as well.
+      </p>
+
+      <h2>&quot;Unexpected character at line 1 column 1&quot;</h2>
+      <p>
+        Firefox reports{" "}
+        <code>
+          SyntaxError: JSON.parse: unexpected character at line 1 column 1 of
+          the JSON data
+        </code>{" "}
+        when the very first character is not valid JSON. Chrome and Safari say
+        the same thing in other words. The text you parsed is usually not JSON
+        at all:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What was parsed</th>
+            <th>Chrome / Node.js (V8)</th>
+            <th>Safari (JavaScriptCore)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>An HTML page (error page, login redirect)</td>
+            <td>
+              <code>{`Unexpected token '<', "<!DOCTYPE "... is not valid JSON`}</code>
+            </td>
+            <td>
+              <code>JSON Parse error: Unrecognized token &apos;&lt;&apos;</code>
+            </td>
+          </tr>
+          <tr>
+            <td>An empty response body</td>
+            <td>
+              <code>Unexpected end of JSON input</code>
+            </td>
+            <td>
+              <code>JSON Parse error: Unexpected EOF</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              The text <code>undefined</code>
+            </td>
+            <td>
+              <code>&quot;undefined&quot; is not valid JSON</code>
+            </td>
+            <td>
+              <code>
+                JSON Parse error: Unexpected identifier &quot;undefined&quot;
+              </code>
+            </td>
+          </tr>
+          <tr>
+            <td>A byte order mark before the JSON</td>
+            <td>
+              <code>Unexpected token &apos;&apos;</code> (the quoted character
+              is invisible)
+            </td>
+            <td>
+              <code>JSON Parse error: Unrecognized token &apos;&apos;</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Messages checked with Node.js 24.21.0 and JavaScriptCore on macOS 27.2.
+        To fix it, look at the raw text before parsing: log{" "}
+        <code>await res.text()</code> instead of calling <code>res.json()</code>
+        , check the HTTP status and <code>Content-Type</code> (section 10
+        below), handle an empty body (for example a <code>204 No Content</code>{" "}
+        response) before parsing, and strip a byte order mark with{" "}
+        <code>{`text.replace(/^\\uFEFF/, "")`}</code>. Pasting the text into the{" "}
+        <Link href="/tools/json-formatter/">JSON formatter</Link> shows at once
+        whether it is HTML, empty or JSON.
       </p>
 
       <h2>Exact JSON.parse errors and fixes</h2>

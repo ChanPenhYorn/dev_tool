@@ -146,13 +146,7 @@ Actions from this export:
 
 The owner requested indexing (Search Console → URL Inspection → Request indexing) for every sitemap URL except the ones below. Bing has all 42 sitemap URLs.
 
-Pending (request this):
-
-```
-https://devpenh.com/guides/how-to-monitor-an-api-endpoint/
-```
-
-Checked 2026-11-06: `/guides/how-to-debug-api-responses/` is already indexed (no request needed). `/guides/how-to-monitor-an-api-endpoint/` shows "Duplicate, Google chose different canonical than user", the same mid-move state as the homepage (Google still prefers the old `tool.yornchanpenh.com` URL); the request returned "Quota Exceeded", so retry it later.
+Pending: none. The owner requested `/guides/how-to-monitor-an-api-endpoint/` on 2026-11-06 (it had shown "Duplicate, Google chose different canonical than user", the mid-move state). `/guides/how-to-debug-api-responses/` was already indexed.
 
 Optional, only with spare quota (hub pages Google also reaches from the homepage menu): `https://devpenh.com/tools/`, `https://devpenh.com/guides/`.
 

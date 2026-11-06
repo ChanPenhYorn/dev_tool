@@ -59,7 +59,8 @@ Owner actions for other regions (each needs an account the owner creates):
 
 - **Yandex Webmaster** (https://webmaster.yandex.com/): verify devpenh.com and submit the sitemap. IndexNow pings to Yandex already succeed on every deploy.
 - **Naver Search Advisor** (https://searchadvisor.naver.com/) for South Korea: verify and submit the sitemap.
-- DuckDuckGo, Yahoo and Ecosia use Bing's index; Seznam receives IndexNow. No separate submission is needed for them.
+- **IndexNow on every deploy** (`scripts/indexnow.mjs`) now pings Yandex, Seznam (Czech Republic) and Naver (South Korea) directly; all three returned HTTP 200 on 2026-11-06. Bing and `api.indexnow.org` still return 403; Yep returned 422 and was left out.
+- DuckDuckGo, Yahoo and Ecosia use Bing's index, so Bing Webmaster Tools covers them.
 
 ## Measurement
 

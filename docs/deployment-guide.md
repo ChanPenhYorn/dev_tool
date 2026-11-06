@@ -133,7 +133,7 @@ Don't judge revenue potential until there are at least 60–90 days of Search Co
 
 ## IndexNow (Bing and other engines)
 
-Added 2026-10-28. `npm run deploy` saves the live sitemap before uploading (`node scripts/indexnow.mjs snapshot`) and afterwards submits every URL that is new or whose `<lastmod>` changed (`submit`) to `api.indexnow.org`, `www.bing.com` and `yandex.com` separately, so a refusal from one engine does not stop the others (changed 2026-11-05 after Bing's 403). Only public page URLs are sent. The key is public by design and lives in `public/33cc82077d3dc12abc1167b412b8dfcf.txt`; the same value is in the script. A failed ping logs a warning and does not fail the deploy.
+Added 2026-10-28. `npm run deploy` saves the live sitemap before uploading (`node scripts/indexnow.mjs snapshot`) and afterwards submits every URL that is new or whose `<lastmod>` changed (`submit`) to `api.indexnow.org`, `www.bing.com`, `yandex.com`, `search.seznam.cz` and `searchadvisor.naver.com` separately, so a refusal from one engine does not stop the others (changed 2026-11-05 after Bing's 403). Only public page URLs are sent. The key is public by design and lives in `public/33cc82077d3dc12abc1167b412b8dfcf.txt`; the same value is in the script. A failed ping logs a warning and does not fail the deploy.
 
 Sitemap `<lastmod>` for tools and fixed pages is the time of the last git commit touching that page's source (`src/app/sitemap.ts`); guides use `updated` from `GUIDES`. Commit before deploying, or changed pages keep their old date.
 

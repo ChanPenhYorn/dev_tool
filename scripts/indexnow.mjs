@@ -14,11 +14,15 @@ const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
 // IndexNow engines are meant to share submissions, but since 2026-11-04 Bing
 // (and api.indexnow.org, which forwards to it) answers 403 for this host
 // while Yandex accepts the same request. Ping each endpoint directly so one
-// refusal does not silence the others.
+// refusal does not silence the others. Seznam (Czech Republic) and Naver
+// (South Korea) accepted a test submission on 2026-11-06; Yep returned 422
+// and is left out.
 const ENDPOINTS = [
   "https://api.indexnow.org/indexnow",
   "https://www.bing.com/indexnow",
   "https://yandex.com/indexnow",
+  "https://search.seznam.cz/indexnow",
+  "https://searchadvisor.naver.com/indexnow",
 ];
 
 /** Map of URL to lastmod ("" when absent). */

@@ -607,6 +607,13 @@ Checked on 2026-11-06 (see the notes): Flutter Weekly (`flutterweekly.net`) now 
 
 ### 9a. Hashnode and Medium cross-posts
 
+**Status 2026-11-06:**
+
+- Medium: published "401 Unauthorized with a valid JWT? Five causes I check first" at the owner's request: https://medium.com/@yornchanpenh666/401-unauthorized-with-a-valid-jwt-five-causes-i-check-first-a01610dc8afb . Canonical set to `https://devpenh.com/guides/debug-401-unauthorized-jwt/` in Story settings → Advanced Settings → Customize Canonical Link (checked in the live page's HTML). The import kept all four code blocks. Medium does not set a canonical automatically on import: the box was unticked with the dev.to URL prefilled.
+- Medium: the imports of "Your Dart model is right for one JSON response…" (the null-safety table and two error blocks were dropped) and "Why your Flutter JSON model crashes at runtime" (2 of 8 code blocks kept) came out broken, so they were **not published**; both are unpublished drafts in the owner's Medium account. The SVG post has Markdown tables, which Medium cannot show, so it was not imported. Medium's importer is only suitable for posts with plain code blocks and no tables.
+- Hashnode: the account has no publication yet ("Create your first publication"); the owner must create it before articles can be posted.
+- AlternativeTo: "Suggest new application" is disabled until the account's email is verified.
+
 Republish the existing dev.to posts unchanged. Each copy must point search engines at the original, so it does not compete with it.
 
 | Post | Canonical URL to set |

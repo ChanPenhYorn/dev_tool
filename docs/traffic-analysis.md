@@ -154,6 +154,13 @@ Not needed (no search demand; linked from every page's footer): `/about/`, `/con
 
 New pages published after 2026-11-05 must be added to the pending list.
 
+### 2026-11-06 snapshot (owner asked for an early review)
+
+- **Public health:** 42/42 sitemap URLs return 200; robots.txt has the Content-Signal line; `/llms.txt` 200; `tool.yornchanpenh.com/`, `tool.yornchanpenh.com/tools/json-formatter/` and `www.devpenh.com/` return 301 to the same path on devpenh.com.
+- **Web Analytics** (beacon, bots excluded, last 24 hours, the first day with owner exclusion on): 17 visits. Countries: United States 3, Cambodia 3, South Korea 2, Romania 2, Canada 2, France 2, Singapore 1, India 1, United Kingdom 1. Referrers: direct 15, google.com 1, bing.com 1. Paths: `/` 10, `/tools/json-to-dart/` 2, `/guides/debug-401-unauthorized-jwt/` 2, `/about/` 2. Cambodia fell from 71 (5 Nov, owner counted) to 3, so the exclusion works.
+- **Search Console, devpenh.com property, last 7 days:** 0 clicks, 0 impressions. Google reports with a delay, and results still show the old host.
+- **Search Console, yornchanpenh.com property, last 7 days:** 26 clicks, 358 impressions, CTR 7.3%, average position 23.6. Clicks: `tool.yornchanpenh.com/about/` 12 (position 2.3), `tool.yornchanpenh.com/` 6, `yornchanpenh.com/` 3, `/tools/flutter-color/` 2, `/support/` 2. Most impressions without clicks: `/guides/flutter-json-type-errors/` 95 at 7.3 (its title was shortened on 2026-11-05, so the effect is not in this data yet), `/guides/common-json-errors/` 50 at 37.7, `/guides/unix-timestamps-explained/` 42 at 48.9, `/guides/flutter-datetime-json/` 39 at 8.7.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

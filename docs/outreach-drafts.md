@@ -531,6 +531,8 @@ Drafted for the owner to post from their own accounts. Facts checked on 2026-11-
 
 ### 8a. awesome-flutter pull request
 
+**Not eligible (checked 2026-11-06).** The repository's `contributing.md` says "35 stars minimum are required to apply" (stars on the project's own repository) and "Do not commit on README, use SOURCE.md". DevPenh's source is a private GitLab repository with no GitHub stars, so a pull request would be rejected. Do not submit unless the code is published on GitHub and reaches 35 stars; then add the line below at the end of the Utilities section in `source.md`, with the author link `https://github.com/ChanPenhYorn`, and drop "Flutter" from the description as the guidelines ask.
+
 Repository: https://github.com/Solido/awesome-flutter (README, section **Utilities**, which already lists web tools such as FlutterIcon). No CONTRIBUTING file or PR template was found on 2026-11-05. Entries follow the pattern `- [Name](url) - Description by [Author](profile).`; replace `<github-username>` with the owner's GitHub profile.
 
 Line to add at the end of the Utilities list:
@@ -619,6 +621,8 @@ Republish the existing dev.to posts unchanged. Each copy must point search engin
 - Keep the AI-assistance note at the end of each post, as on dev.to, and check each platform's current AI-content policy first.
 
 ### 9b. DevHunt listing
+
+Note 2026-11-06: opening devhunt.org in the owner's browser redirected straight to a GitHub "Authorize application" page whose return address was a vercel.app preview host, not devhunt.org. Nothing was authorized. The owner should check the sign-in flow themselves before granting any GitHub access.
 
 Submit at https://devhunt.org/ ("Submit", needs an account). Free listing; ignore the paid advertising options.
 

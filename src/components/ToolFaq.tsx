@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
+import { JsonLd } from "./JsonLd";
 
 interface FaqItem {
   question: string;
@@ -306,12 +307,35 @@ const FAQS: Record<string, FaqItem[]> = {
   ],
 };
 
+/** Plain text of a JSX answer, for the FAQPage structured data. */
+export function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return `${node}`;
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement<{ children?: ReactNode }>(node))
+    return textOf(node.props.children);
+  return "";
+}
+
 export function ToolFaq({ slug }: { slug: string }) {
   const items = FAQS[slug];
   if (!items) return null;
 
   return (
     <section aria-labelledby={`${slug}-faq`} className="mt-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: items.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: textOf(item.answer).replace(/\s+/g, " ").trim(),
+            },
+          })),
+        }}
+      />
       <h2 id={`${slug}-faq`}>Common questions</h2>
       <dl className="mt-4 space-y-4">
         {items.map((item) => (

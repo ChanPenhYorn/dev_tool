@@ -8,7 +8,7 @@
 // public/<KEY>.txt; see https://www.indexnow.org/documentation.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const KEY = "33cc82077d3dc12abc1167b412b8dfcf";
+const KEY = "db48523ea28a8eed15e6d3a2c99aed0f";
 const SITE = "https://devpenh.com";
 const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
 // IndexNow engines are meant to share submissions, but since 2026-11-04 Bing

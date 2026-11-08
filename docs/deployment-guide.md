@@ -22,6 +22,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build   # outputs ./out
 ```
 
 - `NEXT_PUBLIC_SITE_URL` is **required for production**. It sets canonical URLs, Open Graph URLs, the sitemap and `robots.txt`. Without it they point to `https://example.com`.
+- Crawler and GEO files (2026-11-08): `robots.txt` gives an explicit `Allow: /` group to ten AI crawlers and answer engines, `llms.txt` has a `## Catalog` section, `/llms-full.txt` lists every tool and guide with its URL, and the homepage emits `Organization` JSON-LD beside `WebSite`. The public audit (`seo-geo-submitter`) reports **439 ok, 0 warn, 0 error** over all 42 sitemap URLs.
 - `NEXT_PUBLIC_CONTACT_EMAIL` (optional) shows an address on `/contact/`; `npm run deploy` sets `contact@devpenh.com`.
 - `NEXT_PUBLIC_ADSENSE_ENABLED=true` loads Google's ad code on the homepage, guide index and guides only. It also needs `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` and the three slot IDs; `npm run deploy` defaults it to `false` (not approved as of 2026-11-03) and `NEXT_PUBLIC_ADS_ENABLED` (Adsterra) to `true`. It never loads on tool pages.
 - `NEXT_PUBLIC_PAYPAL_URL` (optional) turns on `/support/`: it must be the full support link, e.g. `https://paypal.me/yourname` or a `https://www.paypal.com/donate?...` button URL. While unset, the page says contributions are closed and no Support link appears in the footer or sitemap.

@@ -97,15 +97,24 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: SITE_NAME,
+            alternateName: "Dev Penh",
             url: `${SITE_URL}/`,
           },
           {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: SITE_NAME,
+            alternateName: "Dev Penh",
             url: `${SITE_URL}/`,
             logo: `${SITE_URL}/icon-512.png`,
+            description: SITE_DESCRIPTION,
             founder: { "@type": "Person", name: AUTHOR_NAME },
+            sameAs: [
+              "https://dev.to/chanpenh",
+              "https://devpenh.hashnode.dev/",
+              "https://medium.com/@yornchanpenh666",
+              "https://github.com/ChanPenhYorn",
+            ],
           },
         ]}
       />

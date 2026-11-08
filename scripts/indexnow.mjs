@@ -12,11 +12,12 @@ const KEY = "db48523ea28a8eed15e6d3a2c99aed0f";
 const SITE = "https://devpenh.com";
 const SNAPSHOT = "node_modules/.cache/indexnow/live-sitemap.xml";
 // IndexNow engines are meant to share submissions, but since 2026-11-04 Bing
-// (and api.indexnow.org, which forwards to it) answers 403 for this host
-// while Yandex accepts the same request. Ping each endpoint directly so one
-// refusal does not silence the others. Seznam (Czech Republic) and Naver
-// (South Korea) accepted a test submission on 2026-11-06; Yep returned 422
-// and is left out.
+// (and api.indexnow.org, which forwards to it) answered 403 for this host
+// while Yandex accepted the same request. Rotating the key on 2026-11-08
+// cleared the stale validation state: Bing and api.indexnow.org now return
+// 202. Ping each endpoint directly so one refusal does not silence the
+// others. Seznam (Czech Republic) and Naver (South Korea) accepted a test
+// submission on 2026-11-06; Yep returned 422 and is left out.
 const ENDPOINTS = [
   "https://api.indexnow.org/indexnow",
   "https://www.bing.com/indexnow",

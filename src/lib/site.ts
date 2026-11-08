@@ -330,7 +330,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Why === and JSON.stringify fail, when to use isDeepStrictEqual, assert or lodash isEqual, and a tested 30-line function that lists JSON differences by path.",
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-11-08",
     relatedTools: ["json-diff", "json-formatter"],
   },
   {
@@ -339,7 +339,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "What each JavaScript regex flag changes, with tested examples: g with lastIndex and matchAll, m vs s, u and v for Unicode, sticky y for tokenizers, and d for indices.",
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-11-08",
     relatedTools: ["regex-tester"],
   },
   {
@@ -420,7 +420,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Why print(map) in Flutter is not JSON, how to print real or pretty JSON with jsonEncode, fix DateTime and Instance of errors, and convert a logged Map back to JSON.",
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-11-08",
     relatedTools: ["json-formatter", "json-to-dart"],
   },
   {
@@ -461,7 +461,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Compare json_serializable and freezed for Flutter JSON models: setup, nested classes, custom keys, equality, copyWith and build_runner fixes.",
     published: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-11-08",
     relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
   },
   {

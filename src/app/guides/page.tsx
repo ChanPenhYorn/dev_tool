@@ -6,7 +6,7 @@ import { GUIDES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Developer Guides",
   description:
-    "Tested guides for API debugging: JSON errors and validation, Flutter JSON serialization and type errors, JSON diffs, JWTs, URL encoding, Unix timestamps, UTC and monitoring.",
+    "Tested guides for API debugging: JSON errors, Flutter JSON serialization, JSON diffs, JWTs, URL encoding, timestamps and UTC.",
   path: "/guides/",
 });
 

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact DevPenh – Report a Bug or Suggest a Tool",
   description: `How to contact ${SITE_NAME} to report a bug, suggest a correction to a guide or ask a question about the tools.`,
   path: "/contact/",
 });

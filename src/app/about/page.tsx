@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { AUTHOR_NAME, PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About DevPenh – Free Browser Developer Tools",
   description: `${SITE_NAME} is a small set of free developer tools that run entirely in your browser.`,
   path: "/about/",
 });

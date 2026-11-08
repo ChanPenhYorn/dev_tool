@@ -326,7 +326,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "deep-compare-objects-javascript",
-    title: "Deep Compare Objects in JavaScript and List the Differences",
+    title: "Deep Compare Objects in JavaScript by Path",
     description:
       "Why === and JSON.stringify fail, when to use isDeepStrictEqual, assert or lodash isEqual, and a tested 30-line function that lists JSON differences by path.",
     published: "2026-11-05",
@@ -335,7 +335,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "javascript-regex-flags",
-    title: "JavaScript Regex Flags Explained: g, i, m, s, u, v, y, d",
+    title: "JavaScript Regex Flags: g, i, m, s, u, v, y, d",
     description:
       "What each JavaScript regex flag changes, with tested examples: g with lastIndex and matchAll, m vs s, u and v for Unicode, sticky y for tokenizers, and d for indices.",
     published: "2026-11-05",
@@ -416,7 +416,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "print-dart-map-as-json",
-    title: "Print a Dart Map as JSON in Flutter, and Convert It Back",
+    title: "Print a Dart Map as JSON in Flutter",
     description:
       "Why print(map) in Flutter is not JSON, how to print real or pretty JSON with jsonEncode, fix DateTime and Instance of errors, and convert a logged Map back to JSON.",
     published: "2026-11-05",
@@ -457,7 +457,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "flutter-json-serialization",
-    title: "Flutter JSON Serialization: json_serializable vs freezed",
+    title: "json_serializable vs freezed for Flutter JSON",
     description:
       "Compare json_serializable and freezed for Flutter JSON models: setup, nested classes, custom keys, equality, copyWith and build_runner fixes.",
     published: "2026-11-04",

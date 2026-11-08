@@ -5,6 +5,7 @@ import { HomeToolDiscovery } from "@/components/HomeToolDiscovery";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import {
+  AUTHOR_NAME,
   getGuide,
   getTool,
   GUIDES,
@@ -91,12 +92,22 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: SITE_NAME,
-          url: `${SITE_URL}/`,
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/icon-512.png`,
+            founder: { "@type": "Person", name: AUTHOR_NAME },
+          },
+        ]}
       />
       <section className="py-12 sm:py-16">
         <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">

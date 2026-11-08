@@ -9,6 +9,7 @@ import {
   getGuide,
   getTool,
   GUIDES,
+  PROFILES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
@@ -108,13 +109,12 @@ export default function Home() {
             url: `${SITE_URL}/`,
             logo: `${SITE_URL}/icon-512.png`,
             description: SITE_DESCRIPTION,
-            founder: { "@type": "Person", name: AUTHOR_NAME },
-            sameAs: [
-              "https://dev.to/chanpenh",
-              "https://devpenh.hashnode.dev/",
-              "https://medium.com/@yornchanpenh666",
-              "https://github.com/ChanPenhYorn",
-            ],
+            founder: {
+              "@type": "Person",
+              name: AUTHOR_NAME,
+              url: `${SITE_URL}/about/`,
+            },
+            sameAs: PROFILES,
           },
         ]}
       />

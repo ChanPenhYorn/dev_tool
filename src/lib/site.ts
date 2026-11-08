@@ -13,6 +13,13 @@ export const SITE_NAME = "DevPenh";
 export const SITE_TAGLINE = "Free developer tools that run in your browser";
 /** Named on /about/, in guide bylines and as the guides' schema.org author. */
 export const AUTHOR_NAME = "Yorn Chanpenh";
+/** Public profiles that identify the same author and brand. */
+export const PROFILES = [
+  "https://dev.to/chanpenh",
+  "https://devpenh.hashnode.dev/",
+  "https://medium.com/@yornchanpenh666",
+  "https://github.com/ChanPenhYorn",
+];
 export const SITE_DESCRIPTION =
   "Free JSON formatter, JSON diff, JWT decoder, regex tester and more, plus Flutter tools: JSON to Dart, hex to Color, SVG to CustomPainter. All in-browser.";
 

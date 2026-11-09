@@ -62,6 +62,31 @@ Owner actions for other regions (each needs an account the owner creates):
 - **IndexNow on every deploy** (`scripts/indexnow.mjs`) now pings Yandex, Seznam (Czech Republic) and Naver (South Korea) directly; all three returned HTTP 200 on 2026-11-06. Bing and `api.indexnow.org` still return 403; Yep returned 422 and was left out.
 - DuckDuckGo, Yahoo and Ecosia use Bing's index, so Bing Webmaster Tools covers them.
 
+## Brand query after the domain move (2026-11-09)
+
+Searching `devpenh` gives different results by locale, checked from Chrome while signed in as the Search Console owner:
+
+- **google.com, `gl=us`:** `devpenh.com` is result 1, followed by `/guides/`, `/tools/` and `/contact/`; an AI Overview describes DevPenh.
+- **google.com.kh, `gl=kh`:** page 1 has no `devpenh.com` result. It has the Hashnode 401 JWT post, a Facebook post, DPDC, dev.gov.kh and Datacenters.com. One variant showed `devpenh.com/tools/` at about position 7.
+- **`yornchanpenh`:** `yornchanpenh.com` is result 1 and `tool.yornchanpenh.com` result 2. The old host still ranks; `devpenh.com` does not appear.
+
+Cause is not a redirect fault. All 42 sitemap URLs on `tool.yornchanpenh.com` return **301** to the matching `devpenh.com` path (checked 2026-11-09), and all 42 live pages return 200 with a self-canonical and no `noindex`. Instead:
+
+1. `devpenh` collides with "Daun Penh" entities in the Cambodian locale.
+2. The domain is days old and has almost no authority. Search Console showed 209 impressions and 9 clicks (3–7 Nov) and **0 impressions for queries containing `devpenh`**; the Pages report still said "Processing data".
+3. Hashnode is the strongest mention of the brand, and every Hashnode post is self-canonical to `hashnode.com`, not to the matching `devpenh.com` guide. The old host keeps the history until Google consolidates the 301s (weeks, not days).
+
+Code change made: the homepage H1 now names the brand ("DevPenh — developer tools that keep your data in your browser").
+
+Owner actions, each needing an account:
+
+- Hashnode → each post → canonical URL → the matching `https://devpenh.com/guides/...` URL. Add `https://devpenh.com/` to the blog header and profile bio.
+- Dev.to profile and posts: add links to `https://devpenh.com/`; keep canonicals pointing at the site when cross-posting.
+- Medium, LinkedIn and Facebook: point the profile/website field at `https://devpenh.com/`.
+- Search Console → do **not** use Change of Address on the `yornchanpenh.com` domain property, because the portfolio still lives there. If a URL-prefix property exists for `tool.yornchanpenh.com` only, that property can use it.
+
+Recheck in 2–4 weeks: `site:devpenh.com` count, the Pages report, and the `devpenh` query in `google.com.kh`. Keep the old domain and its 301s indefinitely.
+
 ## Measurement
 
 After 4 weeks, export Search Console queries for `/tools/*` and `/guides/*`. Expand pages with impressions at positions 8–30; revise pages whose title does not match the query. Do not create a new page for every phrasing.

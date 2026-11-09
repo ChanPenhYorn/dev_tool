@@ -120,7 +120,7 @@ export default function Home() {
       />
       <section className="py-12 sm:py-16">
         <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-          Developer tools that keep your data in your browser
+          DevPenh — developer tools that keep your data in your browser
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-fg-muted">
           Format and compare JSON, decode JWTs, test regexes, encode URLs and

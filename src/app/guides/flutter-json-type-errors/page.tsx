@@ -18,24 +18,6 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
-      <p>
-        <code>jsonDecode</code> returns <code>dynamic</code>. Dart only checks
-        the real type when your code casts or assigns that value, so a mismatch
-        between your model and the actual API response shows up as a{" "}
-        <code>_TypeError</code> at runtime, not as a compile error. This guide
-        lists the messages you are most likely to see, what each one means and
-        how to fix it.
-      </p>
-      <p>
-        Every message below was produced by running the code on Dart 3.13.5 (the
-        Dart VM, which is what Flutter uses on Android, iOS and desktop in debug
-        mode). Flutter web compiles to JavaScript and may word the same errors
-        differently. Older SDKs printed{" "}
-        <code>_InternalLinkedHashMap&lt;String, dynamic&gt;</code> where newer
-        ones print <code>_Map&lt;String, dynamic&gt;</code> [not re-tested
-        here]; the cause and fix are the same.
-      </p>
-
       <h2>
         Short answer: &apos;String&apos; is not a subtype of type
         &apos;Map&lt;String, dynamic&gt;&apos;
@@ -65,6 +47,32 @@ User.fromJson(jsonDecode(envelope['user']) as Map<String, dynamic>); // works`}<
         ). If the whole response body is a JSON string that itself contains
         JSON, the server double-encoded it; section 8 below has the workaround.
         Checked on Dart 3.13.7.
+      </p>
+
+      <p>
+        Paste the response into the{" "}
+        <Link href="/tools/json-formatter/">JSON Formatter</Link> to check its
+        shape. Check that the decoded value is a map before passing it to
+        <code>fromJson</code>. If the formatter shows quoted text with escaped
+        quotes, the value is still a string containing JSON.
+      </p>
+
+      <p>
+        <code>jsonDecode</code> returns <code>dynamic</code>. Dart only checks
+        the real type when your code casts or assigns that value, so a mismatch
+        between your model and the actual API response shows up as a{" "}
+        <code>_TypeError</code> at runtime, not as a compile error. This guide
+        lists the messages you are most likely to see, what each one means and
+        how to fix it.
+      </p>
+      <p>
+        Every message below was produced by running the code on Dart 3.13.5 (the
+        Dart VM, which is what Flutter uses on Android, iOS and desktop in debug
+        mode). Flutter web compiles to JavaScript and may word the same errors
+        differently. Older SDKs printed{" "}
+        <code>_InternalLinkedHashMap&lt;String, dynamic&gt;</code> where newer
+        ones print <code>_Map&lt;String, dynamic&gt;</code> [not re-tested
+        here]; the cause and fix are the same.
       </p>
 
       <h2>Quick lookup</h2>

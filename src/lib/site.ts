@@ -432,11 +432,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "flutter-json-type-errors",
-    title: `type 'String' is not a subtype of type 'Map<String, dynamic>'`,
+    title: `Flutter: type 'String' is not a subtype of type 'Map<String, dynamic>'`,
     description:
       "Why Flutter throws this and the fix: jsonDecode the body before fromJson, or decode twice for double-encoded JSON. Plus List<dynamic>, int vs double and Null errors.",
     published: "2026-10-28",
-    updated: "2026-11-05",
+    updated: "2026-11-09",
     relatedTools: [
       "json-to-dart",
       "json-formatter",

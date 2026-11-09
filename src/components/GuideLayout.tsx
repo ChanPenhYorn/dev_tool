@@ -111,7 +111,10 @@ export function GuideLayout({
         {blocks.slice(0, midAd === -1 ? undefined : midAd)}
         {midAd !== -1 && (
           <>
-            <AdSlot placement="inline" />
+            <AdSlot
+              placement="inline"
+              pilot={slug === "print-dart-map-as-json"}
+            />
             {blocks.slice(midAd)}
           </>
         )}

@@ -47,6 +47,9 @@ export const ADSENSE_ENABLED =
   /^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT);
 
 /** Placements AdSense may use. Tool pages and sidebars are excluded. */
+export const ADSENSE_GUIDE_PILOT =
+  process.env.NEXT_PUBLIC_ADSENSE_GUIDE_PILOT === "true";
+
 export const ADSENSE_PLACEMENTS = ["page", "guide", "inline"] as const;
 export type AdsensePlacement = (typeof ADSENSE_PLACEMENTS)[number];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Undo2, Wand2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { setHandoff, type HandoffTarget } from "@/lib/handoff";
 import { isBoolean, oneOf, type PrefSchema } from "@/lib/prefs";
@@ -48,8 +48,22 @@ const METHOD_LABEL: Record<RepairMethod, string> = {
   jsonrepair: "JavaScript/Python syntax",
 };
 
-export function JsonFormatter() {
-  const [input, setInput] = useState("");
+export function JsonFormatterWithExample() {
+  const loadFlutterLog = useSearchParams().get("example") === "flutter-map";
+  return (
+    <JsonFormatter
+      key={String(loadFlutterLog)}
+      loadFlutterLog={loadFlutterLog}
+    />
+  );
+}
+
+export function JsonFormatter({
+  loadFlutterLog = false,
+}: {
+  loadFlutterLog?: boolean;
+}) {
+  const [input, setInput] = useState(loadFlutterLog ? BROKEN_EXAMPLE : "");
   const [{ indent, sortKeys, mode }, setPrefs] = usePrefs(
     "json-formatter",
     DEFAULT_PREFS,

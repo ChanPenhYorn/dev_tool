@@ -252,6 +252,28 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         matters for logs that contain user data or tokens.
       </p>
 
+      <h2>Generate a Dart model from a repaired log</h2>
+      <ol>
+        <li>
+          <Link href="/tools/json-formatter/?example=flutter-map">
+            Try a sample Flutter log in the JSON Formatter
+          </Link>
+          .
+        </li>
+        <li>
+          Select <strong>Try to repair</strong> and review the inferred values.
+          The example produces a JSON object with a numeric <code>userId</code>,
+          a <code>roles</code> array and a null <code>lastLogin</code>.
+        </li>
+        <li>
+          Select <strong>Generate Dart model</strong> to open the repaired
+          object in JSON to Dart. The tool uses the sample to generate fields
+          such as <code>int userId</code> and{" "}
+          <code>List&lt;String&gt; roles</code>. Check fields that were null in
+          the sample against your API contract.
+        </li>
+      </ol>
+
       <h2>Summary</h2>
       <ul>
         <li>

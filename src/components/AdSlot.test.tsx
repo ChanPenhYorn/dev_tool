@@ -153,6 +153,26 @@ describe("AdSlot", () => {
     expect(screen.queryByTitle("Advertisement")).toBeNull();
   });
 
+  it("limits AdSense to the selected inline placement in pilot mode", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "false");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_GUIDE_PILOT", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID", "9876543210");
+    const { AdSlot } = await import("./AdSlot");
+    render(
+      <>
+        <AdSlot placement="page" />
+        <AdSlot placement="inline" />
+        <AdSlot placement="inline" pilot />
+      </>,
+    );
+    const units = document.querySelectorAll("ins.adsbygoogle");
+    expect(units).toHaveLength(1);
+    expect(units[0]?.getAttribute("data-ad-slot")).toBe("9876543210");
+  });
+
   it("keeps tool pages and sidebars on the Adsterra frame when AdSense is enabled", async () => {
     vi.resetModules();
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");

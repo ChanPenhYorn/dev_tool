@@ -423,11 +423,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "print-dart-map-as-json",
-    title: "Print a Dart Map as JSON in Flutter",
+    title: "Flutter Dart Map to JSON with jsonEncode",
     description:
-      "Why print(map) in Flutter is not JSON, how to print real or pretty JSON with jsonEncode, fix DateTime and Instance of errors, and convert a logged Map back to JSON.",
+      "Convert a Dart Map to JSON in Flutter with jsonEncode, pretty-print with JsonEncoder, or repair a printed Map and generate a Dart model.",
     published: "2026-11-05",
-    updated: "2026-11-08",
+    updated: "2026-11-09",
     relatedTools: ["json-formatter", "json-to-dart"],
   },
   {

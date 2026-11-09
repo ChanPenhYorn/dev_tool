@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { JsonFormatter } from "@/components/tools/JsonFormatter";
+import { Suspense } from "react";
+import {
+  JsonFormatter,
+  JsonFormatterWithExample,
+} from "@/components/tools/JsonFormatter";
 import { ToolPage } from "@/components/ToolPage";
 import { toolMetadata } from "@/lib/metadata";
 import { getTool } from "@/lib/site";
@@ -216,7 +220,9 @@ node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0, "ut
         </>
       }
     >
-      <JsonFormatter />
+      <Suspense fallback={<JsonFormatter />}>
+        <JsonFormatterWithExample />
+      </Suspense>
     </ToolPage>
   );
 }

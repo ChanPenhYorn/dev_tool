@@ -7,6 +7,7 @@ import {
   AD_STATUS_TIMEOUT_MS,
   ADS_ENABLED,
   ADSENSE_ENABLED,
+  ADSENSE_GUIDE_PILOT,
   adHeightFromMessage,
   adsensePlacementFor,
   adsenseSlotFor,
@@ -40,9 +41,20 @@ import { safeLocalStorage } from "./Analytics";
  * still in review, no fill, script blocked), Adsterra takes over that slot, so
  * both can be enabled while Google reviews the site.
  */
-export function AdSlot({ placement }: { placement: AdPlacement }) {
+export function AdSlot({
+  placement,
+  pilot = false,
+}: {
+  placement: AdPlacement;
+  pilot?: boolean;
+}) {
   const adsensePlacement = adsensePlacementFor(placement);
-  if (ADSENSE_ENABLED && adsensePlacement && adsenseSlotFor(adsensePlacement)) {
+  if (
+    ADSENSE_ENABLED &&
+    (!ADSENSE_GUIDE_PILOT || (pilot && placement === "inline")) &&
+    adsensePlacement &&
+    adsenseSlotFor(adsensePlacement)
+  ) {
     return (
       <AdsenseUnit
         placement={adsensePlacement}

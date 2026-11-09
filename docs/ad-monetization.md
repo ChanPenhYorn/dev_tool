@@ -232,3 +232,30 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 - Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
 - Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.
 - No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap.
+
+## First AdSense guide test
+
+The pilot limits manual AdSense to one in-article slot on
+`/guides/print-dart-map-as-json/`. Start after devpenh.com shows **Ready**
+and the certified consent message is confirmed. Use the existing inline slot
+and keep Auto ads off in AdSense. Deploy with:
+
+```sh
+NEXT_PUBLIC_ADSENSE_GUIDE_PILOT=true \
+NEXT_PUBLIC_ADSENSE_ENABLED=true \
+NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true \
+NEXT_PUBLIC_ADS_ENABLED=false \
+npm run deploy
+```
+
+Capture a mobile layout baseline with ads off. After enabling, check the
+placement with a narrow viewport and slow network. Measure layout shift while
+scrolling past the unit, including filled and unfilled cases. Use a mobile
+75th-percentile CLS target of 0.1 or less when field data is available. Track
+the guide's page RPM, inline unit Active View, and impression count over the
+first two weeks. Extend the measurement if traffic is sparse. Turn off
+AdSense and redeploy if the placement disrupts the guide or consent fails.
+
+References: [Page RPM](https://support.google.com/adsense/answer/112030),
+[Active View](https://support.google.com/adsense/answer/3481946),
+[layout shift](https://web.dev/articles/cls).

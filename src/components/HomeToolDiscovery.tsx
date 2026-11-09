@@ -165,27 +165,6 @@ export function HomeToolDiscovery({
               ))}
             </ul>
           </section>
-
-          <section aria-labelledby="tools-heading" className="mt-16">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="tools-heading" className="text-xl font-semibold">
-                All tools
-              </h2>
-              <span className="text-sm text-fg-muted">
-                {tools.length} tools
-              </span>
-            </div>
-            <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-              The full directory. Use the search and category filters above.
-            </p>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tools.map((tool) => (
-                <li key={tool.slug}>
-                  <ToolCard tool={tool} />
-                </li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
     </>

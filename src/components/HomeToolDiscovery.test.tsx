@@ -10,7 +10,7 @@ const recent = TOOLS.slice(0, 2).map((tool) => ({
 }));
 
 describe("HomeToolDiscovery", () => {
-  it("shows search, popular, recent and all tools before filtering", () => {
+  it("shows search, popular and recent tools before filtering", () => {
     render(
       <HomeToolDiscovery tools={TOOLS} popular={popular} recent={recent} />,
     );
@@ -19,7 +19,9 @@ describe("HomeToolDiscovery", () => {
     expect(
       screen.getByRole("heading", { name: "Recently added" }),
     ).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "All tools" })).toBeTruthy();
+    // The full directory lives on /tools/; repeating it here made that page
+    // a near-duplicate of the homepage.
+    expect(screen.queryByRole("heading", { name: "All tools" })).toBeNull();
   });
 
   it("replaces discovery sections with matching tools while filtering", () => {

@@ -168,6 +168,22 @@ New pages published after 2026-11-05 must be added to the pending list.
 - **Search Console, devpenh.com property, last 7 days:** 0 clicks, 0 impressions. Google reports with a delay, and results still show the old host.
 - **Search Console, yornchanpenh.com property, last 7 days:** 26 clicks, 358 impressions, CTR 7.3%, average position 23.6. Clicks: `tool.yornchanpenh.com/about/` 12 (position 2.3), `tool.yornchanpenh.com/` 6, `yornchanpenh.com/` 3, `/tools/flutter-color/` 2, `/support/` 2. Most impressions without clicks: `/guides/flutter-json-type-errors/` 95 at 7.3 (its title was shortened on 2026-11-05, so the effect is not in this data yet), `/guides/common-json-errors/` 50 at 37.7, `/guides/unix-timestamps-explained/` 42 at 48.9, `/guides/flutter-datetime-json/` 39 at 8.7.
 
+### 2026-11-09: "Duplicate, Google chose different canonical than user"
+
+Search Console sent this reason for some pages on `devpenh.com`. Site-side checks found no broken canonical tags:
+
+- All 42 sitemap URLs return 200 with a self-referencing canonical.
+- `www.devpenh.com` and `http://` return 301 to the apex HTTPS URL.
+- `tool.yornchanpenh.com` still returns 301 to the matching `devpenh.com` path, but Google still shows the old host in results. Consolidation after a domain move takes weeks.
+- The only internal near-duplicate was `/tools/`: 88% of its 8-word shingles appeared on `/`, because the homepage rendered the full 12-card directory as well as Popular and Recently added. Removed that third section; the full directory now lives only on `/tools/`.
+
+Two code changes shipped with this note:
+
+1. `HomeToolDiscovery` no longer renders the full directory. The homepage keeps search/filter, Popular and Recently added.
+2. `public/_redirects` changes the asset router's non-slash `307` to `301` for every index, tool and guide path, so Google sees one permanent URL shape.
+
+Owner action: in Search Console → Pages → the affected rows, record the URL and Google-selected canonical. If the selected canonical is `tool.yornchanpenh.com` or a dev.to/Hashnode copy, keep the 301s and canonical links, request indexing for the `devpenh.com` URL, and recheck in 2–4 weeks. Do not change the self-canonical tags.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

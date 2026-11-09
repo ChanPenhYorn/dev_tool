@@ -1,0 +1,18 @@
+# Permanent URL shapes for crawlers. Workers static assets' html_handling
+# answers /path with a 307 to /path/; 307 is temporary, so search engines may
+# keep both URLs and report a duplicate. These 301s run before the asset
+# router, so the trailing-slash form is the only permanent URL.
+/index.html / 301
+/tools /tools/ 301
+/guides /guides/ 301
+/about /about/ 301
+/contact /contact/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
+/support /support/ 301
+/exclude /exclude/ 301
+
+# One segment below each index. Static rules stay above these so they keep
+# their 2,000-rule budget.
+/tools/:slug /tools/:slug/ 301
+/guides/:slug /guides/:slug/ 301

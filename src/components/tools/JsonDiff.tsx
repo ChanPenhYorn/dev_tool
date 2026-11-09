@@ -91,6 +91,9 @@ export function JsonDiff({
 }: {
   loadStagingExample?: boolean;
 }) {
+  const [stagingSide, setStagingSide] = useState<"left" | "right" | null>(
+    loadStagingExample ? "left" : null,
+  );
   const [left, setLeft] = useState(loadStagingExample ? STAGING : "");
 
   // JSON sent from another tool ("Compare with another JSON"); memory only.
@@ -138,30 +141,11 @@ export function JsonDiff({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <TextArea
-          id="diff-left"
-          label="Original JSON"
-          value={left}
-          onChange={setLeft}
-          rows={12}
-          invalid={state?.ok === false && state.leftError !== null}
-          placeholder="Paste the original JSON"
-        />
-        <TextArea
-          id="diff-right"
-          label="Changed JSON"
-          value={right}
-          onChange={setRight}
-          rows={12}
-          invalid={state?.ok === false && state.rightError !== null}
-          placeholder="Paste the changed JSON"
-        />
-      </div>
       <div className="flex flex-wrap gap-2">
         <Button
           variant="ghost"
           onClick={() => {
+            setStagingSide(null);
             setLeft(EXAMPLE_LEFT);
             setRight(EXAMPLE_RIGHT);
           }}
@@ -171,6 +155,7 @@ export function JsonDiff({
         <Button
           variant="ghost"
           onClick={() => {
+            setStagingSide("left");
             setLeft(STAGING);
             setRight(PRODUCTION);
             setArrayMode("key");
@@ -184,6 +169,9 @@ export function JsonDiff({
         <Button
           variant="ghost"
           onClick={() => {
+            if (stagingSide !== null) {
+              setStagingSide(stagingSide === "left" ? "right" : "left");
+            }
             setLeft(right);
             setRight(left);
           }}
@@ -194,6 +182,7 @@ export function JsonDiff({
         <Button
           variant="ghost"
           onClick={() => {
+            setStagingSide(null);
             setLeft("");
             setRight("");
             setFilter("all");
@@ -202,8 +191,49 @@ export function JsonDiff({
         >
           Clear
         </Button>
+        {state?.ok && (
+          <a
+            href="#json-diff-results"
+            className="self-center rounded px-3 py-2 text-sm font-medium text-accent underline"
+          >
+            {state.entries.length > 0
+              ? "Jump to differences"
+              : "Jump to results"}
+          </a>
+        )}
       </div>
-
+      <div className="grid gap-4 lg:grid-cols-2">
+        <TextArea
+          id="diff-left"
+          label={
+            stagingSide
+              ? stagingSide === "left"
+                ? "Staging"
+                : "Production"
+              : "Original JSON"
+          }
+          value={left}
+          onChange={setLeft}
+          rows={12}
+          invalid={state?.ok === false && state.leftError !== null}
+          placeholder="Paste the original JSON"
+        />
+        <TextArea
+          id="diff-right"
+          label={
+            stagingSide
+              ? stagingSide === "right"
+                ? "Staging"
+                : "Production"
+              : "Changed JSON"
+          }
+          value={right}
+          onChange={setRight}
+          rows={12}
+          invalid={state?.ok === false && state.rightError !== null}
+          placeholder="Paste the changed JSON"
+        />
+      </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <Segmented<ArrayMode>
           label="Arrays"
@@ -243,7 +273,12 @@ export function JsonDiff({
         </label>
       </div>
 
-      <div aria-live="polite" className="space-y-3">
+      <div
+        id="json-diff-results"
+        tabIndex={-1}
+        aria-live="polite"
+        className="scroll-mt-24 space-y-3"
+      >
         {state === null && (
           <p className="text-sm text-fg-muted">
             Paste JSON into both boxes to compare them.

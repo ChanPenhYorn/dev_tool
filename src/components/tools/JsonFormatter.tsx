@@ -190,17 +190,33 @@ export function JsonFormatter({
               >
                 Clear
               </Button>
+              {result?.ok === false && (
+                <Button variant="secondary" onClick={runRepair}>
+                  <Wand2 className="h-4 w-4" aria-hidden />
+                  Try to repair
+                </Button>
+              )}
+              {result?.ok && (
+                <a
+                  href="#json-result"
+                  className="self-center rounded px-3 py-2 text-sm font-medium text-accent underline lg:hidden"
+                >
+                  Jump to result
+                </a>
+              )}
             </>
           }
         />
-        <TextArea
-          id="json-output"
-          label="Result"
-          value={output}
-          readOnly
-          placeholder="Formatted JSON appears here."
-          actions={<CopyButton text={output} />}
-        />
+        <div id="json-result" tabIndex={-1} className="min-w-0 scroll-mt-24">
+          <TextArea
+            id="json-output"
+            label="Result"
+            value={output}
+            readOnly
+            placeholder="Formatted JSON appears here."
+            actions={<CopyButton text={output} />}
+          />
+        </div>
       </div>
 
       <div id="json-status" className="space-y-2" aria-live="polite">
@@ -219,16 +235,10 @@ export function JsonFormatter({
               </>
             )}
             : {result.error.message}
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Button variant="secondary" onClick={runRepair}>
-                <Wand2 className="h-4 w-4" aria-hidden />
-                Try to repair
-              </Button>
-              <span className="text-fg-muted">
-                Fixes Dart/Flutter map output, single quotes, unquoted keys,
-                trailing commas and comments. Runs on your device.
-              </span>
-            </div>
+            <p className="mt-2 text-fg-muted">
+              Repair handles Dart/Flutter map output, single quotes, unquoted
+              keys, trailing commas and comments. It runs on your device.
+            </p>
           </Alert>
         )}
         {repair?.state === "failed" && (

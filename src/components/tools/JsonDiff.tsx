@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import {
   useEffect,
   useMemo,
@@ -37,6 +38,26 @@ const EXAMPLE_RIGHT = `{
   "manager": null
 }`;
 
+const STAGING = `{
+  "requestId": "staging-001",
+  "updatedAt": "2026-11-09T02:00:00Z",
+  "data": [
+    { "id": 1, "name": "Desk lamp", "price": 24.5, "stock": 3 },
+    { "id": 2, "name": "USB-C cable", "price": 5, "stock": 0 }
+  ]
+}`;
+
+const PRODUCTION = `{
+  "requestId": "production-021",
+  "updatedAt": "2026-11-09T02:01:00Z",
+  "data": [
+    { "id": 2, "name": "USB-C cable", "price": 5.0, "stock": 0 },
+    { "id": 1, "name": "Desk lamp", "price": 24.5, "stock": 4 }
+  ]
+}`;
+
+const VOLATILE_KEYS = "requestId, updatedAt";
+
 /** Rendering cap so huge diffs stay responsive; "Copy report" includes all. */
 const MAX_ROWS = 1000;
 
@@ -54,20 +75,39 @@ const KIND_STYLE: Record<DiffKind, string> = {
   "type-changed": "bg-accent-soft text-accent",
 };
 
-export function JsonDiff() {
-  const [left, setLeft] = useState("");
+export function JsonDiffWithExample() {
+  const loadStagingExample =
+    useSearchParams().get("example") === "staging-production";
+  return (
+    <JsonDiff
+      key={String(loadStagingExample)}
+      loadStagingExample={loadStagingExample}
+    />
+  );
+}
+
+export function JsonDiff({
+  loadStagingExample = false,
+}: {
+  loadStagingExample?: boolean;
+}) {
+  const [left, setLeft] = useState(loadStagingExample ? STAGING : "");
 
   // JSON sent from another tool ("Compare with another JSON"); memory only.
   useEffect(() => {
     const text = takeHandoff("json-diff");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- handed over during client navigation
-    if (text !== null) setLeft(text);
-  }, []);
-  const [right, setRight] = useState("");
+    if (!loadStagingExample && text !== null) setLeft(text);
+  }, [loadStagingExample]);
+  const [right, setRight] = useState(loadStagingExample ? PRODUCTION : "");
   const [filter, setFilter] = useState<DiffKind | "all">("all");
-  const [arrayMode, setArrayMode] = useState<ArrayMode>("index");
+  const [arrayMode, setArrayMode] = useState<ArrayMode>(
+    loadStagingExample ? "key" : "index",
+  );
   const [arrayKey, setArrayKey] = useState("id");
-  const [ignoreKeys, setIgnoreKeys] = useState("");
+  const [ignoreKeys, setIgnoreKeys] = useState(
+    loadStagingExample ? VOLATILE_KEYS : "",
+  );
 
   const state = useMemo(() => {
     if (left.trim() === "" || right.trim() === "") return null;
@@ -127,6 +167,19 @@ export function JsonDiff() {
           }}
         >
           Load example
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setLeft(STAGING);
+            setRight(PRODUCTION);
+            setArrayMode("key");
+            setArrayKey("id");
+            setIgnoreKeys(VOLATILE_KEYS);
+            setFilter("all");
+          }}
+        >
+          Load staging vs. production example
         </Button>
         <Button
           variant="ghost"

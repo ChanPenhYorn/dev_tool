@@ -328,7 +328,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "A repeatable response diff: strip volatile fields with jq, compare JSON by path, and separate real API changes from timestamps and array order.",
     published: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-11-09",
     relatedTools: ["json-diff", "json-formatter", "jwt-decoder"],
   },
   {

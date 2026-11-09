@@ -94,6 +94,16 @@ jq -S 'walk(if type == "object" then del(.requestId, .updatedAt) else . end)' \\
 
       <h2>4. Compare by path with the JSON Diff tool</h2>
       <p>
+        <Link href="/tools/json-diff/?example=staging-production">
+          Try the staging and production responses in JSON Diff
+        </Link>
+        . The example matches array items by <code>id</code> and ignores{" "}
+        <code>requestId</code> and <code>updatedAt</code>. The only reported
+        change is the desk lamp&apos;s stock, from <code>3</code> to{" "}
+        <code>4</code>. Clear <strong>Ignore keys</strong> to see the request
+        fields reappear.
+      </p>
+      <p>
         Paste the normalized responses into the{" "}
         <Link href="/tools/json-diff/">JSON Diff tool</Link>, then:
       </p>

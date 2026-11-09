@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { JsonDiff } from "@/components/tools/JsonDiff";
+import { Suspense } from "react";
+import { JsonDiffWithExample } from "@/components/tools/JsonDiff";
 import { ToolPage } from "@/components/ToolPage";
 import { toolMetadata } from "@/lib/metadata";
 import { getTool } from "@/lib/site";
@@ -206,7 +207,9 @@ diff <(jq --sort-keys . a.json) <(jq --sort-keys . b.json)`}</code>
         </>
       }
     >
-      <JsonDiff />
+      <Suspense fallback={<p role="status">Loading JSON Diff…</p>}>
+        <JsonDiffWithExample />
+      </Suspense>
     </ToolPage>
   );
 }

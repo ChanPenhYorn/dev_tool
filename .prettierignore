@@ -3,3 +3,6 @@ out
 node_modules
 package-lock.json
 docs
+# Site verification files must stay byte-for-byte as issued.
+public/naver*.html
+public/google*.html

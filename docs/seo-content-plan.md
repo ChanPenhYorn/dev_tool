@@ -16,7 +16,7 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 | Base64 Encoder | `/tools/base64-encoder/` | base64 encode, base64url, base64 to text | [Base64 vs Base64URL](/guides/base64-vs-base64url/) | Guide and FAQ added 2026-11-04 |
 | Flutter Color | `/tools/flutter-color/` | hex to flutter color, flutter color opacity | [Flutter Color from hex](/guides/flutter-color-from-hex/) | FAQ added 2026-11-04 |
 | SVG to Flutter | `/tools/svg-to-flutter/` | svg to flutter, svg to custompainter | [CustomPainter vs flutter_svg](/guides/svg-to-flutter-custompainter-vs-flutter-svg/) | FAQ and guide added 2026-11-04 |
-| Flutter BoxShadow | `/tools/flutter-box-shadow/` | flutter box shadow, css box shadow to flutter | None yet | FAQ added 2026-11-04; next: CSS vs Flutter shadows |
+| Flutter BoxShadow | `/tools/flutter-box-shadow/` | flutter box shadow, css box shadow to flutter | [CSS box-shadow to Flutter](/guides/css-box-shadow-to-flutter/) | FAQ added 2026-11-04; guide published 2026-11-10 |
 | JSON to Dart | `/tools/json-to-dart/` | json to dart, flutter json model, json_serializable, freezed | [Null safety](/guides/json-to-dart-null-safety/), [JSON serialization](/guides/flutter-json-serialization/) | FAQ and cross-links added 2026-11-04 |
 | JSON to JSON Schema | `/tools/json-to-json-schema/` | json schema generator, json to schema, draft 2020-12 | [Validate with Ajv](/guides/validate-json-schema-ajv/) | FAQ added 2026-11-04 |
 | Regex Tester | `/tools/regex-tester/` | regex tester, javascript regex, capture groups | `/guides/javascript-regex-flags/` | Guide published 2026-11-05 |

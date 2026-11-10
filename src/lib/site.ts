@@ -490,6 +490,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["svg-to-flutter", "flutter-color", "flutter-box-shadow"],
   },
   {
+    slug: "css-box-shadow-to-flutter",
+    title: "CSS box-shadow to Flutter BoxShadow",
+    description:
+      "Convert CSS box-shadow to Flutter BoxShadow: the blur formula, layered and inset shadows, why ClipRRect hides a shadow, and Material elevation. Tested on Flutter 3.47.9.",
+    published: "2026-11-10",
+    updated: "2026-11-10",
+    relatedTools: ["flutter-box-shadow", "flutter-color"],
+  },
+  {
     slug: "validate-json-schema-ajv",
     title: "Validate JSON with JSON Schema in JavaScript (Ajv)",
     description:

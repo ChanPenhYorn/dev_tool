@@ -90,6 +90,14 @@ export default function Page() {
             </li>
           </ul>
           <p>
+            For worked conversions, layered and inset shadows, and why a{" "}
+            <code>ClipRRect</code> can hide a shadow, read{" "}
+            <Link href="/guides/css-box-shadow-to-flutter/">
+              CSS box-shadow to Flutter BoxShadow
+            </Link>
+            .
+          </p>
+          <p>
             For single colours, the{" "}
             <Link href="/tools/flutter-color/">Flutter Color converter</Link>{" "}
             explains the <code>Color(0xAARRGGBB)</code> format used in the

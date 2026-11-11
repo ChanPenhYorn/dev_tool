@@ -159,6 +159,15 @@ export default function Page() {
         <Link href="/tools/json-formatter/">JSON formatter</Link> shows at once
         whether it is HTML, empty or JSON.
       </p>
+      <p>
+        If the message mentions <code>[object Object]</code> or{" "}
+        <code>Unexpected token o in JSON at position 1</code>, the input was not
+        text at all but an object that was already parsed. See{" "}
+        <Link href="/guides/json-parse-object-object-not-valid-json/">
+          &quot;[object Object]&quot; is not valid JSON
+        </Link>
+        .
+      </p>
 
       <h2>Exact JSON.parse errors and fixes</h2>
       <p>

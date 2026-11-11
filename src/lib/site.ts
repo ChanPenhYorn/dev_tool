@@ -490,6 +490,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["svg-to-flutter", "flutter-color", "flutter-box-shadow"],
   },
   {
+    slug: "json-parse-object-object-not-valid-json",
+    title: '"[object Object]" is not valid JSON: Fix "Unexpected token o"',
+    description:
+      'Why JSON.parse throws "[object Object]" is not valid JSON or "Unexpected token o in JSON at position 1", and the fix for fetch, axios, Express and localStorage. Tested in Chrome, Node and Safari\'s engine.',
+    published: "2026-11-11",
+    updated: "2026-11-11",
+    relatedTools: ["json-formatter"],
+  },
+  {
     slug: "css-box-shadow-to-flutter",
     title: "CSS box-shadow to Flutter BoxShadow",
     description:

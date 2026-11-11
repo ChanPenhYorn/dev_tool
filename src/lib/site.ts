@@ -208,9 +208,9 @@ export const TOOLS: ToolMeta[] = [
   {
     slug: "regex-tester",
     name: "Regex Tester",
-    title: "Regex Tester – Test JavaScript Regex Online",
+    title: "Regex Tester & Checker – Test JavaScript Regex Online",
     description:
-      "Test JavaScript regular expressions with live match highlighting, capture groups, flags and a replace preview. Runs in your browser; nothing is uploaded.",
+      "Free JavaScript regex checker: test regular expressions with live match highlighting, capture groups, flags and a replace preview. Nothing is uploaded.",
     summary:
       "Test a JavaScript regex with highlighted matches, groups and replace.",
     category: "Text",

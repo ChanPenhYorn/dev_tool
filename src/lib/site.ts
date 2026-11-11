@@ -490,6 +490,15 @@ export const GUIDES: GuideMeta[] = [
     relatedTools: ["svg-to-flutter", "flutter-color", "flutter-box-shadow"],
   },
   {
+    slug: "jsonwebtoken-errors",
+    title: "jsonwebtoken Errors: jwt malformed, invalid signature, jwt expired",
+    description:
+      "Every jsonwebtoken verify and sign error with its real cause: jwt malformed, invalid token, invalid signature, invalid algorithm, jwt expired and more, plus the jose equivalents.",
+    published: "2026-11-11",
+    updated: "2026-11-11",
+    relatedTools: ["jwt-decoder", "timestamp-converter", "base64-encoder"],
+  },
+  {
     slug: "json-parse-object-object-not-valid-json",
     title: '"[object Object]" is not valid JSON: Fix "Unexpected token o"',
     description:
@@ -509,9 +518,9 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "validate-json-schema-ajv",
-    title: "Validate JSON with JSON Schema in JavaScript (Ajv)",
+    title: "Ajv: Validate JSON Schema in JavaScript (npm, Formats, Errors)",
     description:
-      "Validate JSON in Node.js with Ajv: draft 2020-12 vs draft-07, reading validate.errors, allErrors, strict mode and union types, ajv-formats and CSP limits.",
+      "Validate JSON with the Ajv npm package: install, compile a schema, read validate.errors, add ajv-formats, and choose draft 2020-12 or draft-07. Tested on Node.js 24.",
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["json-to-json-schema", "json-formatter"],

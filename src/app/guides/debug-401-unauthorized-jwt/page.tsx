@@ -144,7 +144,9 @@ jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</cod
       <h2>Step 3: the token arrived but failed verification</h2>
       <p>
         Once a well-formed token reaches the verifier, the error message names
-        the failed check. The verifier in these examples uses:
+        the failed check (every jsonwebtoken message is listed in{" "}
+        <Link href="/guides/jsonwebtoken-errors/">jsonwebtoken errors</Link>).
+        The verifier in these examples uses:
       </p>
       <pre>
         <code>{`jwt.verify(token, secret, {

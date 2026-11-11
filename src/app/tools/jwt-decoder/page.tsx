@@ -55,6 +55,9 @@ export default function Page() {
             <Link href="/guides/jwt-expiration-exp-iat-nbf/">
               JWT expiration
             </Link>
+            . If a server rejects the token with a message such as{" "}
+            <code>jwt malformed</code> or <code>invalid signature</code>, see{" "}
+            <Link href="/guides/jsonwebtoken-errors/">jsonwebtoken errors</Link>
             .
           </p>
 

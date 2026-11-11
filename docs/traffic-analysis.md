@@ -184,6 +184,20 @@ Two code changes shipped with this note:
 
 Owner action: in Search Console → Pages → the affected rows, record the URL and Google-selected canonical. If the selected canonical is `tool.yornchanpenh.com` or a dev.to/Hashnode copy, keep the 301s and canonical links, request indexing for the `devpenh.com` URL, and recheck in 2–4 weeks. Do not change the self-canonical tags.
 
+### 2026-11-11 first-week review
+
+The scheduled cloud routine (`trig_01V6WYXYLeYZJtS35gwWKJvf`) ran at 09:00 but failed in 3 seconds: "Authentication failed while accessing the repository", because the cloud agent cannot read the private GitLab repository. The review was done in a local session instead.
+
+- **Public health:** 45/45 sitemap URLs return 200; `/llms.txt` 200; old hosts and `www` return 301 to the same path on devpenh.com; homepage and JSON formatter canonicals point to themselves with no noindex. robots.txt now lists the content signal under `*` and under ten named AI crawlers (commit `73b02aa`, another session); all allow everything.
+- **Search Console, devpenh.com property, last 7 days (data to about 9 Nov):** 10 clicks, 348 impressions, CTR 2.9%, average position 26.2. Google now reports devpenh.com URLs directly, so the move from tool.yornchanpenh.com is taking effect.
+  - Pages: `/tools/` 6 clicks / 41 impressions / position 3.9; `/guides/flutter-json-type-errors/` 1 / 80 / 6.9 (first click; its title was shortened on 2026-11-05); `/guides/common-json-errors/` 1 / 59 / 32.6; `/tools/json-formatter/` 1 / 17 / 6.9; `/guides/` 1 / 10 / 2.7; `/guides/url-encoding-explained/` 0 / 32 / 53.0; `/guides/validate-json-schema-ajv/` 0 / 26 / 37.5; `/tools/json-to-json-schema/` 0 / 17 / 16.8; `/tools/regex-tester/` 0 / 15 / 10.2; `/guides/flutter-color-from-hex/` 0 / 14 / 7.6; `/guides/print-dart-map-as-json/` 0 / 7 / 6.4 (published 2026-11-05); `/guides/debug-401-unauthorized-jwt/` 0 / 7 / 13.4.
+  - Queries: "type string is not a subtype of type map string dynamic" 8 impressions at 6.2; "url encoding" 3 at 56.3; "ajv npm" 3 at 78; "json compare" 3 at 78.3; "url parameter encoding" 2 at 22.5; "json parse unexpected token o" 2 at 92.5; "401 http" 1 at 5.0; "json parse error unexpected character" 1 at 6.0; "js deep compare objects" 1 at 7.0; "json.parse: unexpected character at line 2 column 1 of the json data" 1 at 10.0.
+- **Web Analytics** (beacon, bots excluded, owner excluded since 2026-11-05, last 7 days): 102 visits. Countries: Cambodia 31, United States 26, Poland 10, France 7, Canada 5, Australia 4, United Kingdom 3, Germany 2, Netherlands 2, India 2 (18 in total). Referrers: direct 84, google.com 12, bing.com 6. Paths: `/` 63, `/tools/json-formatter/` 10, `/guides/debug-401-unauthorized-jwt/` 9, `/about/` 3, `/guides/flutter-json-type-errors/` 3. Desktop 82, mobile 20.
+- **Cloudflare AI Crawl Control** (last 7 days): 1.51k AI-crawler requests (+379% on the previous period), 1.42k with HTTP 200, 46 unsuccessful. Allowed by company: Google 620, Apple 252, Microsoft 216 (was 123 on 6 Nov), Anthropic 124, OpenAI 107, Amazon 70, Baidu 47, Perplexity 20, Meta 5. Most crawled path: `/sitemap.xml` (82).
+- **Bing Webmaster AI Performance** (Copilot and partners): **13 citations** (baseline 0 on 2026-11-06).
+
+Next: check whether the shortened titles lift clicks for the type-errors guide (position ~7) and the JSON errors guide; review again around 2026-11-20 with two weeks of devpenh.com data.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

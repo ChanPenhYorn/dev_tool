@@ -15,6 +15,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
+      <h2>What is URL encoding?</h2>
       <p>
         URL encoding (percent-encoding) is how arbitrary text is made safe to
         put in a URL. It looks trivial — <code>%20</code> for a space — but
@@ -53,6 +54,303 @@ export default function Page() {
         Letters, digits and <code>- . _ ~</code> never need encoding. Hex digits
         are case-insensitive: <code>%2F</code> and <code>%2f</code> mean the
         same byte (curl, for example, writes lowercase).
+      </p>
+
+      <h3>Which characters get encoded</h3>
+      <p>
+        The three most common encoders agree on letters, digits and{" "}
+        <code>- . _</code>, but not on everything else:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Character</th>
+            <th>
+              JavaScript <code>encodeURIComponent</code>
+            </th>
+            <th>
+              <code>URLSearchParams</code> (form)
+            </th>
+            <th>
+              Python <code>quote(s, safe=&quot;&quot;)</code>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>a space</td>
+            <td>
+              <code>%20</code>
+            </td>
+            <td>
+              <code>+</code>
+            </td>
+            <td>
+              <code>%20</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>-</code>
+            </td>
+            <td>
+              <code>-</code>
+            </td>
+            <td>
+              <code>-</code>
+            </td>
+            <td>
+              <code>-</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>_</code>
+            </td>
+            <td>
+              <code>_</code>
+            </td>
+            <td>
+              <code>_</code>
+            </td>
+            <td>
+              <code>_</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>.</code>
+            </td>
+            <td>
+              <code>.</code>
+            </td>
+            <td>
+              <code>.</code>
+            </td>
+            <td>
+              <code>.</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>~</code>
+            </td>
+            <td>
+              <code>~</code>
+            </td>
+            <td>
+              <code>%7E</code>
+            </td>
+            <td>
+              <code>~</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>!</code>
+            </td>
+            <td>
+              <code>!</code>
+            </td>
+            <td>
+              <code>%21</code>
+            </td>
+            <td>
+              <code>%21</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>*</code>
+            </td>
+            <td>
+              <code>*</code>
+            </td>
+            <td>
+              <code>*</code>
+            </td>
+            <td>
+              <code>%2A</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&apos;</code>
+            </td>
+            <td>
+              <code>&apos;</code>
+            </td>
+            <td>
+              <code>%27</code>
+            </td>
+            <td>
+              <code>%27</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>( )</code>
+            </td>
+            <td>
+              <code>( )</code>
+            </td>
+            <td>
+              <code>%28 %29</code>
+            </td>
+            <td>
+              <code>%28 %29</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&amp;</code>
+            </td>
+            <td>
+              <code>%26</code>
+            </td>
+            <td>
+              <code>%26</code>
+            </td>
+            <td>
+              <code>%26</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>=</code>
+            </td>
+            <td>
+              <code>%3D</code>
+            </td>
+            <td>
+              <code>%3D</code>
+            </td>
+            <td>
+              <code>%3D</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>?</code>
+            </td>
+            <td>
+              <code>%3F</code>
+            </td>
+            <td>
+              <code>%3F</code>
+            </td>
+            <td>
+              <code>%3F</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/</code>
+            </td>
+            <td>
+              <code>%2F</code>
+            </td>
+            <td>
+              <code>%2F</code>
+            </td>
+            <td>
+              <code>%2F</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>#</code>
+            </td>
+            <td>
+              <code>%23</code>
+            </td>
+            <td>
+              <code>%23</code>
+            </td>
+            <td>
+              <code>%23</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>+</code>
+            </td>
+            <td>
+              <code>%2B</code>
+            </td>
+            <td>
+              <code>%2B</code>
+            </td>
+            <td>
+              <code>%2B</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>%</code>
+            </td>
+            <td>
+              <code>%25</code>
+            </td>
+            <td>
+              <code>%25</code>
+            </td>
+            <td>
+              <code>%25</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>:</code>
+            </td>
+            <td>
+              <code>%3A</code>
+            </td>
+            <td>
+              <code>%3A</code>
+            </td>
+            <td>
+              <code>%3A</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>@</code>
+            </td>
+            <td>
+              <code>%40</code>
+            </td>
+            <td>
+              <code>%40</code>
+            </td>
+            <td>
+              <code>%40</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>é</code>
+            </td>
+            <td>
+              <code>%C3%A9</code>
+            </td>
+            <td>
+              <code>%C3%A9</code>
+            </td>
+            <td>
+              <code>%C3%A9</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Output from Node.js 24.21.0 and Python 3.9.6. The dash, underscore and
+        dot are never encoded by any of them, so a URL-encoded dash is just{" "}
+        <code>-</code>. <code>encodeURIComponent</code> leaves{" "}
+        <code>! * &apos; ( )</code> alone, and <code>URLSearchParams</code>{" "}
+        writes a space as <code>+</code> and even encodes <code>~</code>. All of
+        these are valid; a server that decodes correctly gets the same text
+        back.
       </p>
 
       <h2>encodeURIComponent vs encodeURI</h2>
@@ -117,7 +415,7 @@ new URLSearchParams("q=a%2Bb").get("q");       // "a+b"`}</code>
         something put a raw <code>+</code> in the query string.
       </p>
 
-      <h2>Building URLs safely</h2>
+      <h2>Encoding query parameters safely</h2>
       <p>
         Never concatenate raw values into a URL. This looks fine but silently
         loses data:

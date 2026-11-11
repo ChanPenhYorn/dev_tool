@@ -351,11 +351,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "url-encoding-explained",
-    title: "URL Encoding Explained with Practical Examples",
+    title: "URL Encoding: Query Parameters and Special Characters",
     description:
-      "How percent-encoding works, encodeURIComponent vs encodeURI, + vs %20 and double encoding, with tested JavaScript, Python and curl examples.",
+      "What URL encoding is, which characters get encoded (with a table), how to encode query parameters, encodeURIComponent vs encodeURI, + vs %20 and double encoding.",
     published: "2026-10-23",
-    updated: "2026-10-23",
+    updated: "2026-11-11",
     relatedTools: ["url-encoder"],
   },
   {

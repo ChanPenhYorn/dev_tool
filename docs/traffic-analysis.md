@@ -146,12 +146,7 @@ Actions from this export:
 
 The owner requested indexing (Search Console → URL Inspection → Request indexing) for every sitemap URL except the ones below. Bing has all 42 sitemap URLs.
 
-Pending (request these; both pages were updated on 2026-11-06 and already sent to Bing):
-
-```
-https://devpenh.com/guides/common-json-errors/
-https://devpenh.com/guides/unix-timestamps-explained/
-```
+Pending: none. On 2026-11-11 indexing was requested for `/guides/common-json-errors/`, `/guides/unix-timestamps-explained/` (both updated 2026-11-06) and `/guides/url-encoding-explained/` (updated 2026-11-11).
 
 Done earlier: the owner requested `/guides/how-to-monitor-an-api-endpoint/` on 2026-11-06 (it had shown "Duplicate, Google chose different canonical than user", the mid-move state). `/guides/how-to-debug-api-responses/` was already indexed.
 

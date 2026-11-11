@@ -16,6 +16,7 @@ Drafts for the owner to post by hand. Written 2026-10-28.
 | 4. Stack Overflow answer: "String is not a subtype of Map<String, dynamic>" | Drafted 2026-11-04. **Do not post as written:** Stack Overflow bans AI-generated answers. Use it only as notes for an answer the owner writes personally. |
 | 5. dev.to short post: JSON to Dart with null safety (canonical to devpenh.com) | Published 2026-11-04 at the owner's request from the owner's account: https://dev.to/chanpenh/your-dart-model-is-right-for-one-json-response-and-wrong-for-the-next-1gcg . dev.to AI disclosure set to "Fully Autonomous" (written by AI, not edited by the owner), canonical URL confirmed on the live page. |
 | 7. dev.to short post: 401 Unauthorized with a JWT (canonical to devpenh.com) | Published 2026-11-05 at the owner's request from the owner's account: https://dev.to/chanpenh/401-unauthorized-with-a-valid-jwt-five-causes-i-check-first-1272 . Tags javascript, node, webdev, security. AI disclosure "Fully Autonomous"; canonical URL confirmed on the live page. |
+| 9. dev.to short post: CSS box-shadow to Flutter (canonical to devpenh.com) | Saved 2026-11-11 as an unpublished draft in the owner's dev.to account (tags flutter, dart, css, mobile; AI disclosure "Fully Autonomous"; canonical URL set and shown as "Originally published at devpenh.com"). Claude's publish click was blocked by the permission check; the owner publishes it from the dev.to dashboard. |
 | 6. Short share message (Discord, Telegram, Facebook groups) | Drafted 2026-11-04, not posted |
 
 Every Dart snippet and error message below was run on Dart 3.13.5 (Dart VM, `dart run`) on 2026-10-28. The `Order` / `Item` model is the actual output of `generateDart` in `src/lib/tools/jsonToDart.ts` (plain style) for the sample JSON shown; it passed `dart analyze` with no issues and a decode and encode round trip.
@@ -524,6 +525,88 @@ The full checklist, with a tested Express middleware that returns a useful `WWW-
 Disclosure: I run that site. Its JWT decoder (https://devpenh.com/tools/jwt-decoder/) decodes tokens in the browser, so you can inspect a real token from a failing request without sending it anywhere.
 
 *This post was written with AI assistance; the code and error messages were run and checked before publishing.*
+
+## 9. dev.to short post: CSS box-shadow to Flutter (canonical to devpenh.com)
+
+Drafted 2026-11-11. A short version of https://devpenh.com/guides/css-box-shadow-to-flutter/, not a copy, with `canonical_url` pointing to the guide. Values and snippets are from the guide, where they were run on Flutter 3.47.9 / Dart 3.13.7 with `flutter test` (including pixel reads) and `flutter analyze`.
+
+```
+---
+title: Your Flutter shadow doesn't match the CSS. Here's the blur formula (and why ClipRRect hides it)
+published: false
+tags: flutter, dart, css, mobile
+canonical_url: https://devpenh.com/guides/css-box-shadow-to-flutter/
+---
+```
+
+A design says `box-shadow: 0 4px 12px rgba(0,0,0,0.1)`. You write `BoxShadow(offset: Offset(0, 4), blurRadius: 12)` and the Flutter shadow comes out wider and softer than the mockup. The numbers look identical, but the blur is measured differently.
+
+**The blur formula**
+
+Both blur with a Gaussian, but they turn your number into its standard deviation (sigma) differently:
+
+```
+CSS:     sigma = blur / 2
+Flutter: sigma = blurRadius * 0.57735 + 0.5
+```
+
+So `blurRadius: 12` is sigma 7.43, while CSS `12px` is sigma 6. To match CSS:
+
+```
+blurRadius = (cssBlur / 2 - 0.5) / 0.57735
+```
+
+| CSS blur | Flutter blurRadius |
+|---|---|
+| 4px | 2.6 |
+| 12px | 9.53 |
+| 24px | 19.92 |
+
+You can check any value with `BoxShadow(blurRadius: 9.53).blurSigma` (about 6.0).
+
+**The full card**
+
+```dart
+const cardDecoration = BoxDecoration(
+  color: Colors.white,
+  borderRadius: BorderRadius.all(Radius.circular(12)),
+  boxShadow: [
+    BoxShadow(
+      color: Color(0x1A000000), // rgba(0,0,0,0.1)
+      offset: Offset(0, 4),
+      blurRadius: 9.53,
+    ),
+  ],
+);
+```
+
+Alpha comes first in `Color(0xAARRGGBB)`: 0.1 × 255 rounds to 26, which is `0x1A`. `Colors.black.withValues(alpha: 0.1)` gives the same colour.
+
+**Why the shadow vanishes**
+
+The shadow is painted outside the box. Wrap the decorated container in a `ClipRRect` (to round an image, say) and the shadow is clipped away with everything else. Move the clip inside:
+
+```dart
+Container(
+  decoration: cardDecoration,
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: Image.asset('assets/photo.jpg', fit: BoxFit.cover),
+  ),
+)
+```
+
+I checked this by reading pixels in a widget test: 5px below the card, the outer `ClipRRect` gave pure white; the inner one kept the shadow.
+
+**Testing shadows: one trap**
+
+`flutter_test` sets `debugDisableShadows = true`, which paints every shadow solid with no blur. My first pixel test "proved" the blur was missing. Set it to `false` before pumping, and back to `true` before the test ends, or the test fails with "The value of a painting debug variable was changed by the test."
+
+The full guide also covers layered shadows, an inset-shadow `CustomPainter`, text shadows and when to use `Material(elevation:)` instead: https://devpenh.com/guides/css-box-shadow-to-flutter/
+
+Disclosure: I run that site. Its BoxShadow generator (https://devpenh.com/tools/flutter-box-shadow/) converts a pasted CSS `box-shadow` and previews it the way Flutter paints it, in the browser.
+
+*This post was written with AI assistance; the code and values were run and checked before publishing.*
 
 ## 8. Link-building drafts (2026-11-05)
 

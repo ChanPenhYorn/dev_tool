@@ -91,6 +91,8 @@ Owner actions, each needing an account:
 
 Recheck in 2–4 weeks: `site:devpenh.com` count, the Pages report, and the `devpenh` query in `google.com.kh`. Keep the old domain and its 301s indefinitely.
 
+Check on 2026-11-13 (owner's search, page 1 only, result count not shown): `site:devpenh.com` lists the homepage, `/guides/`, `/tools/`, `/privacy/`, `/support/`, `/terms/`, `/about/` and `/contact/`, plus the separate subdomain projects `wheelbloom.devpenh.com` and `reviewivy.devpenh.com`. The new domain is indexed. No individual tool or guide page appeared on page 1, so whether those are indexed is **[unconfirmed]**. Check them in Search Console's URL Inspection, or search `site:devpenh.com/tools/` and `site:devpenh.com/guides/`.
+
 ## Measurement
 
 After 4 weeks, export Search Console queries for `/tools/*` and `/guides/*`. Expand pages with impressions at positions 8–30; revise pages whose title does not match the query. Do not create a new page for every phrasing.

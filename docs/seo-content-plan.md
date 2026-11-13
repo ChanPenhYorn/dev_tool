@@ -89,7 +89,7 @@ Owner actions, each needing an account:
 - Medium, LinkedIn and Facebook: point the profile/website field at `https://devpenh.com/`.
 - Search Console → do **not** use Change of Address on the `yornchanpenh.com` domain property, because the portfolio still lives there. If a URL-prefix property exists for `tool.yornchanpenh.com` only, that property can use it.
 
-Recheck in 2–4 weeks: `site:devpenh.com` count, the Pages report, and the `devpenh` query in `google.com.kh`. Keep the old domain and its 301s indefinitely.
+Recheck in 2–4 weeks: `site:devpenh.com` count, the Pages report, and the `devpenh` query in `google.com.kh`. On 2026-11-13 the owner had the `tool.yornchanpenh.com` redirect rule and DNS record deleted. Old-domain URLs now fail instead of redirecting, so their history no longer passes to devpenh.com. Google will drop them from its index over the coming weeks.
 
 Check on 2026-11-13 (owner's search, page 1 only, result count not shown): `site:devpenh.com` lists the homepage, `/guides/`, `/tools/`, `/privacy/`, `/support/`, `/terms/`, `/about/` and `/contact/`, plus the separate subdomain projects `wheelbloom.devpenh.com` and `reviewivy.devpenh.com`. The new domain is indexed. No individual tool or guide page appeared on page 1, so whether those are indexed is **[unconfirmed]**. Check them in Search Console's URL Inspection, or search `site:devpenh.com/tools/` and `site:devpenh.com/guides/`.
 

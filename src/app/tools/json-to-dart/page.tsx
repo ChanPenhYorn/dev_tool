@@ -28,7 +28,7 @@ export default function Page() {
       docs={
         <>
           <h2>How types are chosen</h2>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>JSON value</th>
@@ -141,7 +141,7 @@ export default function Page() {
 
           <h2>Using the generated code</h2>
           <p>With the plain Dart style, no packages are needed:</p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`import 'dart:convert';
 
 final user = User.fromJson(jsonDecode(body) as Map<String, dynamic>);
@@ -153,7 +153,7 @@ final back = jsonEncode(user.toJson());`}</code>
             after the <code>part</code> line (for example <code>user.dart</code>
             ), add the packages and run the generator:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`dart pub add json_annotation dev:json_serializable dev:build_runner
 dart run build_runner build`}</code>
           </pre>
@@ -169,7 +169,7 @@ dart run build_runner build`}</code>
             <code>abstract class … with _$Name</code> syntax that freezed 3 and
             later require. Add these packages and run the same generator:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`dart pub add freezed_annotation json_annotation dev:freezed dev:json_serializable dev:build_runner
 dart run build_runner build`}</code>
           </pre>
@@ -179,7 +179,7 @@ dart run build_runner build`}</code>
             <code>invalid_annotation_target</code>. The freezed documentation
             recommends turning it off in <code>analysis_options.yaml</code>:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`analyzer:
   errors:
     invalid_annotation_target: ignore`}</code>

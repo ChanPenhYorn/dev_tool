@@ -12,7 +12,45 @@
 /support /support/ 301
 /exclude /exclude/ 301
 
-# One segment below each index. Static rules stay above these so they keep
-# their 2,000-rule budget.
-/tools/:slug /tools/:slug/ 301
-/guides/:slug /guides/:slug/ 301
+# One rule per tool and guide. A placeholder rule such as /tools/:slug would
+# also match the files Next.js fetches for client navigation
+# (/tools/__next._tree.txt), redirect them to a .txt/ path and 404.
+# _redirects.test.ts checks that this list matches TOOLS and GUIDES.
+/tools/json-formatter /tools/json-formatter/ 301
+/tools/json-diff /tools/json-diff/ 301
+/tools/json-to-dart /tools/json-to-dart/ 301
+/tools/json-to-json-schema /tools/json-to-json-schema/ 301
+/tools/flutter-color /tools/flutter-color/ 301
+/tools/svg-to-flutter /tools/svg-to-flutter/ 301
+/tools/flutter-box-shadow /tools/flutter-box-shadow/ 301
+/tools/jwt-decoder /tools/jwt-decoder/ 301
+/tools/regex-tester /tools/regex-tester/ 301
+/tools/url-encoder /tools/url-encoder/ 301
+/tools/base64-encoder /tools/base64-encoder/ 301
+/tools/timestamp-converter /tools/timestamp-converter/ 301
+/guides/how-to-debug-api-responses /guides/how-to-debug-api-responses/ 301
+/guides/compare-json-files /guides/compare-json-files/ 301
+/guides/compare-api-responses-staging-production /guides/compare-api-responses-staging-production/ 301
+/guides/deep-compare-objects-javascript /guides/deep-compare-objects-javascript/ 301
+/guides/javascript-regex-flags /guides/javascript-regex-flags/ 301
+/guides/url-encoding-explained /guides/url-encoding-explained/ 301
+/guides/base64-vs-base64url /guides/base64-vs-base64url/ 301
+/guides/jwt-decoding-vs-verification /guides/jwt-decoding-vs-verification/ 301
+/guides/jwt-expiration-exp-iat-nbf /guides/jwt-expiration-exp-iat-nbf/ 301
+/guides/debug-401-unauthorized-jwt /guides/debug-401-unauthorized-jwt/ 301
+/guides/format-validate-json /guides/format-validate-json/ 301
+/guides/common-json-errors /guides/common-json-errors/ 301
+/guides/how-to-monitor-an-api-endpoint /guides/how-to-monitor-an-api-endpoint/ 301
+/guides/print-dart-map-as-json /guides/print-dart-map-as-json/ 301
+/guides/flutter-json-type-errors /guides/flutter-json-type-errors/ 301
+/guides/flutter-datetime-json /guides/flutter-datetime-json/ 301
+/guides/json-to-dart-null-safety /guides/json-to-dart-null-safety/ 301
+/guides/flutter-json-serialization /guides/flutter-json-serialization/ 301
+/guides/flutter-color-from-hex /guides/flutter-color-from-hex/ 301
+/guides/svg-to-flutter-custompainter-vs-flutter-svg /guides/svg-to-flutter-custompainter-vs-flutter-svg/ 301
+/guides/jsonwebtoken-errors /guides/jsonwebtoken-errors/ 301
+/guides/json-parse-object-object-not-valid-json /guides/json-parse-object-object-not-valid-json/ 301
+/guides/css-box-shadow-to-flutter /guides/css-box-shadow-to-flutter/ 301
+/guides/validate-json-schema-ajv /guides/validate-json-schema-ajv/ 301
+/guides/convert-local-time-to-utc /guides/convert-local-time-to-utc/ 301
+/guides/unix-timestamps-explained /guides/unix-timestamps-explained/ 301

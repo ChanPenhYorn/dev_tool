@@ -37,7 +37,7 @@ export default function Page() {
         <code>curl -i</code>, which prints the status line and headers before
         the body:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -i https://api.example.com/v1/orders/9001 -H "Authorization: Bearer $TOKEN"
 
 HTTP/1.1 401 Unauthorized
@@ -51,7 +51,7 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="The access to
         which is how you catch a missing <code>Authorization</code> header or
         the wrong <code>Content-Type</code>. To print just the summary:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -s -o /dev/null -w "%{http_code} %{content_type} %{time_total}s\\n" https://api.example.com/v1/report
 502 text/html 0.000822s`}</code>
       </pre>
@@ -62,7 +62,7 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="The access to
       </p>
 
       <h2>Step 2: Let the status code narrow the search</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Status</th>
@@ -163,7 +163,7 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="The access to
 
       <h2>Step 3: Confirm the body is the JSON you expect</h2>
       <p>The most common confusing error in API clients is this one:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`SyntaxError: Unexpected token '<', "<html><hea"... is not valid JSON`}</code>
       </pre>
       <p>
@@ -172,7 +172,7 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="The access to
         problem; the status and <code>Content-Type</code> are. Read the body as
         text first when a request fails:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const res = await fetch(url);
 const text = await res.text();
 if (!res.ok) {
@@ -194,7 +194,7 @@ const data = JSON.parse(text);`}</code>
         doesn&apos;t match the database&quot;. On the command line,{" "}
         <code>jq</code> does the same and lets you extract a field:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -s https://api.example.com/v1/cart | jq '.items[0].sku'
 "A1"
 
@@ -217,7 +217,7 @@ jq: parse error: Expected another key-value pair at line 1, column 8`}</code>
         formatting and key order and lists each change with its path. Its
         copyable report looks like this (comments added):
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`~ $.id: 42 -> "42"            # type changed: number became string
 - $.email: "ada@example.com"  # field removed
 ~ $.settings.theme: "dark" -> "light"`}</code>
@@ -317,7 +317,7 @@ jq: parse error: Expected another key-value pair at line 1, column 8`}</code>
         have received a different value from the one you meant to send. Our test
         API echoes the query parameters it received:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -s "https://api.example.com/v1/search?q=red+shoes&tag=a+b"
 {"q":"red shoes","tag":["a b"]}
 
@@ -342,7 +342,7 @@ $ curl -s "https://api.example.com/v1/search?q=caf%25C3%25A9"
         Let the tool encode values for you instead of building query strings by
         hand:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -s -G https://api.example.com/v1/search \\
     --data-urlencode "q=red shoes & socks" --data-urlencode "tag=a+b"
 {"q":"red shoes & socks","tag":["a+b"]}`}</code>

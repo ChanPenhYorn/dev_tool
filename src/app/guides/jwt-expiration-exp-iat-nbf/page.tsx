@@ -33,14 +33,14 @@ export default function Page() {
         The payload is Base64URL, not encrypted. You can inspect it without the
         secret:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const jwt = require("jsonwebtoken");
 
 const payload = jwt.decode(token);
 console.log(payload);`}</code>
       </pre>
       <p>For a token signed a few minutes ago, the payload looks like this:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   sub: "user_123",
   role: "admin",
@@ -57,7 +57,7 @@ console.log(payload);`}</code>
       </p>
 
       <h2>What exp, iat and nbf mean</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Claim</th>
@@ -109,7 +109,7 @@ console.log(payload);`}</code>
         Let the library verify the signature and the time claims together. Catch
         the expiry error separately so you can return a useful response:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const jwt = require("jsonwebtoken");
 
 try {
@@ -132,7 +132,7 @@ try {
       </p>
 
       <h2>Compute the remaining lifetime correctly</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const payload = jwt.decode(token);
 const now = Math.floor(Date.now() / 1000);
 const secondsLeft = payload.exp - now;
@@ -150,7 +150,7 @@ console.log(secondsLeft); // 300 for a five-minute token just issued`}</code>
         opposite direction. A token signed with a not-before time one hour ahead
         fails immediately:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const jwt = require("jsonwebtoken");
 const token = jwt.sign({ sub: "user_123" }, secret, { notBefore: "1h" });
 
@@ -165,7 +165,7 @@ try {
         A small clock difference between servers is normal. Most libraries let
         you allow a few seconds of tolerance:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(token, secret, { clockTolerance: 30 }); // 30 seconds`}</code>
       </pre>
       <p>

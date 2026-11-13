@@ -34,7 +34,7 @@ export default function Page() {
       </p>
 
       <h2>Quick lookup</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>You have</th>
@@ -95,7 +95,7 @@ export default function Page() {
         a hex code from a design tool needs <code>0xFF</code> (fully opaque) in
         front of it:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const orange = Color(0xFFFF5722);      // #FF5722
 const halfOrange = Color(0x80FF5722);  // #FF572280 in CSS`}</code>
       </pre>
@@ -112,7 +112,7 @@ const halfOrange = Color(0x80FF5722);  // #FF572280 in CSS`}</code>
         The missing top byte is zero, which means alpha 0. It compiles and runs,
         but nothing appears on screen:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const missingAlpha = Color(0xFF5722);
 debugPrint('$missingAlpha');
 // Color(alpha: 0.0000, red: 1.0000, green: 0.3412, blue: 0.1333, colorSpace: ColorSpace.sRGB)
@@ -125,7 +125,7 @@ debugPrint('$orange');
         The default Flutter lints catch this in a literal.{" "}
         <code>flutter analyze</code> reports:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`info • Instances of 'Color' should be created using an 8-digit hexadecimal integer (such as '0xFFFFFFFF') • use_full_hex_values_for_flutter_colors`}</code>
       </pre>
       <p>
@@ -143,7 +143,7 @@ debugPrint('$orange');
         <code>null</code> for anything else, so a bad value cannot crash a
         screen:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'dart:ui';
 
 /// Parses "#F52", "#FF5722", "FF5722" or an 8-digit hex colour.
@@ -187,7 +187,7 @@ Color? colorFromHex(String input, {bool alphaFirst = false}) {
         <code>int.parse</code> never sees a bad character. Results, shown as the
         colour&apos;s <code>0xAARRGGBB</code> value:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`colorFromHex('#FF5722');                     // 0xFFFF5722
 colorFromHex('FF5722');                      // 0xFFFF5722
 colorFromHex('  #ff5722 ');                  // 0xFFFF5722
@@ -212,7 +212,7 @@ colorFromHex('');                            // null`}</code>
         <code>FormatException</code> on anything unexpected, including a leading{" "}
         <code>#</code> you forgot to strip:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`int.parse('#FF5722', radix: 16);
 // FormatException: Invalid radix-16 number (at character 1)
 // #FF5722
@@ -233,7 +233,7 @@ int.parse('', radix: 16);
         out <code>radix</code> gives a different message, because the string is
         read as a decimal number:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`int.parse('FF5722');
 // FormatException: Invalid radix-10 number (at character 1)
 // FF5722
@@ -255,14 +255,14 @@ int.tryParse('0xFFFF5722', radix: 16); // null, but not with radix: 16`}</code>
         and Android XML colour resources put it first. Pasting a CSS value into
         a Flutter literal does not fail, it gives a different colour:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// CSS #FF572280 is orange at 50% alpha.
 const wrong = Color(0xFF572280);  // alpha FF, red 57, green 22, blue 80
 // Back in CSS order: #572280, an opaque purple.
 
 const right = Color(0x80FF5722);  // move the last two digits to the front`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Source</th>
@@ -306,7 +306,7 @@ const right = Color(0x80FF5722);  // move the last two digits to the front`}</co
         several old members are deprecated. On Flutter 3.47.9,{" "}
         <code>flutter analyze</code> reports them like this:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • deprecated_member_use
 info • 'value' is deprecated and shouldn't be used. Use component accessors like .r or .g, or toARGB32 for an explicit conversion. Try replacing the use of the deprecated member with the replacement • deprecated_member_use
 info • 'alpha' is deprecated and shouldn't be used. Use (*.a * 255.0).round().clamp(0, 255). Try replacing the use of the deprecated member with the replacement • deprecated_member_use
@@ -317,7 +317,7 @@ info • 'opacity' is deprecated and shouldn't be used. Use .a. Try replacing th
         <code>green</code> and <code>blue</code> are deprecated the same way.
         The replacements, none of which produce a warning:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const orange = Color(0xFFFF5722);
 
 orange.withValues(alpha: 0.5);       // instead of orange.withOpacity(0.5)
@@ -339,7 +339,7 @@ Color.fromRGBO(255, 87, 34, 0.5);    // still current, 0x80FF5722`}</code>
         exact 0.5, while a literal stores 128/255. They are not <code>==</code>,
         even though they draw the same pixels:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`orange.withValues(alpha: 0.5) == const Color(0x80FF5722);  // false
 orange.withAlpha(128) == const Color(0x80FF5722);          // true
 orange.withValues(alpha: 0.5).toARGB32() ==
@@ -360,7 +360,7 @@ orange.withValues(alpha: 0.5).toARGB32() ==
         because <code>toRadixString(16)</code> drops leading zeros and writes
         lower case:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`String _hex2(int v) => v.toRadixString(16).padLeft(2, '0').toUpperCase();
 
 /// "#RRGGBB" for opaque colours, "#RRGGBBAA" otherwise (CSS order).
@@ -376,7 +376,7 @@ String colorToCssHex(Color color) {
 String colorToDartLiteral(Color color) =>
     '0x\${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}';`}</code>
       </pre>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`colorToCssHex(const Color(0xFFFF5722));       // #FF5722
 colorToCssHex(const Color(0x80FF5722));       // #FF572280
 colorToCssHex(colorFromHex('#F52')!);         // #FF5522
@@ -390,7 +390,7 @@ const Color(0xFFFF5722).toARGB32().toRadixString(16);  // ffff5722`}</code>
         <code>fromJson</code> and write them back in the same format in{" "}
         <code>toJson</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class Tag {
   final String name;
   final Color color;

@@ -110,3 +110,34 @@ describe("alg none in any case", () => {
     expect(res.ok && res.jwt.warnings).toHaveLength(1);
   });
 });
+
+describe("payload number warnings", () => {
+  it("warns when a claim value cannot be stored exactly", () => {
+    const r = decodeJwt(
+      make({ alg: "HS256" }, '{"id":12345678901234567890,"exp":1}'),
+    );
+    if (!r.ok) throw new Error(r.error);
+    expect(r.jwt.warnings.join(" ")).toContain("12345678901234567890");
+    expect(r.jwt.warnings.join(" ")).toContain("12345678901234567000");
+  });
+
+  it("warns when exp looks like milliseconds", () => {
+    const r = decodeJwt(make({ alg: "HS256" }, { exp: 1700000000000 }));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.jwt.claims?.exp).toBe(1700000000000);
+    expect(r.jwt.warnings.join(" ")).toMatch(/exp.*milliseconds/);
+  });
+
+  it("calls a too-large NumericDate out of range, not invalid", () => {
+    const r = decodeJwt(make({ alg: "HS256" }, { exp: 1e13 }));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.jwt.claims?.exp).toBeUndefined();
+    expect(r.jwt.warnings.join(" ")).toContain("beyond the dates");
+  });
+
+  it("does not warn for ordinary second timestamps", () => {
+    const r = decodeJwt(make({ alg: "HS256" }, { exp: 1700000000, n: 1.5 }));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.jwt.warnings).toEqual([]);
+  });
+});

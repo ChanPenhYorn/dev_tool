@@ -32,7 +32,7 @@ export default function Page() {
         Keep the raw responses. Do not compare a copied browser preview with a
         terminal output; whitespace and truncation differ.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`curl -sS -H "Authorization: Bearer $STAGING_TOKEN" \\
   "$STAGING_URL/api/orders/42" > staging.json
 
@@ -53,7 +53,7 @@ curl -sS -H "Authorization: Bearer $PROD_TOKEN" \\
         Sort keys and delete request-specific fields at every depth with{" "}
         <code>jq</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jq -S 'walk(if type == "object" then del(.requestId, .updatedAt) else . end)' \\
   staging.json > staging.norm.json
 
@@ -70,7 +70,7 @@ jq -S 'walk(if type == "object" then del(.requestId, .updatedAt) else . end)' \\
 
       <h2>3. A text diff finds noise, not structure</h2>
       <p>For these two normalized responses:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   "data": [
     { "id": 1, "name": "Desk lamp", "price": 24.5, "stock": 3 },
@@ -134,7 +134,7 @@ jq -S 'walk(if type == "object" then del(.requestId, .updatedAt) else . end)' \\
       </p>
 
       <h2>5. Interpret the result</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Report</th>

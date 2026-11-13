@@ -27,7 +27,7 @@ export default function Page() {
       docs={
         <>
           <h2>How to use the output</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`CustomPaint(
   size: const Size(48, 48),
   painter: const IconPainter(),

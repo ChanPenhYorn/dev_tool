@@ -30,7 +30,7 @@ export default function Page() {
       </p>
 
       <h2>Choose by what you need to change</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Need</th>
@@ -76,7 +76,7 @@ export default function Page() {
         Add the package, put the file in <code>assets/</code>, and declare it in{" "}
         <code>pubspec.yaml</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`flutter pub add flutter_svg
 
 # pubspec.yaml
@@ -85,7 +85,7 @@ flutter:
     - assets/icons/`}</code>
       </pre>
       <p>Then render it like any other widget:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -117,7 +117,7 @@ class CheckIcon extends StatelessWidget {
         produces a <code>Path</code> and a painter. A small painter looks like
         this:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:flutter/material.dart';
 
 class IconPainter extends CustomPainter {
@@ -139,7 +139,7 @@ class IconPainter extends CustomPainter {
 }`}</code>
       </pre>
       <p>Use it inside a sized box so the 24-unit viewBox scales correctly:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`SizedBox(
   width: 24,
   height: 24,
@@ -190,7 +190,7 @@ class IconPainter extends CustomPainter {
       <p>
         A widget test can confirm the widget builds and paints without throwing:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`testWidgets('renders the SVG icon', (tester) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -212,7 +212,7 @@ class IconPainter extends CustomPainter {
         assert that painting completes; this catches malformed path data without
         needing a golden image:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`test('paints the generated path', () {
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder);

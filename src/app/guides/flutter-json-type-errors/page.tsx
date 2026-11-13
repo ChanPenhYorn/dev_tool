@@ -27,7 +27,7 @@ export default function Page() {
         map. It happens when the value is typed <code>dynamic</code>, for
         example a field that the API sends as a string containing JSON:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final envelope = jsonDecode(r'{"user": "{\\"id\\": 1}"}') as Map<String, dynamic>;
 
 User.fromJson(envelope['user']);
@@ -76,7 +76,7 @@ User.fromJson(jsonDecode(envelope['user']) as Map<String, dynamic>); // works`}<
       </p>
 
       <h2>Quick lookup</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Message</th>
@@ -172,7 +172,7 @@ User.fromJson(jsonDecode(envelope['user']) as Map<String, dynamic>); // works`}<
         1. &apos;_Map&lt;String, dynamic&gt;&apos; is not a subtype of type
         &apos;List&lt;dynamic&gt;&apos;
       </h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final List<dynamic> users = jsonDecode(response.body);
 // _TypeError: type '_Map<String, dynamic>' is not a subtype of type 'List<dynamic>'`}</code>
       </pre>
@@ -182,7 +182,7 @@ User.fromJson(jsonDecode(envelope['user']) as Map<String, dynamic>); // works`}<
         <code>{`{"data": [...], "total": 42}`}</code>. Decode the object first,
         then read the list from its key:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final decoded = jsonDecode(response.body) as Map<String, dynamic>;
 final users = (decoded['data'] as List<dynamic>)
     .map((e) => User.fromJson(e as Map<String, dynamic>))
@@ -193,7 +193,7 @@ final users = (decoded['data'] as List<dynamic>)
         2. &apos;List&lt;dynamic&gt;&apos; is not a subtype of type
         &apos;Map&lt;String, dynamic&gt;&apos;
       </h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final Map<String, dynamic> user = jsonDecode(response.body);
 // _TypeError: type 'List<dynamic>' is not a subtype of type 'Map<String, dynamic>'`}</code>
       </pre>
@@ -202,7 +202,7 @@ final users = (decoded['data'] as List<dynamic>)
         item) and the code expects one object. Decode as a list and map each
         item, or take the first item if that is really what you want:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final list = jsonDecode(response.body) as List<dynamic>;
 final first = list.first as Map<String, dynamic>;`}</code>
       </pre>
@@ -211,7 +211,7 @@ final first = list.first as Map<String, dynamic>;`}</code>
         3. &apos;List&lt;dynamic&gt;&apos; is not a subtype of type
         &apos;List&lt;String&gt;&apos;
       </h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final tags = json['tags'] as List<String>;
 // _TypeError: type 'List<dynamic>' is not a subtype of type 'List<String>' in type cast`}</code>
       </pre>
@@ -221,7 +221,7 @@ final first = list.first as Map<String, dynamic>;`}</code>
         the list&apos;s own type, not its contents, so it fails. Convert the
         list instead:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Copies the list and checks every element now.
 final tags = List<String>.from(json['tags'] as List);
 
@@ -240,7 +240,7 @@ final tags2 = (json['tags'] as List<dynamic>).cast<String>();`}</code>
       </p>
 
       <h2>4. &apos;int&apos; is not a subtype of type &apos;double&apos;</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final price = json['price'] as double;   // JSON: {"price": 10}
 // _TypeError: type 'int' is not a subtype of type 'double' in type cast`}</code>
       </pre>
@@ -250,7 +250,7 @@ final tags2 = (json['tags'] as List<dynamic>).cast<String>();`}</code>
         field that is usually fractional breaks the first time the server sends
         a whole number. Cast to <code>num</code> and convert:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final price = (json['price'] as num).toDouble();`}</code>
       </pre>
       <p>
@@ -259,7 +259,7 @@ final tags2 = (json['tags'] as List<dynamic>).cast<String>();`}</code>
         succeeds in Chrome and only fails on Android, iOS or desktop. Large
         integer IDs are also rounded:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final json = jsonDecode('{"price": 1, "rate": 1.0, "id": 9007199254740993}');
 
 json['price'] as double;  // VM: throws; JavaScript: 1
@@ -275,7 +275,7 @@ json['id'];               // VM: 9007199254740993; JavaScript: 9007199254740992`
       </p>
 
       <h2>5. &apos;Null&apos; is not a subtype of type &apos;String&apos;</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final name = json['name'] as String;   // JSON: {"id": 1}
 // _TypeError: type 'Null' is not a subtype of type 'String' in type cast`}</code>
       </pre>
@@ -285,7 +285,7 @@ json['id'];               // VM: 9007199254740993; JavaScript: 9007199254740992`
         <code>null</code>. Decide which fields can really be absent, make them
         nullable in the model, or supply a default:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final email = json['email'] as String?;        // nullable field
 final name = json['name'] as String? ?? '';    // default value`}</code>
       </pre>
@@ -296,7 +296,7 @@ final name = json['name'] as String? ?? '';    // default value`}</code>
       </p>
 
       <h2>6. &apos;String&apos; is not a subtype of type &apos;int&apos;</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final id = json['id'] as int;   // JSON: {"id": "42"}
 // _TypeError: type 'String' is not a subtype of type 'int' in type cast`}</code>
       </pre>
@@ -305,7 +305,7 @@ final name = json['name'] as String? ?? '';    // default value`}</code>
         in JavaScript clients. If the API does this consistently, model the
         field as a <code>String</code>. If it mixes both forms, accept both:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final raw = json['id'];
 final id = raw is String ? int.parse(raw) : raw as int;`}</code>
       </pre>
@@ -316,7 +316,7 @@ final id = raw is String ? int.parse(raw) : raw as int;`}</code>
       </p>
 
       <h2>7. Map&lt;String, dynamic&gt; vs Map&lt;String, String&gt;</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final headers = json['headers'] as Map<String, String>;
 // _TypeError: type '_Map<String, dynamic>' is not a subtype of type 'Map<String, String>' in type cast`}</code>
       </pre>
@@ -325,7 +325,7 @@ final id = raw is String ? int.parse(raw) : raw as int;`}</code>
         just like lists are <code>List&lt;dynamic&gt;</code>. Copy the map into
         the type you need:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final headers = Map<String, String>.from(json['headers'] as Map);`}</code>
       </pre>
 
@@ -355,7 +355,7 @@ final id = raw is String ? int.parse(raw) : raw as int;`}</code>
         The real fix for double encoding is on the server. As a client-side
         workaround, decode a second time when the first result is a string:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Object? value = jsonDecode(response.body);
 if (value is String) value = jsonDecode(value);
 final json = value as Map<String, dynamic>;`}</code>
@@ -367,7 +367,7 @@ final json = value as Map<String, dynamic>;`}</code>
         and means the text is not valid JSON. The message shows the input and a
         caret under the problem. Three inputs cause most of them:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jsonDecode('<!DOCTYPE html><html>');
 // FormatException: Unexpected character (at character 1)
 
@@ -444,7 +444,7 @@ jsonDecode('');
         <li>
           Use Dart 3 pattern matching to check the shape and types in one step,
           with no cast that can throw:
-          <pre>
+          <pre tabIndex={0}>
             <code>{`if (json case {'id': int id, 'name': String name}) {
   return User(id: id, name: name);
 }

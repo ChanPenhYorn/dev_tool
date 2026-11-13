@@ -100,7 +100,11 @@ export function decodeBase64(input: string): DecodeResult {
   const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
   let text: string | null;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    // ignoreBOM keeps a leading U+FEFF, so decoding and re-encoding
+    // gives back the same bytes.
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      bytes,
+    );
   } catch {
     text = null;
   }

@@ -46,7 +46,7 @@ export default function Page() {
         says which check failed. Look at it with <code>curl -i</code> or the
         browser&apos;s Network tab:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ curl -i -H "Authorization: Bearer $TOKEN" http://localhost:3000/orders
 HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer realm="api", error="invalid_token", error_description="token expired"
@@ -91,7 +91,7 @@ WWW-Authenticate: Bearer realm="api", error="invalid_token", error_description="
       </p>
       <h3>Missing &quot;Bearer &quot; prefix</h3>
       <p>The header must be the scheme, a space, then the token:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`}</code>
       </pre>
       <p>
@@ -99,7 +99,7 @@ WWW-Authenticate: Bearer realm="api", error="invalid_token", error_description="
         reverse mistake, passing the whole header to the verifier without
         removing <code>Bearer </code>, fails inside the library:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify("Bearer " + token, secret);
 // JsonWebTokenError: invalid token`}</code>
       </pre>
@@ -109,13 +109,13 @@ WWW-Authenticate: Bearer realm="api", error="invalid_token", error_description="
         read back as a string. A token copied from a terminal often ends with a
         newline. Each of these fails with the same message:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(JSON.stringify(token), secret); // JsonWebTokenError: invalid token
 jwt.verify(token + "\\n", secret);          // JsonWebTokenError: invalid token
 jwt.verify(token + " ", secret);           // JsonWebTokenError: invalid token`}</code>
       </pre>
       <p>On the client, the quoted version looks like this:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const stored = JSON.stringify(token); // what was saved
 await fetch("/orders", {
   headers: { Authorization: \`Bearer \${stored}\` }, // 401: quotes included
@@ -131,7 +131,7 @@ await fetch("/orders", {
         the token into three Base64URL parts, the string is not a bare JWT.
       </p>
       <h3>An empty token</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify("", secret);        // JsonWebTokenError: jwt must be provided
 jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</code>
       </pre>
@@ -148,14 +148,14 @@ jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</cod
         <Link href="/guides/jsonwebtoken-errors/">jsonwebtoken errors</Link>).
         The verifier in these examples uses:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(token, secret, {
   algorithms: ["HS256"],
   audience: "api://orders",
   issuer: "https://auth.example.com",
 });`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Error message</th>
@@ -218,7 +218,7 @@ jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</cod
         you <code>alg</code>, <code>aud</code>, <code>iss</code> and{" "}
         <code>exp</code> at a glance:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.decode(token, { complete: true }).header;
 // { alg: 'RS256', typ: 'JWT' }`}</code>
       </pre>
@@ -253,7 +253,7 @@ jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</cod
         preflight, and the browser never attaches the token to it. If the auth
         middleware runs first, the preflight gets a 401:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`app.use(requireAuth);           // runs for OPTIONS too
 app.get("/orders", handler);
 
@@ -263,7 +263,7 @@ app.get("/orders", handler);
         The browser reports this as a CORS failure, not as a 401. Handle CORS
         before authentication:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const cors = require("cors");
 
 app.use(cors({ origin: "http://localhost:5173" }));
@@ -286,7 +286,7 @@ app.use(requireAuth);
         audience and issuer, and says why it rejected a token without leaking
         details an attacker could use:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const jwt = require("jsonwebtoken");
 
 function requireAuth(req, res, next) {

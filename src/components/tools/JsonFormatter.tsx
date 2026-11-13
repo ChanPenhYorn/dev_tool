@@ -7,7 +7,10 @@ import { setHandoff, type HandoffTarget } from "@/lib/handoff";
 import { isBoolean, oneOf, type PrefSchema } from "@/lib/prefs";
 import {
   byteLength,
-  findUnsafeIntegers,
+  findLossyNumbers,
+  isTooDeep,
+  reformattedNumber,
+  TOO_DEEP_MESSAGE,
   formatJson,
   jsonStats,
   LARGE_INPUT_BYTES,
@@ -107,17 +110,27 @@ export function JsonFormatter({
   const result = useMemo(() => {
     if (input.trim() === "") return null;
     const parsed = parseJson(input);
-    if (!parsed.ok) return { ok: false as const, error: parsed.error };
-    const output =
-      mode === "minify"
-        ? minifyJson(parsed.value)
-        : formatJson(parsed.value, { indent, sortKeys });
-    return {
-      ok: true as const,
-      output,
-      stats: jsonStats(parsed.value),
-      unsafe: findUnsafeIntegers(input),
-    };
+    if (!parsed.ok)
+      return { ok: false as const, error: parsed.error, tooDeep: false };
+    try {
+      const output =
+        mode === "minify"
+          ? minifyJson(parsed.value)
+          : formatJson(parsed.value, { indent, sortKeys });
+      return {
+        ok: true as const,
+        output,
+        stats: jsonStats(parsed.value),
+        unsafe: findLossyNumbers(input),
+      };
+    } catch (err) {
+      if (!isTooDeep(err)) throw err;
+      return {
+        ok: false as const,
+        error: { message: TOO_DEEP_MESSAGE },
+        tooDeep: true,
+      };
+    }
   }, [input, indent, sortKeys, mode]);
 
   const size = useMemo(() => byteLength(input), [input]);
@@ -225,7 +238,10 @@ export function JsonFormatter({
             Paste JSON or load the example to get started.
           </p>
         )}
-        {result?.ok === false && (
+        {result?.ok === false && result.tooDeep && (
+          <Alert tone="error">{result.error.message}</Alert>
+        )}
+        {result?.ok === false && !result.tooDeep && (
           <Alert tone="error">
             <strong>Invalid JSON</strong>
             {result.error.line !== undefined && (
@@ -297,15 +313,14 @@ export function JsonFormatter({
         )}
         {result?.ok && result.unsafe.length > 0 && (
           <Alert tone="warning">
-            Large integers such as{" "}
-            <code className="font-mono">{result.unsafe[0]}</code> exceed
-            JavaScript&apos;s safe integer range and are rounded in the output
-            (it shows{" "}
+            Numbers such as{" "}
+            <code className="font-mono">{result.unsafe[0]}</code> cannot be
+            stored exactly by JavaScript and change in the output (it shows{" "}
             <code className="font-mono">
-              {String(Number(result.unsafe[0]))}
+              {reformattedNumber(result.unsafe[0])}
             </code>
-            ). Keep such IDs as strings, or do not rely on the reformatted
-            value.
+            ). Large IDs and high-precision values are safest as strings; do not
+            rely on the reformatted value.
           </Alert>
         )}
         {size > LARGE_INPUT_BYTES && (

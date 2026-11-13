@@ -156,3 +156,17 @@ describe("single-quoted strings", () => {
     expect(splitSegments("{name: O'Brien, n: 1}")).toHaveLength(1);
   });
 });
+
+describe("quoted JSON that jsonrepair cannot fix", () => {
+  it("reports an error instead of quoting the quotes", () => {
+    for (const input of ['{"a": +1}', '{"price": 1,5}', '{"a": "x" "y"}']) {
+      const r = repairJson(input);
+      if (r.ok) expect(r.output).not.toContain('\\"');
+    }
+  });
+
+  it("still repairs a Dart map whose values contain quotes", () => {
+    const r = repairJson('{name: O\'Brien, note: say "hi"}');
+    expect(r.ok).toBe(true);
+  });
+});

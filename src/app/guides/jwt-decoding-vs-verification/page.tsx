@@ -26,7 +26,7 @@ export default function Page() {
 
       <h2>What is inside a JWT</h2>
       <p>A signed JWT in compact form looks like this (line breaks added):</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
 .eyJzdWIiOiJ1c2VyXzEwMjQiLCJyb2xlcyI6WyJhZG1pbiJdLCJleHAiOjE3NjcyMjkyMDB9
 .<signature>`}</code>
@@ -111,7 +111,7 @@ export default function Page() {
       <p>
         Use a maintained library rather than writing signature checks yourself:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Node.js with the "jose" package (MIT licence)
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
@@ -123,7 +123,7 @@ const { payload } = await jwtVerify(token, JWKS, {
   algorithms: ["RS256"],
 });`}</code>
       </pre>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`# Python with PyJWT (MIT licence)
 import jwt
 

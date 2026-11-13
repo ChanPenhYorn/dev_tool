@@ -34,7 +34,7 @@ export default function Page() {
             lands in January 1970, and a milliseconds value read as seconds
             lands tens of thousands of years in the future.
           </p>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Unit</th>
@@ -120,7 +120,7 @@ export default function Page() {
           </p>
 
           <h2>Getting timestamps in code</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`// JavaScript
 Math.floor(Date.now() / 1000)          // seconds
 new Date(1700000000 * 1000).toISOString() // "2023-11-14T22:13:20.000Z"

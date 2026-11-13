@@ -148,3 +148,23 @@ describe("regressions", () => {
     expect(toLocalIso(d).startsWith("0050-01-01T00:00:00.000")).toBe(true);
   });
 });
+
+describe("negative timestamps with sub-millisecond parts", () => {
+  // Expected values from Python: datetime(1970, 1, 1) + timedelta(...).
+  const cases: [string, "s" | "ms" | "us" | "ns", string][] = [
+    ["-1.0005", "s", "1969-12-31T23:59:58.999Z"],
+    ["-1.5", "ms", "1969-12-31T23:59:59.998Z"],
+    ["-1500", "us", "1969-12-31T23:59:59.998Z"],
+    ["-1000.5", "us", "1969-12-31T23:59:59.998Z"],
+    ["-1", "ns", "1969-12-31T23:59:59.999Z"],
+    ["-1000", "us", "1969-12-31T23:59:59.999Z"],
+    ["-1.5", "s", "1969-12-31T23:59:58.500Z"],
+    ["1.0005", "s", "1970-01-01T00:00:01.000Z"],
+  ];
+  for (const [input, unit, iso] of cases) {
+    it(`${input} ${unit} rounds down to ${iso}`, () => {
+      const r = timestampToDate(input, unit);
+      expect(r.ok && r.date.toISOString()).toBe(iso);
+    });
+  }
+});

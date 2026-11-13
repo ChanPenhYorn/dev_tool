@@ -127,11 +127,40 @@ export function minifyJson(value: unknown): string {
 }
 
 /**
- * Finds integer literals that JavaScript cannot represent exactly
- * (beyond Number.MAX_SAFE_INTEGER). JSON.parse silently rounds them, so
- * formatting would change the data. Scans the raw text and skips strings.
+ * Reduces a JSON number literal to sign, significant digits and exponent, so
+ * `1.0`, `1e0` and `10e-1` compare equal. Returns null for anything that is
+ * not a plain decimal literal (for example "Infinity").
  */
-export function findUnsafeIntegers(input: string, limit = 5): string[] {
+function canonicalNumber(literal: string): string | null {
+  const m = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(literal);
+  if (!m) return null;
+  const [, sign, int, frac = "", exp = "0"] = m;
+  let digits = (int + frac).replace(/^0+/, "");
+  if (!digits) return `${sign}0`;
+  let e = Number(exp) - frac.length;
+  const trimmed = digits.replace(/0+$/, "");
+  e += digits.length - trimmed.length;
+  digits = trimmed;
+  return `${sign}${digits}e${e}`;
+}
+
+/**
+ * How a number literal comes out after JSON.parse and JSON.stringify, for
+ * warnings: "1e400" becomes "null", "-0" becomes "0".
+ */
+export function reformattedNumber(literal: string): string {
+  return JSON.stringify(Number(literal));
+}
+
+/**
+ * Finds number literals whose value JSON.parse cannot keep: integers beyond
+ * Number.MAX_SAFE_INTEGER, digits beyond double precision, values that
+ * overflow to Infinity (JSON.stringify writes null) or underflow to 0, and
+ * -0. Formatting or comparing them would silently change the data. Only the
+ * spelling-preserving changes (1.0 to 1, 1E2 to 100) are not reported.
+ * Scans the raw text and skips strings.
+ */
+export function findLossyNumbers(input: string, limit = 5): string[] {
   const found: string[] = [];
   let i = 0;
   const n = input.length;
@@ -149,11 +178,10 @@ export function findUnsafeIntegers(input: string, limit = 5): string[] {
       let j = i + 1;
       while (j < n && /[0-9.eE+-]/.test(input[j])) j++;
       const literal = input.slice(i, j);
-      if (/^-?\d+$/.test(literal)) {
-        const digits = literal.replace("-", "");
-        if (digits.length >= 16 && !Number.isSafeInteger(Number(literal))) {
-          found.push(literal);
-        }
+      const before = canonicalNumber(literal);
+      if (before !== null) {
+        const after = canonicalNumber(reformattedNumber(literal));
+        if (after !== before && !found.includes(literal)) found.push(literal);
       }
       i = j;
       continue;
@@ -161,6 +189,17 @@ export function findUnsafeIntegers(input: string, limit = 5): string[] {
     i++;
   }
   return found;
+}
+
+/**
+ * JSON.parse accepts nesting far deeper than the recursive formatters and
+ * walkers can handle; they throw RangeError (call stack exceeded) instead.
+ */
+export const TOO_DEEP_MESSAGE =
+  "This JSON is valid but nested too deeply (thousands of levels) for the browser to process. Nothing was changed.";
+
+export function isTooDeep(err: unknown): boolean {
+  return err instanceof RangeError;
 }
 
 export function byteLength(text: string): number {

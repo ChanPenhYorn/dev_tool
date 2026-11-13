@@ -335,7 +335,10 @@ export function RegexTester() {
             <h2 id="regex-highlight-heading" className="text-sm font-medium">
               Highlighted matches
             </h2>
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-bg-subtle p-3 font-mono text-[13px] leading-relaxed">
+            <pre
+              tabIndex={0}
+              className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-bg-subtle p-3 font-mono text-[13px] leading-relaxed"
+            >
               {highlightSegments(text, result.matches).map((s, i) =>
                 s.match === undefined ? (
                   s.text
@@ -457,7 +460,10 @@ function MatchTable({
         </h2>
         <CopyButton text={copyText} label="Copy matches" />
       </div>
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div
+        tabIndex={0}
+        className="overflow-x-auto rounded-lg border border-border"
+      >
         <table className="w-full min-w-[36rem] text-left text-sm">
           <thead className="bg-bg-subtle text-fg-muted">
             <tr>

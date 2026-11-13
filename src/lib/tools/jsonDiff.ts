@@ -172,8 +172,15 @@ function walkUnordered(
     else pending.set(c, [j]);
   }
   const matched = new Set<number>();
+  // A read position per bucket instead of Array.shift(), which is O(n) and
+  // made many repeated items quadratic.
+  const next = new Map<string, number>();
   for (const i of left) {
-    const j = pending.get(canonical(xs[i], ctx))?.shift();
+    const c = canonical(xs[i], ctx);
+    const list = pending.get(c);
+    const at = next.get(c) ?? 0;
+    const j = list && at < list.length ? list[at] : undefined;
+    if (j !== undefined) next.set(c, at + 1);
     if (j === undefined) {
       out.push({ kind: "removed", path: childPath(path, i), left: xs[i] });
     } else {

@@ -34,12 +34,12 @@ export default function Page() {
             <code>#1E88E5</code> into Flutter, put <code>0xFF</code> (fully
             opaque) in front of the six digits:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`const blue = Color(0xFF1E88E5);          // #1E88E5
 const halfBlue = Color(0x801E88E5);      // #1E88E580 in CSS
 const sameHalfBlue = Color.fromARGB(128, 30, 136, 229);`}</code>
           </pre>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Notation</th>
@@ -88,7 +88,7 @@ const sameHalfBlue = Color.fromARGB(128, 30, 136, 229);`}</code>
             <code>.red</code> and <code>.opacity</code> are deprecated. Their
             replacements:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`const c = Color(0xFF1E88E5);
 
 c.withValues(alpha: 0.5);   // instead of c.withOpacity(0.5)
@@ -112,7 +112,7 @@ c.toARGB32();               // instead of c.value
             For colours that come from an API or a config file as text, a small
             helper is enough:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`/// Parses "#RRGGBB", "RRGGBB" or "#AARRGGBB" (alpha first).
 Color colorFromHex(String hex) {
   var digits = hex.replaceFirst('#', '');

@@ -34,7 +34,7 @@ export default function Page() {
         These two files contain identical data. Only the formatting and key
         order differ:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// a.json
 {"id": 42, "name": "Ada", "roles": ["admin", "editor"], "active": true}
 
@@ -47,7 +47,7 @@ export default function Page() {
 }`}</code>
       </pre>
       <p>A line-based diff reports that everything changed:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ diff a.json b.json
 1c1,6
 < {"id": 42, "name": "Ada", "roles": ["admin", "editor"], "active": true}
@@ -67,7 +67,7 @@ export default function Page() {
       </p>
 
       <h2>What should count as a difference</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Situation</th>
@@ -132,7 +132,7 @@ export default function Page() {
 
       <h2>A realistic example</h2>
       <p>Here is an order from an API before and after a change:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// old.json
 {"order": {"id": 9001, "status": "paid", "total": 42.5,
   "items": [{"sku": "A1", "qty": 2}, {"sku": "B7", "qty": 1}],
@@ -147,7 +147,7 @@ export default function Page() {
         Paste them into the <Link href="/tools/json-diff/">JSON diff tool</Link>{" "}
         and its copyable report lists every change by path:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`~ $.order.id: 9001 -> "9001"
 ~ $.order.status: "paid" -> "shipped"
 ~ $.order.items[0].sku: "A1" -> "C3"
@@ -186,7 +186,7 @@ export default function Page() {
         If an array is really a set — tags, permissions, line items identified
         by a SKU — sort it by a stable key before comparing. In JavaScript:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const sortItems = (o) => ({
   ...o,
   order: { ...o.order, items: [...o.order.items].sort((a, b) => a.sku.localeCompare(b.sku)) },
@@ -196,7 +196,7 @@ export default function Page() {
         Running the same comparison on the sorted documents shrinks the six
         misleading item changes to the one real change:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`~ $.order.id: 9001 -> "9001"
 ~ $.order.status: "paid" -> "shipped"
 + $.order.items[2]: {"sku":"C3","qty":1}
@@ -217,7 +217,7 @@ export default function Page() {
         then contains only the real changes, and the added item is named by its
         SKU instead of its position:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`~ $.order.id: 9001 -> "9001"
 ~ $.order.status: "paid" -> "shipped"
 + $.order.items[?(@.sku=="C3")]: {"sku":"C3","qty":1}
@@ -232,13 +232,13 @@ export default function Page() {
         shows only real differences. For the two files at the top of this guide
         it prints nothing and exits with status 0:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ diff <(jq -S . a.json) <(jq -S . b.json)
 $ echo $?
 0`}</code>
       </pre>
       <p>jq can also sort arrays and drop volatile fields before comparing:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`diff <(jq -S '.order.items |= sort_by(.sku) | del(.order.updatedAt)' old.json) \\
      <(jq -S '.order.items |= sort_by(.sku) | del(.order.updatedAt)' new.json)`}</code>
       </pre>
@@ -251,7 +251,7 @@ $ echo $?
 
       <h2>Comparing JSON in code</h2>
       <h3>JavaScript (Node.js)</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import { isDeepStrictEqual } from "node:util";
 
 isDeepStrictEqual(JSON.parse(a), JSON.parse(b)); // true for a.json and b.json
@@ -270,7 +270,7 @@ isDeepStrictEqual(JSON.parse('{"n":1.0}'), JSON.parse('{"n":1}')); // true`}</co
       </p>
 
       <h3>Python</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import json
 
 json.load(open("a.json")) == json.load(open("b.json"))   # True

@@ -35,7 +35,7 @@ export default function Page() {
             Keys that are not plain identifiers are quoted, for example{" "}
             <code>{`$["first name"]`}</code>.
           </p>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Change</th>
@@ -112,7 +112,7 @@ export default function Page() {
             something the JSON itself can tell you. Pick the mode that matches
             how the API treats the list.
           </p>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Option</th>
@@ -200,7 +200,7 @@ export default function Page() {
           </p>
 
           <h2>Comparing JSON on the command line</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`# Normalise both files with jq, then use a regular diff
 diff <(jq --sort-keys . a.json) <(jq --sort-keys . b.json)`}</code>
           </pre>

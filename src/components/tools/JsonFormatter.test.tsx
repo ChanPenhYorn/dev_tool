@@ -162,3 +162,15 @@ describe("JsonFormatter repair", () => {
     expect(screen.getByText(/does not look like JSON/)).toBeTruthy();
   });
 });
+
+describe("JsonFormatter deep nesting", () => {
+  it("shows an error instead of crashing on valid but very deep JSON", async () => {
+    const user = userEvent.setup();
+    render(<JsonFormatter />);
+    const deep = "[".repeat(50000) + "]".repeat(50000);
+    await user.click(screen.getByLabelText("JSON input"));
+    await user.paste(deep);
+    expect(await screen.findByText(/nested too deeply/)).toBeTruthy();
+    expect(screen.queryByText("Invalid JSON")).toBeNull();
+  });
+});

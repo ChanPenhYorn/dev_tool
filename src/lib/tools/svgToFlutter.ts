@@ -130,6 +130,27 @@ const DEFAULT_STYLE: Style = {
 };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** Types the generated painter refers to; the class must not hide them. */
+const FLUTTER_TYPES = new Set([
+  "Canvas",
+  "Color",
+  "CustomPainter",
+  "Float64List",
+  "Offset",
+  "Paint",
+  "PaintingStyle",
+  "Path",
+  "PathFillType",
+  "Radius",
+  "RRect",
+  "Rect",
+  "Size",
+  "StrokeCap",
+  "StrokeJoin",
+  "Object",
+  "Widget",
+]);
 const LENGTH_ATTRS = [
   "x",
   "y",
@@ -583,9 +604,11 @@ function convert(input: string, options: SvgOptions): SvgResult {
   const text = input.trim();
   if (text === "")
     return { ok: false, error: "Paste SVG markup or path data." };
-  const className = /^[A-Z][A-Za-z0-9_]*$/.test(options.className)
+  let className = /^[A-Z][A-Za-z0-9_]*$/.test(options.className)
     ? options.className
     : "SvgPainter";
+  // A class named after a type the generated code uses would hide it.
+  if (FLUTTER_TYPES.has(className)) className = `${className}Painter`;
   const f = (n: number) => fmt(n, options.precision);
   // Matrices and stroke settings are small numbers where rounding to the
   // chosen precision could zero them out, so they keep at least 4 places.
@@ -614,7 +637,18 @@ function convert(input: string, options: SvgOptions): SvgResult {
       "image/svg+xml",
     ).documentElement;
   } else {
-    const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+    let doc = new DOMParser().parseFromString(text, "image/svg+xml");
+    // <svg> copied from an HTML page usually has no xmlns. As XML that root
+    // is not in the SVG namespace, so nothing inside it would be drawn.
+    if (
+      doc.documentElement?.localName === "svg" &&
+      doc.documentElement.namespaceURI === null
+    ) {
+      doc = new DOMParser().parseFromString(
+        text.replace(/<svg\b/, `<svg xmlns="${SVG_NS}"`),
+        "image/svg+xml",
+      );
+    }
     const err = doc.getElementsByTagName("parsererror")[0];
     if (err) {
       return {
@@ -698,13 +732,15 @@ function convert(input: string, options: SvgOptions): SvgResult {
 
   const [vx, vy, vw, vh] = vb;
   const fit = [
-    `    // Scale the ${f(vw)} × ${f(vh)} viewBox to fit, centred (like SVG's default preserveAspectRatio).`,
-    `    final scale = math.min(size.width / ${f(vw)}, size.height / ${f(vh)});`,
-    `    canvas.translate((size.width - ${f(vw)} * scale) / 2, (size.height - ${f(vh)} * scale) / 2);`,
+    `    // Scale the ${fx(vw)} × ${fx(vh)} viewBox to fit, centred (like SVG's default preserveAspectRatio).`,
+    `    final scale = math.min(size.width / ${fx(vw)}, size.height / ${fx(vh)});`,
+    `    canvas.translate((size.width - ${fx(vw)} * scale) / 2, (size.height - ${fx(vh)} * scale) / 2);`,
     "    canvas.scale(scale);",
   ];
+  // The viewBox keeps at least 4 decimals: a 0 0 0.4 0.4 viewBox rounded to
+  // the coordinate precision could become 0 and divide by zero.
   if (vx !== 0 || vy !== 0)
-    fit.push(`    canvas.translate(${f(-vx)}, ${f(-vy)});`);
+    fit.push(`    canvas.translate(${fx(-vx)}, ${fx(-vy)});`);
 
   const imports = ["import 'dart:math' as math;"];
   if (usesTransform) imports.push("import 'dart:typed_data';");
@@ -714,7 +750,7 @@ function convert(input: string, options: SvgOptions): SvgResult {
     ...imports,
     "",
     `/// Generated from SVG by DevPenh (devpenh.com).`,
-    `/// Usage: CustomPaint(size: const Size(${f(vw)}, ${f(vh)}), painter: const ${className}())`,
+    `/// Usage: CustomPaint(size: const Size(${fx(vw)}, ${fx(vh)}), painter: const ${className}())`,
     `class ${className} extends CustomPainter {`,
     `  const ${className}();`,
     "",

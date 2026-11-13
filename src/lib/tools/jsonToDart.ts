@@ -202,6 +202,13 @@ const MEMBER_NAMES = new Set([
   "num",
   "toJson",
   "fromJson",
+  // Names the generated code (freezed in particular) calls unqualified; a
+  // field with one of them hides it and the build fails.
+  "copyWith",
+  "freezed",
+  "identical",
+  "override",
+  "pragma",
 ]);
 
 /** Core types a generated class must not shadow. */
@@ -325,10 +332,14 @@ export function generateDart(text: string, options: DartOptions): DartResult {
   const used = new Set<string>();
   const classOf = new Map<T, string>();
 
+  // freezed generates `_$<Name>CopyWith`, so `Root` and `RootCopyWith` would
+  // collide; each claimed name also reserves its CopyWith form.
+  const taken = (name: string) => used.has(name) || used.has(`${name}CopyWith`);
   const claim = (base: string) => {
     let name = base;
-    for (let n = 2; used.has(name); n++) name = `${base}${n}`;
+    for (let n = 2; taken(name); n++) name = `${base}${n}`;
     used.add(name);
+    used.add(`${name}CopyWith`);
     return name;
   };
 

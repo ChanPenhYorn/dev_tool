@@ -30,10 +30,10 @@ export default function Page() {
       </p>
 
       <h2>The same mistake, three messages</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`JSON.parse({ id: 1 });`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Runtime</th>
@@ -74,7 +74,7 @@ export default function Page() {
         tested here.
       </p>
       <p>The related messages come from the same kind of mistake:</p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Argument</th>
@@ -135,7 +135,7 @@ export default function Page() {
         <code>res.json()</code> already parses the body. Parsing its result
         again fails:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const res = await fetch('/api/user');
 const data = await res.json();
 JSON.parse(data);
@@ -146,7 +146,7 @@ JSON.parse(data);
         logging or a better error message, read it once with{" "}
         <code>res.text()</code> and parse that:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const res = await fetch('/api/user');
 const text = await res.text();
 const data = JSON.parse(text); // { id: 1, name: 'Ada' }`}</code>
@@ -162,7 +162,7 @@ const data = JSON.parse(text); // { id: 1, name: 'Ada' }`}</code>
         axios parses JSON responses for you, so <code>response.data</code> is
         already an object:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const response = await axios.get('/api/user');
 typeof response.data;      // 'object'
 JSON.parse(response.data); // SyntaxError: "[object Object]" is not valid JSON`}</code>
@@ -174,7 +174,7 @@ JSON.parse(response.data); // SyntaxError: "[object Object]" is not valid JSON`}
         tell you whether <code>data</code> is a string. If you really want the
         raw text, ask for it:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const response = await axios.get('/api/user', {
   responseType: 'text',
   transformResponse: (data) => data,
@@ -187,7 +187,7 @@ typeof response.data; // 'string'`}</code>
         With <code>express.json()</code> middleware, <code>req.body</code> is
         already an object when your route runs:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`app.use(express.json());
 
 app.post('/echo', (req, res) => {
@@ -208,13 +208,13 @@ app.post('/echo', (req, res) => {
         the text <code>[object Object]</code>, and the data is lost at that
         moment, not when you read it:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`localStorage.setItem('user', { id: 1 });
 localStorage.getItem('user');             // '[object Object]'
 JSON.parse(localStorage.getItem('user')); // SyntaxError`}</code>
       </pre>
       <p>Stringify on the way in and parse on the way out:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`localStorage.setItem('user', JSON.stringify({ id: 1 }));
 JSON.parse(localStorage.getItem('user')); // { id: 1 }`}</code>
       </pre>
@@ -231,7 +231,7 @@ JSON.parse(localStorage.getItem('user')); // { id: 1 }`}</code>
         Building a string with <code>{"`${obj}`"}</code> or{" "}
         <code>&apos;&apos; + obj</code> has the same effect:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const payload = \`\${{ id: 1 }}\`; // '[object Object]'
 JSON.parse(payload);           // SyntaxError`}</code>
       </pre>
@@ -241,7 +241,7 @@ JSON.parse(payload);           // SyntaxError`}</code>
 
       <h2>Find out what you actually have</h2>
       <p>Log the type and the value just before the parse:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`console.log(typeof value, value);`}</code>
       </pre>
       <ul>
@@ -275,7 +275,7 @@ JSON.parse(payload);           // SyntaxError`}</code>
         When a value can arrive either as a JSON string or as an object, for
         example from a message queue or an older API client, parse only strings:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`function parseMaybe(value) {
   return typeof value === 'string' ? JSON.parse(value) : value;
 }

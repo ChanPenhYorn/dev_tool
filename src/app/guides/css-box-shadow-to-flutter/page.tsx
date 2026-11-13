@@ -30,7 +30,7 @@ export default function Page() {
       </p>
 
       <h2>Field by field</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>CSS</th>
@@ -105,10 +105,10 @@ export default function Page() {
         </li>
       </ul>
       <p>So, to get the same blur as CSS:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`blurRadius = (cssBlur / 2 - 0.5) / 0.57735`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>CSS blur</th>
@@ -153,7 +153,7 @@ export default function Page() {
         <code>Colors.black.withValues(alpha: 0.1)</code>. Both give the same
         colour. Common shadow alphas:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>CSS alpha</th>
@@ -201,7 +201,7 @@ export default function Page() {
         <code>box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)</code> on a card with
         12px rounded corners becomes:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const cardDecoration = BoxDecoration(
   color: Colors.white,
   borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -226,13 +226,13 @@ Container(
         Many design systems stack a small, sharp shadow and a large, soft one.
         Each CSS layer becomes one <code>BoxShadow</code> in the same order:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`/* CSS */
 box-shadow:
   0 1px 4px rgba(0, 0, 0, 0.08),
   0 8px 28px -4px rgba(0, 0, 0, 0.12);`}</code>
       </pre>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const layeredDecoration = BoxDecoration(
   color: Colors.white,
   borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -263,7 +263,7 @@ box-shadow:
         is wrapping the decorated container in a <code>ClipRRect</code> to round
         an image:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// The shadow is gone: ClipRRect clips everything outside the box.
 ClipRRect(
   borderRadius: BorderRadius.circular(12),
@@ -278,7 +278,7 @@ ClipRRect(
         Put the clip inside the decorated container instead, so it only clips
         the child:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// The shadow stays; the child is clipped to the rounded corners.
 Container(
   width: 100,
@@ -313,7 +313,7 @@ Container(
         framework draws the shadow, so you cannot set an offset, blur or spread
         yourself:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Material(
   elevation: 8,
   color: Colors.white,
@@ -332,7 +332,7 @@ Container(
         Flutter provides <code>kElevationToShadow</code> for elevations 0, 1, 2,
         3, 4, 6, 8, 9, 12, 16 and 24. Other numbers return <code>null</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`BoxDecoration(
   color: Colors.white,
   boxShadow: kElevationToShadow[4], // three BoxShadow layers
@@ -346,7 +346,7 @@ Container(
         <code>CustomPainter</code>. This one blurs a frame around the box, clips
         to the box and leaves the centre untouched:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class InnerShadowPainter extends CustomPainter {
   const InnerShadowPainter({
     required this.radius,
@@ -412,7 +412,7 @@ const SizedBox(
         <code>spreadRadius</code> fails with &quot;The named parameter
         &apos;spreadRadius&apos; isn&apos;t defined&quot;.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Text(
   'Shadowed',
   style: TextStyle(
@@ -439,7 +439,7 @@ const SizedBox(
         &quot;The value of a painting debug variable was changed by the
         test.&quot;
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`testWidgets('card shadow is blurred', (tester) async {
   debugDisableShadows = false;
   await tester.pumpWidget(/* ... */);

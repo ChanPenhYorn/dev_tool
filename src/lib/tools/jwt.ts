@@ -1,6 +1,8 @@
 // Local JWT (JWS compact serialization) decoding. Decoding only reads the
 // base64url-encoded header and payload; it does NOT verify the signature.
 
+import { findLossyNumbers, reformattedNumber } from "./json";
+
 export interface DecodedJwt {
   header: Record<string, unknown>;
   payload: unknown;
@@ -98,6 +100,13 @@ export function decodeJwt(input: string): DecodeResult {
   }
   if (typeof payload === "string") {
     warnings.push("The payload is not JSON; it is shown as plain text.");
+  } else {
+    const lossy = findLossyNumbers(payloadText, 1);
+    if (lossy.length > 0) {
+      warnings.push(
+        `The payload contains numbers such as ${lossy[0]} that JavaScript cannot store exactly; they are shown as ${reformattedNumber(lossy[0])}. Check the raw payload before relying on these values.`,
+      );
+    }
   }
 
   let claims: TimeClaims | undefined;
@@ -112,8 +121,22 @@ export function decodeJwt(input: string): DecodeResult {
       const v = obj[key];
       if (v === undefined) continue;
       // 8.64e12 s is the largest instant a JavaScript Date can represent.
-      if (typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 8.64e12)
+      if (
+        typeof v === "number" &&
+        Number.isFinite(v) &&
+        Math.abs(v) <= 8.64e12
+      ) {
         claims[key] = v;
+        // 1e11 s is the year 5138; a larger value is almost always a
+        // millisecond timestamp, which libraries read as seconds.
+        if (Math.abs(v) >= 1e11)
+          warnings.push(
+            `The "${key}" claim looks like milliseconds. NumericDate is in seconds, so libraries read ${v} as a date thousands of years away.`,
+          );
+      } else if (typeof v === "number" && Number.isFinite(v))
+        warnings.push(
+          `The "${key}" claim is beyond the dates JavaScript can show, so it is not checked.`,
+        );
       else
         warnings.push(
           `The "${key}" claim should be a NumericDate (seconds since the Unix epoch).`,

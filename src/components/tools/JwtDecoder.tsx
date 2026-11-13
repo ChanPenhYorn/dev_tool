@@ -193,7 +193,10 @@ function ClaimsTable({
   ];
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div
+      tabIndex={0}
+      className="overflow-x-auto rounded-lg border border-border"
+    >
       <table className="w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">
           Decoded header parameters and payload claims

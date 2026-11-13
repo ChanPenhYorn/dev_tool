@@ -101,7 +101,10 @@ function repairChunk(chunk: string): RepairResult {
       ],
     };
   } catch (err) {
-    if (/^[{[]/.test(chunk)) {
+    // A quoted key ("a": ...) means the text was meant as JSON. The Dart
+    // parser would keep the quotes inside keys and values ({"\"a\"": "+1"}),
+    // which silently changes the data, so report the error instead.
+    if (/^[{[]/.test(chunk) && !/"[^"\n]*"\s*:/.test(chunk)) {
       const dart = parseDart(chunk);
       if (dart.ok) return dart;
     }

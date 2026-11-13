@@ -219,7 +219,10 @@ function NowCell({ label, value }: { label: string; value: string }) {
 
 function ResultTable({ rows }: { rows: [string, string][] }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div
+      tabIndex={0}
+      className="overflow-x-auto rounded-lg border border-border"
+    >
       <table className="w-full text-left text-sm">
         <tbody>
           {rows

@@ -322,6 +322,11 @@ export function generateSchema(
   head.$schema = SCHEMA_URI[options.draft];
   const title = options.title.trim();
   if (title !== "") head.title = title;
-  const schema = Object.assign(head, toSchema(shape, options));
-  return { ok: true, schema: JSON.stringify(schema, null, 2) + "\n" };
+  try {
+    const schema = Object.assign(head, toSchema(shape, options));
+    return { ok: true, schema: JSON.stringify(schema, null, 2) + "\n" };
+  } catch (err) {
+    if (!(err instanceof RangeError)) throw err;
+    return { ok: false, error: "The JSON is nested too deeply to analyse." };
+  }
 }

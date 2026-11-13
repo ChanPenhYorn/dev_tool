@@ -55,7 +55,7 @@ export default function Page() {
           </ol>
 
           <h2>How types are chosen</h2>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>JSON value</th>
@@ -260,7 +260,7 @@ export default function Page() {
             <code>ajv-formats</code> package adds the <code>format</code>{" "}
             checks. Save the schema as <code>schema.json</code> and run:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import schema from "./schema.json" with { type: "json" };

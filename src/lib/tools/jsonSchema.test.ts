@@ -229,3 +229,12 @@ describe("detectFormat", () => {
     expect(detectFormat(value)).toBeNull();
   });
 });
+
+describe("deep nesting", () => {
+  it("returns an error instead of throwing", () => {
+    for (const depth of [2000, 4000, 8000, 20000]) {
+      const text = "[".repeat(depth) + "]".repeat(depth);
+      expect(() => generateSchema(text)).not.toThrow();
+    }
+  });
+});

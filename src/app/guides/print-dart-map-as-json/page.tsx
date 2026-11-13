@@ -33,7 +33,7 @@ export default function Page() {
         <code>print</code> calls <code>toString()</code>, and{" "}
         <code>Map.toString()</code> is meant for people, not parsers:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final user = {
   'userId': 1024,
   'name': 'Ada Lovelace',
@@ -52,7 +52,7 @@ print(user);
         same text. Worse, the output loses information: you cannot tell whether
         a value was a string or a number.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`print({'id': 7, 'code': '7', 'zip': '007', 'flag': 'true', 'note': null, 'empty': ''});
 // {id: 7, code: 7, zip: 007, flag: true, note: null, empty: }`}</code>
       </pre>
@@ -69,7 +69,7 @@ print(user);
         <code>jsonEncode</code> from <code>dart:convert</code> produces valid,
         compact JSON with every type preserved:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'dart:convert';
 
 print(jsonEncode(user));
@@ -80,7 +80,7 @@ print(jsonEncode(user));
         keeps its quotes, so you can see it is a string. The ambiguous example
         above also comes out exactly:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{"id":7,"code":"7","zip":"007","flag":"true","note":null,"empty":""}`}</code>
       </pre>
 
@@ -88,7 +88,7 @@ print(jsonEncode(user));
       <p>
         For readable logs, use <code>JsonEncoder.withIndent</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`print(const JsonEncoder.withIndent('  ').convert(user));
 // {
 //   "userId": 1024,
@@ -109,7 +109,7 @@ print(jsonEncode(user));
         A small helper keeps call sites short. It uses <code>debugPrint</code>,
         which Flutter&apos;s lints prefer over <code>print</code> in app code:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
@@ -127,7 +127,7 @@ void debugPrintJson(Object? value) {
         JSON has no date type, so <code>jsonEncode</code> refuses a{" "}
         <code>DateTime</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jsonEncode({'at': DateTime.utc(2026, 11, 5, 9, 30)});
 // Converting object to an encodable object failed: Instance of 'DateTime'`}</code>
       </pre>
@@ -135,7 +135,7 @@ void debugPrintJson(Object? value) {
         Pass a <code>toEncodable</code> function that converts what JSON cannot
         hold:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jsonEncode(
   {'at': DateTime.utc(2026, 11, 5, 9, 30)},
   toEncodable: (o) => o is DateTime ? o.toIso8601String() : o,
@@ -154,7 +154,7 @@ void debugPrintJson(Object? value) {
         <code>jsonEncode</code> calls a <code>toJson()</code> method when an
         object has one, including objects nested in maps and lists:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class User {
   User(this.id, this.name, this.joined);
   final int id;
@@ -186,7 +186,7 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         Printing an object that has no <code>toString()</code> override gives
         nothing useful:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`print([User(1, 'Ada', DateTime.utc(2026, 1, 2))]);
 // [Instance of 'User']`}</code>
       </pre>
@@ -199,7 +199,7 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         JSON object keys are always strings. A map with <code>int</code> keys
         fails:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jsonEncode({1: 'a'});
 // Converting object to an encodable object failed: _Map len:1`}</code>
       </pre>
@@ -219,7 +219,7 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         <code>flutter:</code> or <code>I/flutter (12345):</code>. For the first
         example above it returns:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   "userId": 1024,
   "name": "Ada Lovelace",

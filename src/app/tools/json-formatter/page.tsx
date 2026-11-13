@@ -104,7 +104,7 @@ export default function Page() {
             </Link>
             ). The repair adds the quotes and keeps nested maps and lists:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`{userId: 1024, name: Ada Lovelace, roles: [admin, editor], verified: true, lastLogin: null}
 
 → {
@@ -156,7 +156,7 @@ export default function Page() {
             <a href="https://github.com/josdejong/jsonrepair">jsonrepair</a>{" "}
             library (ISC licence), which also runs locally:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`{name: 'Ada', tags: ['a', 'b',], // comment
  active: True}
 
@@ -203,7 +203,7 @@ export default function Page() {
           </ul>
 
           <h2>Formatting JSON from the command line</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`# jq (pretty-print, sort keys)
 jq --sort-keys . data.json
 

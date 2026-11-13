@@ -36,7 +36,7 @@ export default function Page() {
           </p>
 
           <h2>Standard vs URL-safe, and padding</h2>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Variant</th>
@@ -111,7 +111,7 @@ export default function Page() {
 
           <h2>Base64 in code</h2>
           <p>Tested with Node.js 24, Python 3.9 and macOS&apos;s base64:</p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`// Node.js
 Buffer.from("café ✓").toString("base64");     // "Y2Fmw6kg4pyT"
 Buffer.from("??>>").toString("base64url");     // "Pz8-Pg"

@@ -39,7 +39,7 @@ export default function Page() {
 
       <h2>The example schema</h2>
       <p>This sample is two users from an API response:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`[
   {
     "id": 1024,
@@ -66,7 +66,7 @@ export default function Page() {
         the default draft 2020-12 and <em>Detect string formats</em> turned on,
         it gives this schema, saved as <code>users.schema.json</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "array",
@@ -106,7 +106,7 @@ export default function Page() {
       </ul>
 
       <h2>Install</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`npm install ajv ajv-formats`}</code>
       </pre>
       <p>
@@ -122,7 +122,7 @@ export default function Page() {
         cannot find the meta-schema named in <code>$schema</code> and{" "}
         <code>compile</code> throws:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import Ajv from "ajv";
 import { readFileSync } from "node:fs";
 
@@ -131,7 +131,7 @@ const ajv = new Ajv();
 ajv.compile(schema);
 // Error: no schema with key or ref "https://json-schema.org/draft/2020-12/schema"`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>
@@ -187,7 +187,7 @@ ajv.compile(schema);
       </p>
 
       <h2>Compile once, validate many times</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readFileSync } from "node:fs";
@@ -227,7 +227,7 @@ console.log(validate.errors);   // null`}</code>
         <code>validate.errors</code>, which is overwritten by the next call.
         This user has five problems:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const bad = [
   {
     id: "1026",
@@ -241,7 +241,7 @@ console.log(validate(bad)); // false
 console.log(validate.errors);`}</code>
       </pre>
       <p>By default Ajv stops at the first error:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`[
   {
     instancePath: '/0',
@@ -252,7 +252,7 @@ console.log(validate.errors);`}</code>
   }
 ]`}</code>
       </pre>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Field</th>
@@ -316,7 +316,7 @@ console.log(validate.errors);`}</code>
         Pass <code>allErrors: true</code> to collect all errors, which is what
         you want for a form or an API error response:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const ajv = new Ajv2020({ allErrors: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
@@ -328,7 +328,7 @@ if (!validate(bad)) {
 }
 console.log(ajv.errorsText(validate.errors));`}</code>
       </pre>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`/0 must have required property 'nickname'
 /0/id must be integer
 /0/email must match format "email"
@@ -359,7 +359,7 @@ data/0 must have required property 'nickname', data/0/id must be integer, data/0
         Without the plugin, a schema with <code>format</code> does not compile
         in Ajv&apos;s default strict mode:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const ajv = new Ajv2020();
 ajv.compile(schema);
 // Error: unknown format "email" ignored in schema at path "#/items/properties/email"`}</code>
@@ -384,7 +384,7 @@ ajv.compile(schema);
         disagree, for example a postcode sent as a string in one order and a
         number in another:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`[
   { "orderId": 501, "postcode": "12000", "note": null },
   { "orderId": 502, "postcode": 12000, "note": "Leave at the door" }
@@ -399,7 +399,7 @@ ajv.compile(schema);
         . With default options, <code>compile</code> succeeds and prints this
         warning to stderr:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`strict mode: use allowUnionTypes to allow union type keyword at "#/items/properties/postcode" (strictTypes)`}</code>
       </pre>
       <p>
@@ -407,7 +407,7 @@ ajv.compile(schema);
         <code>{"new Ajv2020({ strict: true })"}</code> the same text is thrown
         as an error instead:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Error: strict mode: use allowUnionTypes to allow union type keyword at "#/items/properties/postcode" (strictTypes)`}</code>
       </pre>
       <p>
@@ -416,7 +416,7 @@ ajv.compile(schema);
         <code>12000</code> and <code>&quot;12000&quot;</code> and rejected{" "}
         <code>true</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const ajv = new Ajv2020({ strict: true, allowUnionTypes: true });
 const validate = ajv.compile(schema);
 console.log(validate([{ orderId: 503, postcode: 12000, note: null }])); // true`}</code>
@@ -436,7 +436,7 @@ console.log(validate([{ orderId: 503, postcode: 12000, note: null }])); // true`
         <em>No extra keys (additionalProperties: false)</em> in the generator
         and the same data fails:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`[
   {
     instancePath: '/0',
@@ -456,7 +456,7 @@ console.log(validate([{ orderId: 503, postcode: 12000, note: null }])); // true`
         for a complete error list; see the warning above before doing the same
         on a public endpoint:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import express from "express";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -488,7 +488,7 @@ app.post("/users", (req, res) => {
 app.listen(3000);`}</code>
       </pre>
       <p>A request with a bad body (response headers left out):</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`curl -i -X POST localhost:3000/users -H 'Content-Type: application/json' \\
   -d '{"id":"1026","email":"alan@example","name":"Alan Turing","roles":[]}'
 
@@ -537,7 +537,7 @@ HTTP/1.1 400 Bad Request
         <code>validate-users.mjs</code> script from the &quot;Compile once&quot;
         section then fails:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`node --disallow-code-generation-from-strings validate-users.mjs
 # Ajv first logs "Error compiling schema, function code: ..." with the
 # generated source, then throws:
@@ -552,7 +552,7 @@ EvalError: Code generation from strings disallowed for this context`}</code>
         the page never needs the <code>Function</code> constructor. A build
         script for the users schema:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import standaloneCode from "ajv/dist/standalone/index.js";
@@ -588,7 +588,7 @@ writeFileSync("validate-users.generated.cjs", standaloneCode(ajv, validate));`}<
       </p>
 
       <h2>Quick reference</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Problem</th>

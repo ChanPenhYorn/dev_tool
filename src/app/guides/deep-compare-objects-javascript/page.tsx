@@ -33,7 +33,7 @@ export default function Page() {
         objects are never equal. Comparing <code>JSON.stringify</code> output
         looks like a fix, but it depends on key order:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const a = { id: 1, name: "Ada" };
 const b = { name: "Ada", id: 1 };
 
@@ -44,7 +44,7 @@ JSON.stringify(a) === JSON.stringify(b);   // false: same data, different key or
         It also loses information. <code>undefined</code> properties disappear,{" "}
         <code>NaN</code> becomes <code>null</code> and dates become strings:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`JSON.stringify({ x: undefined, y: NaN, d: new Date(0) });
 // '{"y":null,"d":"1970-01-01T00:00:00.000Z"}'`}</code>
       </pre>
@@ -57,7 +57,7 @@ JSON.stringify(a) === JSON.stringify(b);   // false: same data, different key or
       <p>
         Node ships a correct deep comparison in <code>node:util</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import { isDeepStrictEqual } from "node:util";
 
 isDeepStrictEqual({ id: 1, name: "Ada" }, { name: "Ada", id: 1 }); // true
@@ -77,7 +77,7 @@ isDeepStrictEqual({ v: NaN }, { v: NaN });                       // true`}</code
         When you want to see the difference rather than a boolean,{" "}
         <code>assert.deepStrictEqual</code> throws with a readable diff:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import assert from "node:assert";
 
 assert.deepStrictEqual(
@@ -105,7 +105,7 @@ assert.deepStrictEqual(
         common choice is <code>isEqual</code> from lodash (MIT licence), which
         gives the same answers for the cases above:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import { isEqual } from "lodash";
 
 isEqual({ id: 1, name: "Ada" }, { name: "Ada", id: 1 }); // true
@@ -119,7 +119,7 @@ isEqual([1, 2], [2, 1]);                               // false`}</code>
         Vitest and Jest print a structural diff when an object assertion fails.
         The two matchers differ in one way that often surprises people:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`expect({ a: 1, b: undefined }).toEqual({ a: 1 });       // passes
 expect({ a: 1, b: undefined }).toStrictEqual({ a: 1 }); // fails
 
@@ -144,7 +144,7 @@ expect({ id: 1, plan: { seats: 5 } }).toEqual({ id: 1, plan: { seats: "5" } });
         (objects, arrays, strings, numbers, booleans and <code>null</code>), a
         recursive function is enough:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -179,7 +179,7 @@ function jsonDiff(before, after, path = "$", changes = []) {
 }`}</code>
       </pre>
       <p>Run it on two versions of an API response:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const staging = {
   id: 42,
   status: "active",
@@ -238,7 +238,7 @@ jsonDiff(staging, production);
         that only changed order produces noise. Two items swapped, one quantity
         changed:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const v1 = [{ id: "a", qty: 1 }, { id: "b", qty: 2 }];
 const v2 = [{ id: "b", qty: 3 }, { id: "a", qty: 1 }];
 
@@ -253,7 +253,7 @@ jsonDiff(v1, v2);
       <p>
         Index the items by a stable key first, and only the real change is left:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`function indexBy(items, key) {
   return Object.fromEntries(items.map((item) => [item[key], item]));
 }

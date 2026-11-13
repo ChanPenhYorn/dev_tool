@@ -27,7 +27,7 @@ export default function Page() {
       </p>
 
       <h2>Quick reference</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Message</th>
@@ -142,7 +142,7 @@ export default function Page() {
       </p>
 
       <h2>jwt must be provided</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify("", secret);        // JsonWebTokenError: jwt must be provided
 jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</code>
       </pre>
@@ -159,7 +159,7 @@ jwt.verify(undefined, secret); // JsonWebTokenError: jwt must be provided`}</cod
         steps. <code>jwt malformed</code> means it does not split into three
         parts:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify("abc", secret);       // jwt malformed
 jwt.verify("undefined", secret); // jwt malformed
 jwt.verify("null", secret);      // jwt malformed
@@ -177,7 +177,7 @@ jwt.verify(header + "." + payload, secret); // jwt malformed (no signature part)
         is not valid Base64URL-encoded JSON. The usual causes all add characters
         around a good token:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify("Bearer " + token, secret);     // invalid token
 jwt.verify(JSON.stringify(token), secret); // invalid token (quotes from JSON or localStorage)
 jwt.verify(token + "\\n", secret);          // invalid token (copied from a terminal)`}</code>
@@ -190,7 +190,7 @@ jwt.verify(token + "\\n", secret);          // invalid token (copied from a term
       </p>
 
       <h2>invalid signature</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(token, "other-secret"); // JsonWebTokenError: invalid signature`}</code>
       </pre>
       <p>
@@ -226,7 +226,7 @@ jwt.verify(token + "\\n", secret);          // invalid token (copied from a term
         jsonwebtoken checks that the token&apos;s <code>alg</code> header fits
         the key type and your <code>algorithms</code> option:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// RS256 token verified with a shared secret string
 jwt.verify(rs256Token, secret);     // invalid algorithm
 
@@ -247,7 +247,7 @@ jwt.verify(rs256Token, publicKey);  // { sub: '42', iat: ... }`}</code>
       </p>
 
       <h2>jwt signature is required</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const unsigned = jwt.sign({ sub: "1" }, null, { algorithm: "none" });
 jwt.verify(unsigned, secret); // JsonWebTokenError: jwt signature is required`}</code>
       </pre>
@@ -259,7 +259,7 @@ jwt.verify(unsigned, secret); // JsonWebTokenError: jwt signature is required`}<
       </p>
 
       <h2>secret or public key must be provided</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(token, process.env.JWT_SECRET); // JWT_SECRET not set
 // JsonWebTokenError: secret or public key must be provided`}</code>
       </pre>
@@ -271,7 +271,7 @@ jwt.verify(unsigned, secret); // JsonWebTokenError: jwt signature is required`}<
       </p>
 
       <h2>jwt expired, maxAge exceeded and jwt not active</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// exp one minute ago
 jwt.verify(expiredToken, secret);
 // TokenExpiredError: jwt expired   (err.expiredAt is a Date)
@@ -304,7 +304,7 @@ jwt.verify(futureToken, secret);
       </p>
 
       <h2>jwt audience invalid and jwt issuer invalid</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`jwt.verify(token, secret, { audience: "api://billing" });
 // JsonWebTokenError: jwt audience invalid. expected: api://billing
 
@@ -321,7 +321,7 @@ jwt.verify(token, secret, { issuer: "https://staging-auth.example.com" });
       <p>
         Signing fails with plain <code>Error</code> objects:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Message</th>
@@ -383,7 +383,7 @@ jwt.verify(token, secret, { issuer: "https://staging-auth.example.com" });
         Check the subclasses first, because they are also{" "}
         <code>JsonWebTokenError</code>s:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import jwt from "jsonwebtoken";
 
 const secret = process.env.JWT_SECRET;
@@ -420,7 +420,7 @@ verifyToken(\`Bearer \${expiredToken}\`); // { ok: false, error: 'token_expired'
         The <code>jose</code> library uses error classes with a stable{" "}
         <code>code</code> property instead:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Situation</th>

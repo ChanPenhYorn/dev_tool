@@ -25,7 +25,7 @@ export default function Page() {
       </p>
 
       <h2>What to check</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Check</th>
@@ -79,7 +79,7 @@ export default function Page() {
         does not match a <code>jq</code> filter, or the response is slower than
         a limit. It was tested with curl 8.7.1, jq 1.7.1 and bash 3.2 on macOS.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`#!/usr/bin/env bash
 # Usage: ./check-api.sh URL JQ_FILTER [MAX_SECONDS]
 set -euo pipefail
@@ -108,7 +108,7 @@ echo "OK $url: HTTP $code in \${time}s"`}</code>
       <p>
         Against the public test service httpbin.org it printed (timings vary):
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`$ ./check-api.sh https://httpbin.org/json '.slideshow.title == "Sample Slide Show"'
 OK https://httpbin.org/json: HTTP 200 in 1.152885s
 
@@ -147,7 +147,7 @@ FAIL https://nonexistent.invalid/: HTTP 000`}</code>
         Node.js 18 and later include <code>fetch</code>. This version was tested
         on Node.js 24.21.0:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Usage: node check-api.mjs URL
 const url = process.argv[2];
 const maxMs = 2000;
@@ -209,7 +209,7 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
         pages, checked on 2026-10-28. Plans change, so confirm on the linked
         page before you rely on a limit.
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Service</th>
@@ -253,7 +253,7 @@ console.log(\`OK \${url}: HTTP \${res.status} in \${ms} ms\`);`}</code>
               per month
             </td>
             <td>
-              <a href="https://www.checklyhq.com/docs/api-checks/assertions/">
+              <a href="https://www.checklyhq.com/docs/detect/synthetic-monitoring/api-checks/configuration/#assertions">
                 Assertions
               </a>{" "}
               cover status code, JSON body, text body, headers and response

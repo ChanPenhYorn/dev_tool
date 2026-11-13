@@ -23,7 +23,7 @@ export default function Page() {
         text is read. This guide covers all eight flags with examples whose
         output was checked on Node.js 24.21.0. Browsers use the same rules.
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Flag</th>
@@ -136,7 +136,7 @@ export default function Page() {
         Without <code>g</code>, matching stops at the first match. With it,
         string methods work on every match:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`"a-b-c".replace(/-/, "+");   // "a+b-c"
 "a-b-c".replace(/-/g, "+");  // "a+b+c"
 
@@ -150,7 +150,7 @@ export default function Page() {
         <em>and</em> its groups, use <code>matchAll</code>, which requires{" "}
         <code>g</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`[..."a1b22".matchAll(/(\d+)/g)].map((m) => [m[0], m.index]);
 // [ [ '1', 1 ], [ '22', 3 ] ]
 
@@ -171,7 +171,7 @@ export default function Page() {
         match ended in <code>lastIndex</code> and starts the next search from
         there:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const re = /a/g;
 re.test("a"); // true
 re.test("a"); // false: the search started at index 1
@@ -185,7 +185,7 @@ re.lastIndex; // 0: reset after the failed search`}</code>
       </p>
 
       <h2>i: ignore case</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`"cat Cat\\ncar".match(/cat/gi); // [ 'cat', 'Cat' ]`}</code>
       </pre>
       <p>
@@ -193,7 +193,7 @@ re.lastIndex; // 0: reset after the failed search`}</code>
         sign (U+212A), which looks like a capital K, folds to the letter{" "}
         <code>k</code> only in Unicode mode:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`/\\u212A/i.test("k");  // false
 /\\u212A/iu.test("k"); // true`}</code>
       </pre>
@@ -205,7 +205,7 @@ re.lastIndex; // 0: reset after the failed search`}</code>
         <code>^</code> and <code>$</code>; <code>s</code> changes the dot.
       </p>
       <h3>m: multiline</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`const text = "cat Cat\ncar";
 
 text.match(/^ca\w/g);   // [ 'cat' ]          ^ is the start of the whole text
@@ -223,7 +223,7 @@ text.match(/^ca\w/gm);  // [ 'cat', 'car' ]   ^ is the start of each line
         By default <code>.</code> matches any character <em>except</em> line
         terminators. <code>s</code> removes that exception:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`/a.b/.test("a\nb");      // false
 /a.b/s.test("a\nb");     // true
 /a[\s\S]b/.test("a\nb"); // true: the pre-2018 workaround
@@ -242,7 +242,7 @@ text.match(/^ca\w/gm);  // [ 'cat', 'car' ]   ^ is the start of each line
         emoji as two separate code units; with <code>u</code>, it sees one
         character:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`"😀".length;        // 2
 /^.$/.test("😀");   // false
 /^.$/u.test("😀");  // true`}</code>
@@ -251,7 +251,7 @@ text.match(/^ca\w/gm);  // [ 'cat', 'car' ]   ^ is the start of each line
         <code>u</code> is also required for Unicode property escapes. Without
         it, <code>{String.raw`\p{L}`}</code> is not a property at all:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`/\p{L}/.test("é");  // false
 /\p{L}/u.test("é"); // true`}</code>
       </pre>
@@ -259,7 +259,7 @@ text.match(/^ca\w/gm);  // [ 'cat', 'car' ]   ^ is the start of each line
         Matching words in scripts such as Khmer needs marks as well as letters,
         because vowel signs and the coeng are combining marks, not letters:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`"សួស្តី hello".match(/\p{L}+/gu);         // [ 'ស', 'ស', 'ត', 'hello' ]
 "សួស្តី hello".match(/[\p{L}\p{M}]+/gu);  // [ 'សួស្តី', 'hello' ]`}</code>
       </pre>
@@ -267,7 +267,7 @@ text.match(/^ca\w/gm);  // [ 'cat', 'car' ]   ^ is the start of each line
         Finally, <code>u</code> makes the syntax strict. Escapes that mean
         nothing are errors instead of being silently ignored:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`new RegExp("\\-").test("-"); // true
 new RegExp("\\-", "u");      // SyntaxError: Invalid regular expression: /\-/u: Invalid escape`}</code>
       </pre>
@@ -283,7 +283,7 @@ new RegExp("\\-", "u");      // SyntaxError: Invalid regular expression: /\-/u: 
         intersection (<code>&amp;&amp;</code>), and properties of strings such
         as <code>RGI_Emoji</code>, which match multi-code-point emoji:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`"abcdef".match(/[\p{L}--[aeiou]]/gv); // [ 'b', 'c', 'd', 'f' ]: letters minus vowels
 
 /^\p{RGI_Emoji}$/v.test("👍🏽");          // true: thumbs up + skin tone
@@ -304,7 +304,7 @@ new RegExp("a", "uv");                  // SyntaxError: Invalid flags supplied t
         where any unexpected character must be an error rather than silently
         skipped:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`function tokenize(src) {
   const token = /\s*(?:(\d+)|([-+*/()]))/y;
   const out = [];
@@ -326,7 +326,7 @@ tokenize("12 + x");       // SyntaxError: Unexpected character at 4`}</code>
         <code>exec</code>. And the same pattern with <code>g</code> instead of{" "}
         <code>y</code> silently jumps over the <code>x</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`[..."12 x 3".matchAll(/\s*(?:(\d+)|([-+*/()]))/g)].map((m) => m[0]);
 // [ '12', ' 3' ]: the "x" was skipped without an error`}</code>
       </pre>
@@ -338,7 +338,7 @@ tokenize("12 + x");       // SyntaxError: Unexpected character at 4`}</code>
         group, including named groups. It does not change what matches. Use it
         to highlight or replace parts of a string by position:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`const m = /(?<year>\d{4})-(?<month>\d{2})/d.exec("on 2026-11 ok");
 
 m.indices;        // [ [ 3, 10 ], [ 3, 7 ], [ 8, 10 ], groups: { ... } ]
@@ -350,7 +350,7 @@ m.indices.groups; // { year: [ 3, 7 ], month: [ 8, 10 ] }`}</code>
         A regex&apos;s flags are read-only. The <code>flags</code> property
         lists them in a fixed order, and each flag also has a boolean property:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`/x/gmi.flags; // "gim"
 
 const r = /x/dgimsuy;
@@ -363,7 +363,7 @@ r.hasIndices; // true`}</code>
         <code>RegExp</code> constructor with new flags replaces the old ones
         rather than adding to them:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`new RegExp(/x/g, "i").flags; // "i": g is gone
 new RegExp(/x/g, "gi").flags; // "gi"
 
@@ -383,7 +383,7 @@ new RegExp("x", "x");  // SyntaxError: Invalid flags supplied to RegExp construc
         pass <code>count</code>). The others map directly. Checked with Python
         3.9.6:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{String.raw`import re
 text = "cat Cat\ncar"
 

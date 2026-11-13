@@ -37,7 +37,7 @@ export default function Page() {
         The same data can be written with indentation for people or without any
         whitespace for machines:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   "id": 1024,
   "name": "Ada Lovelace",
@@ -54,7 +54,7 @@ export default function Page() {
 {"id":1024,"name":"Ada Lovelace","roles":["admin","editor"],"settings":{"theme":"dark","beta":false}}`}</code>
       </pre>
       <p>For this small document, the size in bytes is:</p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Style</th>
@@ -108,7 +108,7 @@ export default function Page() {
         parser does not keep is lost. Numbers are where this shows. The same
         input gives three different results:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Input:   {"score": 1.0, "big": 1e2, "id": 12345678901234567890}
 
 jq:      {"score":1.0,"big":1E+2,"id":12345678901234567890}
@@ -145,7 +145,7 @@ Node.js: {"score":1,"big":100,"id":12345678901234567000}`}</code>
       </p>
 
       <h2>Format and validate in the terminal</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`# jq: pretty-print (default 2 spaces), sort keys, or minify
 jq . data.json
 jq --sort-keys --indent 4 . data.json
@@ -163,7 +163,7 @@ node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0, "ut
         print where the parser stopped. For{" "}
         <code>{`{"name": "Ada", "active": true,}`}</code>:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Tool</th>
@@ -210,7 +210,7 @@ node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0, "ut
         Parse inside a <code>try</code> block and report the error message,
         which already includes the position. In JavaScript or TypeScript:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`function parseJsonSafely(text) {
   try {
     return { ok: true, value: JSON.parse(text) };
@@ -220,7 +220,7 @@ node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0, "ut
 }`}</code>
       </pre>
       <p>In Python:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import json
 
 try:
@@ -242,7 +242,7 @@ except json.JSONDecodeError as e:
         Broken configuration files are cheap to catch before they are deployed.
         This shell loop stops at the first invalid file and names it:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`for f in config/*.json; do
   jq empty "$f" || { echo "Invalid JSON: $f"; exit 1; }
 done`}</code>

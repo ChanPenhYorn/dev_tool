@@ -131,3 +131,13 @@ describe("helpers", () => {
     );
   });
 });
+
+describe("byte order mark", () => {
+  it("keeps a leading UTF-8 BOM in the decoded text", () => {
+    const r = decodeBase64("77u/aGk=");
+    expect(r.ok && r.text).toBe("﻿hi");
+    expect(r.ok && Buffer.from(r.text ?? "").toString("base64")).toBe(
+      "77u/aGk=",
+    );
+  });
+});

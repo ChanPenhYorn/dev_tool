@@ -37,7 +37,7 @@ export default function Page() {
           </p>
 
           <h2>Which mode should I use?</h2>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Mode</th>
@@ -107,7 +107,7 @@ export default function Page() {
           </p>
 
           <h2>Encoding in code</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`// JavaScript
 encodeURIComponent("a b&c");             // "a%20b%26c"
 new URLSearchParams({ q: "a b&c" }).toString(); // "q=a+b%26c"

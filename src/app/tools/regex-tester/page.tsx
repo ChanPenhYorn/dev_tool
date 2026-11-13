@@ -91,7 +91,7 @@ export default function Page() {
             table covers the parts you will use most often.
           </p>
           <div className="overflow-x-auto">
-            <table>
+            <table tabIndex={0}>
               <thead>
                 <tr>
                   <th>Syntax</th>
@@ -183,7 +183,7 @@ export default function Page() {
           {REGEX_EXAMPLES.map((ex) => (
             <div key={ex.id}>
               <h3>{ex.title}</h3>
-              <pre>
+              <pre tabIndex={0}>
                 <code>{`/${ex.pattern}/${ex.flags}`}</code>
               </pre>
               <p>
@@ -219,7 +219,7 @@ export default function Page() {
           </p>
 
           <h2>Using the result in JavaScript</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`const re = /(?<year>\\d{4})-(?<month>\\d{2})/g;
 const text = "2026-10 and 2027-01";
 

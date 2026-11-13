@@ -33,14 +33,14 @@ export default function Page() {
       <p>
         These three bytes are not valid UTF-8 text, so they are a useful test:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const bytes = Uint8Array.from([0xfb, 0xff, 0xbf]);
 
 Buffer.from(bytes).toString("base64");    // "+/+/"
 Buffer.from(bytes).toString("base64url"); // "-_-_"`}</code>
       </pre>
       <p>Only two characters change:</p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Value</th>
@@ -101,7 +101,7 @@ Buffer.from(bytes).toString("base64url"); // "-_-_"`}</code>
         characters so the output length is a multiple of four. The padding
         carries no data; it only marks the missing bytes.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Buffer.from("Ada").toString("base64");    // "QWRh"
 Buffer.from("Ad").toString("base64");     // "QWQ="
 Buffer.from("A").toString("base64");      // "QQ=="`}</code>
@@ -114,7 +114,7 @@ Buffer.from("A").toString("base64");      // "QQ=="`}</code>
       </p>
 
       <h2>Decoding in Node.js</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const fromUrl = Buffer.from("-_-_", "base64url");
 console.log([...fromUrl]); // [251, 255, 191]
 
@@ -132,7 +132,7 @@ console.log([...fromStandard]); // [251, 255, 191]`}</code>
         <code>atob</code> and <code>btoa</code> only understand the standard
         alphabet. Convert before calling them:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`function base64UrlToBytes(value) {
   const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");

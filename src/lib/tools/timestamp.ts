@@ -59,8 +59,11 @@ export function timestampToDate(
   if (resolved === "us" || resolved === "ns") {
     const big = BigInt(intPart);
     const div = BigInt(PER_MS[resolved]);
-    ms = Number(big / div);
-    truncated = big % div !== BigInt(0) || fracPart !== "";
+    const rest = big % div !== BigInt(0) || /[1-9]/.test(fracPart);
+    // Round toward negative infinity, so -1500 µs is .998, not .999: the
+    // shown millisecond must not be later than the instant.
+    ms = Number(big / div) - (rest && intPart.startsWith("-") ? 1 : 0);
+    truncated = rest || fracPart !== "";
   } else if (resolved === "s" && fracPart !== "") {
     // Scale the digits rather than the float, so 1.005 s is 1005 ms.
     const sign = intPart.startsWith("-") ? -1 : 1;
@@ -68,11 +71,12 @@ export function timestampToDate(
       Number(intPart) * 1000 +
       sign * Number(fracPart.padEnd(3, "0").slice(0, 3));
     truncated = /[1-9]/.test(fracPart.slice(3));
+    if (truncated && sign < 0) ms -= 1;
   } else {
     ms = Number(text) / PER_MS[resolved];
     if (!Number.isInteger(ms)) {
       truncated = true;
-      ms = Math.trunc(ms);
+      ms = Math.floor(ms);
     }
   }
 

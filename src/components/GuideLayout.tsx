@@ -141,7 +141,7 @@ export function GuideLayout({
               <li key={s}>
                 <Link
                   href={`/tools/${s}/`}
-                  className="text-accent hover:underline"
+                  className="text-accent underline underline-offset-2"
                 >
                   {tool.name}
                 </Link>{" "}

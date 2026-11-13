@@ -50,7 +50,7 @@ export default function Page() {
       </p>
 
       <h2>Strings with an offset: the easy case</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// A string with an offset (or Z) is unambiguous.
 new Date("2026-10-28T14:00:00+07:00").toISOString();
 // "2026-10-28T07:00:00.000Z"
@@ -61,7 +61,7 @@ new Date("2026-10-28T07:00:00Z").toLocaleString("en-GB", {
 });
 // "28/10/2026, 14:00:00"`}</code>
       </pre>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`-- SQLite converts an ISO string with an offset to UTC
 SELECT datetime('2026-10-28T14:00:00+07:00');   -- 2026-10-28 07:00:00
 SELECT unixepoch('2026-10-28T14:00:00+07:00');  -- 1793170800
@@ -75,7 +75,7 @@ SELECT datetime(1793170800, 'unixepoch');       -- 2026-10-28 07:00:00`}</code>
       </p>
 
       <h2>Strings without an offset depend on the machine</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Input</th>
@@ -122,7 +122,7 @@ SELECT datetime(1793170800, 'unixepoch');       -- 2026-10-28 07:00:00`}</code>
       <p>
         <code>zoneinfo</code> is in the standard library from Python 3.9:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -150,7 +150,7 @@ datetime(2026, 10, 28, 7, 0, tzinfo=timezone.utc).astimezone(ZoneInfo("Asia/Phno
         This function uses only <code>Intl</code>, and gave the same results as
         Python for every case in the DST table below:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Offset (minutes east of UTC) of a time zone at a given instant.
 function offsetMinutes(timeZone, ms) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -196,7 +196,7 @@ zonedTimeToUtc(2026, 12, 1, 9, 0, "America/New_York").toISOString();
         back, some happen twice. Results from Python&apos;s{" "}
         <code>zoneinfo</code> and the JavaScript function above:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Wall-clock time</th>

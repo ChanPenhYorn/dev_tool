@@ -28,7 +28,7 @@ export default function Page() {
       </p>
 
       <h2>Quick lookup</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>The API sends</th>
@@ -98,7 +98,7 @@ export default function Page() {
         <code>Z</code> or an offset, the result is a UTC <code>DateTime</code>{" "}
         for that exact instant:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime.parse('2026-10-28T07:00:00Z');       // 2026-10-28 07:00:00.000Z
 DateTime.parse('2026-10-28T14:00:00+07:00');  // 2026-10-28 07:00:00.000Z
 DateTime.parse('2026-10-28 14:00:00');        // a space instead of T also works
@@ -115,7 +115,7 @@ DateTime.parse('2026-10-28');                 // midnight, local time`}</code>
         A string with no <code>Z</code> and no offset is read in the
         device&apos;s time zone. On a phone set to UTC+7:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final d = DateTime.parse('2026-10-28T14:00:00');
 d.isUtc;    // false
 d.toUtc();  // 2026-10-28 07:00:00.000Z`}</code>
@@ -138,7 +138,7 @@ d.toUtc();  // 2026-10-28 07:00:00.000Z`}</code>
         <code>DateTime.parse</code> accepts only ISO 8601-style strings.
         Anything else throws:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime.parse('28/10/2026');
 // FormatException: Invalid date format
 // 28/10/2026
@@ -156,7 +156,7 @@ DateTime.parse('');
         from <code>package:intl</code>. Its <code>parse</code> returns local
         time and <code>parseUtc</code> returns UTC:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:intl/intl.dart';
 
 DateFormat('dd/MM/yyyy').parse('28/10/2026');     // 2026-10-28 00:00:00.000
@@ -182,7 +182,7 @@ DateFormat('dd/MM/yyyy').parseStrict('2026-10-28');
         <code>DateTime.fromMillisecondsSinceEpoch</code> expects milliseconds.
         Passing seconds does not throw; it gives a date in January 1970:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime.fromMillisecondsSinceEpoch(1793170800, isUtc: true);
 // 1970-01-21 18:06:10.800Z  (seconds read as milliseconds)
 
@@ -212,7 +212,7 @@ date.millisecondsSinceEpoch ~/ 1000;  // 1793170800`}</code>
         local <code>DateTime</code> comes out with no offset at all, so the
         server cannot tell which instant you meant:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime(2026, 10, 28, 14).toIso8601String();
 // 2026-10-28T14:00:00.000     (local, no offset)
 
@@ -229,7 +229,7 @@ DateTime(2026, 10, 28, 14).toUtc().toIso8601String();
         A plain Dart model, with a required and an optional date, that sends UTC
         back to the server:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class Order {
   final int id;
   final DateTime createdAt;
@@ -283,7 +283,7 @@ DateTime(2026, 10, 28, 14).toUtc().toIso8601String();
         If the value is not a string at all, the cast fails before{" "}
         <code>DateTime.parse</code> runs:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime.parse(json['created_at'] as String);
 // type 'int' is not a subtype of type 'String' in type cast   (a Unix timestamp)
 // type 'Null' is not a subtype of type 'String' in type cast  (missing or null)`}</code>
@@ -304,7 +304,7 @@ DateTime(2026, 10, 28, 14).toUtc().toIso8601String();
         instant and the UTC/local flag match. Use <code>isAtSameMomentAs</code>,{" "}
         <code>isBefore</code> and <code>isAfter</code> to compare instants:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final a = DateTime.parse('2026-10-28T07:00:00Z');
 final b = a.toLocal();
 

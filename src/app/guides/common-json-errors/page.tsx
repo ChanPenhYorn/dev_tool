@@ -29,7 +29,7 @@ export default function Page() {
         Each JavaScript engine words errors differently. For the input{" "}
         <code>{`{"a": 1,}`}</code>:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Environment</th>
@@ -96,7 +96,7 @@ export default function Page() {
         the same thing in other words. The text you parsed is usually not JSON
         at all:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>What was parsed</th>
@@ -176,7 +176,7 @@ export default function Page() {
         <code>(line 1 column 9)</code>; the wording can change between versions,
         so match the pattern and position, not only the exact text.
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Input</th>
@@ -266,7 +266,7 @@ export default function Page() {
       </table>
 
       <h2>1. Trailing commas</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ "name": "Ada", "active": true, }   ✗
 [1, 2, 3,]                           ✗
 { "name": "Ada", "active": true }    ✓`}</code>
@@ -280,7 +280,7 @@ export default function Page() {
       </p>
 
       <h2>2. Single quotes</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ 'name': 'Ada' }    ✗
 { "name": "Ada" }    ✓`}</code>
       </pre>
@@ -292,7 +292,7 @@ export default function Page() {
       </p>
 
       <h2>3. Unquoted keys</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ name: "Ada" }      ✗
 { "name": "Ada" }    ✓`}</code>
       </pre>
@@ -302,7 +302,7 @@ export default function Page() {
       </p>
 
       <h2>4. Comments</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   // the user's display name   ✗
   "name": "Ada"
@@ -318,7 +318,7 @@ export default function Page() {
       </p>
 
       <h2>5. Raw line breaks and tabs inside strings</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ "address": "1 Main St
 Springfield" }                       ✗
 { "address": "1 Main St\\nSpringfield" }  ✓`}</code>
@@ -330,7 +330,7 @@ Springfield" }                       ✗
       </p>
 
       <h2>6. Invalid escape sequences</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ "path": "C:\\Users\\ada" }      ✗  (\\U is not a valid escape)
 { "path": "C:\\\\Users\\\\ada" }  ✓`}</code>
       </pre>
@@ -341,7 +341,7 @@ Springfield" }                       ✗
       </p>
 
       <h2>7. Values JavaScript allows but JSON does not</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{ "a": undefined, "b": NaN, "c": Infinity, "d": 0x1F, "e": 012, "f": .5 }   ✗
 { "a": null,      "b": null, "c": null,     "d": 31,   "e": 12,  "f": 0.5 }  ✓`}</code>
       </pre>
@@ -355,7 +355,7 @@ Springfield" }                       ✗
       </p>
 
       <h2>8. Multiple top-level values</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{"id": 1}
 {"id": 2}          ✗ as a single JSON document`}</code>
       </pre>
@@ -374,7 +374,7 @@ Springfield" }                       ✗
         middle of a document. Re-save the file as UTF-8 without BOM, or strip
         the character before parsing:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const data = JSON.parse(text.replace(/^\\uFEFF/, ""));`}</code>
       </pre>
 
@@ -385,7 +385,7 @@ Springfield" }                       ✗
         or a proxy message — instead of JSON. Check the HTTP status code and the{" "}
         <code>Content-Type</code> header before parsing:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const res = await fetch(url);
 if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
   throw new Error(\`Expected JSON, got \${res.status}: \${(await res.text()).slice(0, 200)}\`);

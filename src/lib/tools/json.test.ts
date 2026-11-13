@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   describeEngineError,
   describeParseError,
-  findUnsafeIntegers,
+  findLossyNumbers,
+  reformattedNumber,
   formatJson,
   jsonStats,
   minifyJson,
@@ -116,26 +117,57 @@ describe("formatJson / minifyJson", () => {
   });
 });
 
-describe("findUnsafeIntegers", () => {
+describe("findLossyNumbers", () => {
   it("flags integers beyond Number.MAX_SAFE_INTEGER", () => {
     expect(
-      findUnsafeIntegers(
-        '{"id": 12345678901234567890, "ok": 9007199254740991}',
-      ),
+      findLossyNumbers('{"id": 12345678901234567890, "ok": 9007199254740991}'),
     ).toEqual(["12345678901234567890"]);
-    expect(findUnsafeIntegers('{"n": -9007199254740993}')).toEqual([
+    expect(findLossyNumbers('{"n": -9007199254740993}')).toEqual([
       "-9007199254740993",
     ]);
   });
 
-  it("ignores digits inside strings and decimals", () => {
+  it("ignores digits inside strings", () => {
+    expect(findLossyNumbers('{"s": "12345678901234567890"}')).toEqual([]);
+    expect(findLossyNumbers('{"s": "a \\" 12345678901234567890"}')).toEqual([]);
+  });
+});
+
+describe("findLossyNumbers beyond integers", () => {
+  it("flags overflow, underflow, -0 and lost decimal digits", () => {
     expect(
-      findUnsafeIntegers(
-        '{"s": "12345678901234567890", "f": 1.2345678901234567890}',
+      findLossyNumbers(
+        "[1e400, -1e400, 1e-400, -0, 0.10000000000000000000001, 9007199254740993.0, 1.2345678901234567890]",
+        10,
+      ),
+    ).toEqual([
+      "1e400",
+      "-1e400",
+      "1e-400",
+      "-0",
+      "0.10000000000000000000001",
+      "9007199254740993.0",
+      "1.2345678901234567890",
+    ]);
+  });
+
+  it("does not flag numbers that only change spelling", () => {
+    expect(
+      findLossyNumbers(
+        "[1.0, 1E2, 100e-2, 0.0, 0e5, 1.5e-7, 1e21, 123.456, -0.5, 9007199254740991, 0.1]",
       ),
     ).toEqual([]);
-    expect(findUnsafeIntegers('{"s": "a \\" 12345678901234567890"}')).toEqual(
-      [],
+  });
+
+  it("reports each literal once", () => {
+    expect(findLossyNumbers("[1e400, 1e400]")).toEqual(["1e400"]);
+  });
+
+  it("shows what the reformatted output contains", () => {
+    expect(reformattedNumber("1e400")).toBe("null");
+    expect(reformattedNumber("-0")).toBe("0");
+    expect(reformattedNumber("12345678901234567890")).toBe(
+      "12345678901234567000",
     );
   });
 });

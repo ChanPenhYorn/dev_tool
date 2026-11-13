@@ -216,3 +216,27 @@ describe("naming", () => {
     expect(singular("analysis")).toBe("analysis");
   });
 });
+
+describe("names that break freezed output", () => {
+  it("renames fields that hide names the generated code calls", () => {
+    for (const [key, field] of [
+      ["override", "overrideValue"],
+      ["identical", "identicalValue"],
+      ["copy_with", "copyWithValue"],
+      ["pragma", "pragmaValue"],
+      ["freezed", "freezedValue"],
+    ]) {
+      expect(toFieldName(key)).toBe(field);
+      expect(code(`{"${key}":1,"name":"a"}`, { style: "freezed" })).toContain(
+        `@JsonKey(name: '${key}')`,
+      );
+    }
+  });
+
+  it("does not create a class named after another class's CopyWith", () => {
+    const out = code('{"_$root":{"a":1},"root_copy_with":{"b":2}}', {
+      style: "freezed",
+    });
+    expect(out).not.toMatch(/class RootCopyWith\b/);
+  });
+});

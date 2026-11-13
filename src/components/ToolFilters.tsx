@@ -71,9 +71,7 @@ export function ToolFilters({
               }`}
             >
               {item}
-              <span className={active ? "ml-1 opacity-80" : "ml-1 opacity-60"}>
-                {count}
-              </span>
+              <span className="ml-1">{count}</span>
             </button>
           );
         })}

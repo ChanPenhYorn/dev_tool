@@ -38,7 +38,7 @@ export default function Page() {
         A generator can only infer types from what you paste. Here are two items
         from a product list, copied as they came from the API:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`[
   {
     "id": 101,
@@ -67,14 +67,14 @@ export default function Page() {
         Generate the model from the second item alone and it looks reasonable,
         but it is wrong in four places. It contains these lines:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`price: json['price'] as int,                        // 5 looked like an int
 discount: (json['discount'] as num).toDouble(),     // never null in this item
 tags: json['tags'] as List<dynamic>,                // [] says nothing about the items
 note: json['note'] as String,                       // missing from other items`}</code>
       </pre>
       <p>Decoding the first item with that model fails on the price:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`type 'double' is not a subtype of type 'int' in type cast`}</code>
       </pre>
       <p>
@@ -82,7 +82,7 @@ note: json['note'] as String,                       // missing from other items`
         next field instead, because the first item&apos;s discount is{" "}
         <code>null</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`type 'Null' is not a subtype of type 'num' in type cast`}</code>
       </pre>
       <p>
@@ -103,7 +103,7 @@ note: json['note'] as String,                       // missing from other items`
         <code>verified</code> and <code>color</code> are nullable because only
         one item has them):
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class Product {
   final int id;
   final String name;
@@ -161,7 +161,7 @@ note: json['note'] as String,                       // missing from other items`
       </p>
 
       <h2>Required or nullable: the rules</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>In your samples, the key is</th>
@@ -223,7 +223,7 @@ note: json['note'] as String,                       // missing from other items`
         exactly like a key whose value is JSON <code>null</code>. Only{" "}
         <code>containsKey</code> tells them apart:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final missing = jsonDecode('{"id": 1}') as Map<String, dynamic>;
 final explicit = jsonDecode('{"id": 1, "note": null}') as Map<String, dynamic>;
 
@@ -244,7 +244,7 @@ print(explicit.containsKey('note'));   // true`}</code>
         When a missing value has an obvious meaning, such as an empty list or
         zero stock, a default keeps the field non-nullable:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final stock = json['stock'] as int? ?? 0;
 final tags = (json['tags'] as List<dynamic>? ?? const [])
     .map((e) => e as String)
@@ -263,7 +263,7 @@ final tags = (json['tags'] as List<dynamic>? ?? const [])
         before it is read&quot;. For JSON fields that is the same promise as a
         non-nullable type, checked later and further from the cause:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class Order {
   late final String note;
 
@@ -288,7 +288,7 @@ void main() {
         JSON has one number type, but <code>jsonDecode</code> picks a Dart type
         from how the number is written:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final json = jsonDecode('{"a": 1, "b": 1.0, "c": 1e3}') as Map<String, dynamic>;
 
 json['a'].runtimeType;   // int
@@ -304,7 +304,7 @@ json['c'].runtimeType;   // double (1000.0)`}</code>
         the day the price is <code>5</code>. Read any field that can be
         fractional through <code>num</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`price: (json['price'] as num).toDouble(),
 discount: (json['discount'] as num?)?.toDouble(),`}</code>
       </pre>
@@ -331,7 +331,7 @@ discount: (json['discount'] as num?)?.toDouble(),`}</code>
         object needs its own <code>fromJson</code> call, and each list needs a{" "}
         <code>map</code> over its items:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`seller: Seller.fromJson(json['seller'] as Map<String, dynamic>),
 variants: (json['variants'] as List<dynamic>)
     .map((e) => Variant.fromJson(e as Map<String, dynamic>))
@@ -345,7 +345,7 @@ tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),`}</code>
         <code>List&lt;dynamic&gt;</code>. When the nested object or the list can
         be <code>null</code> or missing, the generator checks before converting:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`seller: json['seller'] == null ? null : Seller.fromJson(json['seller'] as Map<String, dynamic>),
 variants: (json['variants'] as List<dynamic>?)?.map((e) => Variant.fromJson(e as Map<String, dynamic>)).toList(),
 
@@ -368,7 +368,7 @@ variants: (json['variants'] as List<dynamic>?)?.map((e) => Variant.fromJson(e as
         a default list, and <code>toJson</code> leaving out <code>null</code>{" "}
         values instead of sending them:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`class Order {
   final int id;
   final double total;
@@ -451,7 +451,7 @@ variants: (json['variants'] as List<dynamic>?)?.map((e) => Variant.fromJson(e as
         covers package setup, build_runner and freezed pitfalls in detail.
       </p>
       <p>They differ in what you maintain by hand:</p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Style</th>
@@ -497,7 +497,7 @@ variants: (json['variants'] as List<dynamic>?)?.map((e) => Variant.fromJson(e as
         This version of the <code>Order</code> model uses a default list and
         leaves out <code>null</code> values:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:json_annotation/json_annotation.dart';
 
 part 'order.g.dart';
@@ -529,7 +529,7 @@ class Order {
         <code>dart run build_runner build</code> generates this{" "}
         <code>fromJson</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Order _$OrderFromJson(Map<String, dynamic> json) => Order(
   id: (json['id'] as num).toInt(),
   total: (json['total'] as num).toDouble(),

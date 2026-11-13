@@ -9,7 +9,13 @@ import {
   type ReactNode,
 } from "react";
 import { takeHandoff } from "@/lib/handoff";
-import { findUnsafeIntegers, parseJson } from "@/lib/tools/json";
+import {
+  findLossyNumbers,
+  isTooDeep,
+  parseJson,
+  reformattedNumber,
+  TOO_DEEP_MESSAGE,
+} from "@/lib/tools/json";
 import {
   diffJson,
   parseKeyList,
@@ -121,14 +127,26 @@ export function JsonDiff({
         ok: false as const,
         leftError: a.ok ? null : a.error,
         rightError: b.ok ? null : b.error,
+        tooDeep: false,
       };
-    const entries = diffJson(a.value, b.value, {
-      arrayMode,
-      arrayKey: arrayKey.trim(),
-      ignoreKeys: parseKeyList(ignoreKeys),
-    });
+    let entries: DiffEntry[];
+    try {
+      entries = diffJson(a.value, b.value, {
+        arrayMode,
+        arrayKey: arrayKey.trim(),
+        ignoreKeys: parseKeyList(ignoreKeys),
+      });
+    } catch (err) {
+      if (!isTooDeep(err)) throw err;
+      return {
+        ok: false as const,
+        leftError: null,
+        rightError: null,
+        tooDeep: true,
+      };
+    }
     const unsafe = [
-      ...new Set([...findUnsafeIntegers(left), ...findUnsafeIntegers(right)]),
+      ...new Set([...findLossyNumbers(left), ...findLossyNumbers(right)]),
     ];
     return { ok: true as const, entries, counts: summarize(entries), unsafe };
   }, [left, right, arrayMode, arrayKey, ignoreKeys]);
@@ -292,17 +310,19 @@ export function JsonDiff({
             {state.rightError && (
               <ErrorLine side="Changed" error={state.rightError} />
             )}
+            {state.tooDeep && <Alert tone="error">{TOO_DEEP_MESSAGE}</Alert>}
           </div>
         )}
         {state?.ok && state.unsafe.length > 0 && (
           <Alert tone="warning">
-            Large integers such as{" "}
-            <code className="font-mono">{state.unsafe[0]}</code> exceed
-            JavaScript&apos;s safe integer range and are rounded before
-            comparing (to{" "}
-            <code className="font-mono">{String(Number(state.unsafe[0]))}</code>
-            ). Two different values can therefore look equal. Compare such IDs
-            as strings.
+            Numbers such as <code className="font-mono">{state.unsafe[0]}</code>{" "}
+            cannot be stored exactly by JavaScript and change before comparing
+            (to{" "}
+            <code className="font-mono">
+              {reformattedNumber(state.unsafe[0])}
+            </code>
+            ). Two different values can therefore look equal. Compare such
+            values as strings.
           </Alert>
         )}
         {state?.ok && state.entries.length === 0 && (
@@ -340,7 +360,10 @@ export function JsonDiff({
                 <CopyButton text={report} label="Copy report" />
               </div>
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div
+              tabIndex={0}
+              className="overflow-x-auto rounded-lg border border-border"
+            >
               <table className="w-full min-w-[40rem] text-left text-sm">
                 <caption className="sr-only">
                   Differences between the two JSON documents

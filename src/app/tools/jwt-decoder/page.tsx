@@ -62,7 +62,7 @@ export default function Page() {
           </p>
 
           <h2>Registered claims</h2>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Claim</th>
@@ -156,7 +156,7 @@ export default function Page() {
           </ul>
 
           <h2>Decoding a JWT in code</h2>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`// JavaScript (browser or Node 16+) – decode only, no verification
 const [, payload] = token.split(".");
 const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));

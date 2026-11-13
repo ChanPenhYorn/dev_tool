@@ -274,3 +274,33 @@ describe("parseTransform", () => {
     expect(() => parseTransform("perspective(3)")).toThrow(/Unsupported/);
   });
 });
+
+describe("audit regressions", () => {
+  it("draws an <svg> pasted from HTML without xmlns", () => {
+    const r = convert(
+      '<svg viewBox="0 0 10 10"><rect width="5" height="5"/></svg>',
+    );
+    expect(r.code).toContain("..lineTo(5, 5)");
+  });
+
+  it("does not round a small viewBox to zero", () => {
+    const r = svgToFlutter(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0.4 0.4"><rect width="0.2" height="0.2"/></svg>',
+      { className: "IconPainter", precision: 0 },
+    );
+    if (!r.ok) throw new Error(r.error);
+    expect(r.code).not.toMatch(/size\.width \/ 0[,)]/);
+    expect(r.code).toContain("size.width / 0.4");
+  });
+
+  it("does not name the painter after a Flutter type it uses", () => {
+    for (const name of ["Path", "Paint", "Canvas", "Size"]) {
+      const r = svgToFlutter(wrap('<path d="M0 0h1v1z"/>'), {
+        className: name,
+        precision: 2,
+      });
+      if (!r.ok) throw new Error(r.error);
+      expect(r.code).toContain(`class ${name}Painter extends CustomPainter`);
+    }
+  });
+});

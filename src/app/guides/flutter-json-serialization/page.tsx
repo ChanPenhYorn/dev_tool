@@ -34,7 +34,7 @@ export default function Page() {
 
       <h2>One response, two models</h2>
       <p>Both examples decode this payload:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`{
   "id": 101,
   "full_name": "Ada Lovelace",
@@ -52,7 +52,7 @@ export default function Page() {
         generated code. Add the runtime annotation package and the two build
         packages:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`dependencies:
   json_annotation: 4.12.0
 
@@ -64,7 +64,7 @@ dev_dependencies:
         The class stays hand-written. The annotations supply the JSON names and
         the generator supplies the two methods:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:json_annotation/json_annotation.dart';
 
 part 'json_serializable_user.g.dart';
@@ -116,14 +116,14 @@ class JsonTeam {
 }`}</code>
       </pre>
       <p>Run the generator after adding or changing a model:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`dart run build_runner build`}</code>
       </pre>
       <p>
         For the root class, the generated <code>fromJson</code> is the same
         casts you would write by hand:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`JsonUser _$JsonUserFromJson(Map<String, dynamic> json) => JsonUser(
   id: (json['id'] as num).toInt(),
   fullName: json['full_name'] as String,
@@ -148,7 +148,7 @@ class JsonTeam {
         unions or pattern matching. Freezed generates the class body and can
         hand JSON to json_serializable:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`dependencies:
   freezed_annotation: 3.1.0
   json_annotation: 4.12.0
@@ -162,7 +162,7 @@ dev_dependencies:
         Freezed 4 requires an <code>abstract class</code>, two <code>part</code>{" "}
         files and a const factory:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'freezed_user.freezed.dart';
@@ -201,7 +201,7 @@ abstract class FreezedTeam with _$FreezedTeam {
         annotation sits on a factory constructor, not a class, so the analyzer
         reports <code>invalid_annotation_target</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`analyzer:
   errors:
     invalid_annotation_target: ignore`}</code>
@@ -215,7 +215,7 @@ abstract class FreezedTeam with _$FreezedTeam {
         The generated class gives value equality and <code>copyWith</code>{" "}
         without extra code:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final a = FreezedUser.fromJson(jsonDecode(payload) as Map<String, dynamic>);
 final b = FreezedUser.fromJson(jsonDecode(payload) as Map<String, dynamic>);
 
@@ -229,7 +229,7 @@ print(a.copyWith(score: 5) == a); // false`}</code>
         A model is not finished until it decodes a real response and encodes
         back to the same shape. This test works for either class:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`final user = JsonUser.fromJson(
   jsonDecode(payload) as Map<String, dynamic>,
 );
@@ -257,7 +257,7 @@ expect(encoded, contains('"last_seen":null'));`}</code>
         plain map at every level. Without it, a nested model appears as an
         object:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Without explicitToJson: true
 {team: Instance of 'JsonTeam'}
 
@@ -280,7 +280,7 @@ expect(encoded, contains('"last_seen":null'));`}</code>
       </p>
 
       <h3>3. DateTime.parse throws on bad input</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`DateTime.parse('not-a-date');
 // FormatException: Invalid date format
 
@@ -316,7 +316,7 @@ DateTime.parse('2026-10-28T07:00:00');
         use the plain command. If stale generated files still cause trouble,
         clean and rebuild:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`dart run build_runner clean
 dart run build_runner build`}</code>
       </pre>
@@ -330,7 +330,7 @@ dart run build_runner build`}</code>
       </p>
 
       <h2>Which one should you use?</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Need</th>

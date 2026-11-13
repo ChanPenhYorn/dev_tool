@@ -45,7 +45,7 @@ export default function Page() {
         physically elapsed since 1970 (see the last section).
       </p>
       <h3>Unix timestamp examples</h3>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Timestamp (seconds)</th>
@@ -113,7 +113,7 @@ export default function Page() {
         <code>1700000000</code> is the same instant everywhere on Earth. Time
         zones only appear when you convert it into a human-readable date:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Zone</th>
@@ -190,7 +190,7 @@ export default function Page() {
 
       <h2>Converting correctly in common languages</h2>
       <h3>JavaScript</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`// Current time
 Date.now();                          // milliseconds
 Math.floor(Date.now() / 1000);       // seconds
@@ -212,7 +212,7 @@ Date.parse("2023-11-14T22:13:20Z") / 1000;   // 1700000000`}</code>
       </p>
 
       <h3>Python</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import time
 from datetime import datetime, timezone
 
@@ -232,7 +232,7 @@ datetime(2023, 11, 14, 22, 13, 20, tzinfo=timezone.utc).timestamp()
       </p>
 
       <h3>SQL</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`-- PostgreSQL
 SELECT to_timestamp(1700000000);                -- timestamptz
 SELECT extract(epoch FROM now())::bigint;       -- seconds
@@ -243,7 +243,7 @@ SELECT UNIX_TIMESTAMP();`}</code>
       </pre>
 
       <h3>Shell</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`date +%s                     # current time in seconds
 date -u -d @1700000000       # GNU/Linux
 date -u -r 1700000000        # macOS / BSD`}</code>

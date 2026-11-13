@@ -61,7 +61,7 @@ export default function Page() {
         The three most common encoders agree on letters, digits and{" "}
         <code>- . _</code>, but not on everything else:
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>Character</th>
@@ -358,7 +358,7 @@ export default function Page() {
         JavaScript has two built-in functions, and they are for different jobs.
         With the same input:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const s = "price=10€ & tax/fee?";
 
 encodeURIComponent(s); // "price%3D10%E2%82%AC%20%26%20tax%2Ffee%3F"
@@ -395,7 +395,7 @@ encodeURI(s);          // "price=10%E2%82%AC%20&%20tax/fee?"`}</code>
         format, <code>application/x-www-form-urlencoded</code>, where a space is
         written as <code>+</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`new URLSearchParams({ q: "price=10€ & tax/fee?" }).toString();
 // "q=price%3D10%E2%82%AC+%26+tax%2Ffee%3F"`}</code>
       </pre>
@@ -403,7 +403,7 @@ encodeURI(s);          // "price=10%E2%82%AC%20&%20tax/fee?"`}</code>
         That means the meaning of <code>+</code> depends on which decoder reads
         it:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`decodeURIComponent("a+b");                     // "a+b"  (plus stays a plus)
 new URLSearchParams("q=a+b").get("q");         // "a b"  (plus is a space)
 new URLSearchParams("q=a%2Bb").get("q");       // "a+b"`}</code>
@@ -420,7 +420,7 @@ new URLSearchParams("q=a%2Bb").get("q");       // "a+b"`}</code>
         Never concatenate raw values into a URL. This looks fine but silently
         loses data:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const q = "tom & jerry";
 new URL(\`https://api.example.com/search?q=\${q}\`).searchParams.get("q");
 // "tom "   (the & started a new parameter)`}</code>
@@ -429,7 +429,7 @@ new URL(\`https://api.example.com/search?q=\${q}\`).searchParams.get("q");
         Let the <code>URL</code> API do the encoding instead. It encodes each
         value correctly, including the plus signs in <code>c++</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const url = new URL("https://api.example.com/search");
 url.searchParams.set("q", "red shoes & socks");
 url.searchParams.set("tag", "c++");
@@ -441,7 +441,7 @@ url.href;
         <code>encodeURIComponent</code>, so a slash inside a value cannot create
         an extra path level:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`"/files/" + encodeURIComponent("reports/2026 Q1.pdf");
 // "/files/reports%2F2026%20Q1.pdf"`}</code>
       </pre>
@@ -451,7 +451,7 @@ url.href;
         Encoding a value that is already encoded turns every <code>%</code> into{" "}
         <code>%25</code>:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`encodeURIComponent(encodeURIComponent("café"));
 // "caf%25C3%25A9"`}</code>
       </pre>
@@ -469,7 +469,7 @@ url.href;
         JavaScript&apos;s decoders throw when a <code>%</code> is not followed
         by two hex digits, or when the bytes are not valid UTF-8:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`decodeURIComponent("100%");  // URIError: URI malformed
 decodeURIComponent("%C3");   // URIError: URI malformed (incomplete UTF-8 sequence)`}</code>
       </pre>
@@ -479,14 +479,14 @@ decodeURIComponent("%C3");   // URIError: URI malformed (incomplete UTF-8 sequen
         the first malformed sequence is. Python is more forgiving, which can
         hide the problem:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`from urllib.parse import unquote
 unquote("100%")   # '100%'
 unquote("%C3")    # '\\ufffd'  (replacement character, no error)`}</code>
       </pre>
 
       <h2>The same operations in Python and curl</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`from urllib.parse import quote, quote_plus, urlencode
 
 s = "price=10€ & tax/fee?"
@@ -501,14 +501,14 @@ urlencode({"q": s, "tag": "c++"})
         unencoded unless you pass <code>safe=&quot;&quot;</code> — the same trap
         as <code>encodeURI</code>.
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`# curl encodes a query value for you with -G and --data-urlencode
 curl -G https://api.example.com/search --data-urlencode "q=price=10€ & tax/fee?"
 # requests: https://api.example.com/search?q=price%3d10%e2%82%ac+%26+tax%2ffee%3f`}</code>
       </pre>
 
       <h2>Quick reference</h2>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>You are encoding</th>

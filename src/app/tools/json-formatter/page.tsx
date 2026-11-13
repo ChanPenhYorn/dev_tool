@@ -170,6 +170,63 @@ export default function Page() {
             do.
           </p>
 
+          <h2>Formatting JSON in Flutter and Dart</h2>
+          <p>
+            Three situations come up often when debugging API calls in a Flutter
+            app.
+          </p>
+          <h3>You printed a Map and got text without quotes</h3>
+          <p>
+            <code>print(map)</code> calls <code>Map.toString()</code>, which is
+            not JSON. Paste that output here and press{" "}
+            <strong>Try to repair</strong>, or encode the map before printing
+            it:
+          </p>
+          <pre tabIndex={0}>
+            <code>{`import 'dart:convert';
+
+final user = {'id': 1024, 'name': 'Ada', 'roles': ['admin', 'editor']};
+
+print(user);
+// {id: 1024, name: Ada, roles: [admin, editor]}   <- not JSON
+
+print(jsonEncode(user));
+// {"id":1024,"name":"Ada","roles":["admin","editor"]}
+
+print(const JsonEncoder.withIndent('  ').convert(user));
+// pretty-printed with 2-space indentation`}</code>
+          </pre>
+          <h3>jsonDecode throws a FormatException</h3>
+          <p>
+            Dart&apos;s message gives a position but not the cause. Paste the
+            response body here to see the error with its line and column and the
+            surrounding text:
+          </p>
+          <pre tabIndex={0}>
+            <code>{`jsonDecode("{'id': 1024}");
+// FormatException: Unexpected character (at character 2)
+
+jsonDecode('{"id": 1024,\\n "name": "Ada",\\n}');
+// FormatException: Unexpected character (at line 3, character 1)`}</code>
+          </pre>
+          <p>
+            The first is single quotes, which JSON does not allow; the second is
+            a trailing comma. Both are common when a backend or a test fixture
+            builds JSON by hand. Dart counts characters from 1, while{" "}
+            <code>FormatException.offset</code> counts from 0.
+          </p>
+          <h3>The JSON is valid and you need a model class</h3>
+          <p>
+            Once the response formats cleanly, paste it into{" "}
+            <Link href="/tools/json-to-dart/">JSON to Dart</Link> to generate a
+            null-safe model with <code>fromJson</code> and <code>toJson</code>.
+            For runtime errors after decoding, see{" "}
+            <Link href="/guides/flutter-json-type-errors/">
+              Flutter JSON type errors
+            </Link>
+            .
+          </p>
+
           <h2>Large numbers and precision</h2>
           <p>
             JSON itself allows integers of any size, but JavaScript stores

@@ -193,6 +193,17 @@ The scheduled cloud routine (`trig_01V6WYXYLeYZJtS35gwWKJvf`) ran at 09:00 but f
 
 Next: check whether the shortened titles lift clicks for the type-errors guide (position ~7) and the JSON errors guide; review again around 2026-11-20 with two weeks of devpenh.com data.
 
+### 2026-11-16 snapshot (owner saw devpenh.com listed when searching "devpenh")
+
+Search Console, devpenh.com property, last 28 days (data runs 3 to 14 Nov, so a brand listing that appeared after 14 Nov is not in it yet):
+
+- **Totals:** 14 clicks, 817 impressions, CTR 1.7%, average position 29.4 (11 Nov: 10 / 348 / 2.9% / 26.2). Overview: 77 indexed pages, 36 not indexed.
+- **Pages:** `/tools/` 6 / 43 / position 4.7; `/guides/flutter-json-type-errors/` 2 / 134 / 7.4; `/guides/common-json-errors/` 1 / 128 / 33.8; `/guides/convert-local-time-to-utc/` 1 / 18 / 29.8; `/tools/json-formatter/` 1 / 17 / 6.9; `/guides/json-parse-object-object-not-valid-json/` 1 / 17 / 26.7 (published 11 Nov); `/guides/` 1 / 11 / 2.7; `/tools/svg-to-flutter/` 1 / 3 / 6.3; `/guides/url-encoding-explained/` 0 / 62 / 48.8; `/guides/jwt-expiration-exp-iat-nbf/` 0 / 56 / 56.1. 60 pages have impressions.
+- **Queries (141 in total):** "type string is not a subtype of type map string dynamic" 13 impressions at 6.4; "json parse unexpected token o" 10 at 82.0; "url encode dash" 8 at 78.5; "prize wheel" 5 at 12.6 (the wheelbloom.devpenh.com subdomain, not this site); "json web signature decode" 5 at 53.0; "posix timestamp" 5 at 53.6; "json parse error unexpected character" 4 at 8.5; "string.prototype.matchall called with a non-global regexp argument" 4 at 9.5; "json to dart" 4 at 64.5; "compare json" 4 at 76.2. No listed query has a click; the clicks come from queries Google hides as rare, most likely brand searches given the Cambodia row.
+- **Countries (83 in total):** Cambodia 8 clicks / 49 impressions / position 3.8; United States 1 / 232 / 44.3; United Kingdom 1 / 30; Russia 1 / 27; Ethiopia 1 / 19; France 1 / 14; Turkey 1 / 10; India 0 / 63; Brazil 0 / 62; Indonesia 0 / 29.
+
+Reading: impressions more than doubled in five days and indexing covers most of the site. Clicks still come mostly from Cambodia at top positions (brand and navigational searches), while the rest of the world sees the site at positions 25 to 45, where almost nobody clicks. Exact-error guides sit on page 1 (positions 6 to 10); head terms ("json to dart", "compare json") sit at 64 to 78. This matches [the backlink gap](seo-content-plan.md): long-tail guides work, head terms need links.
+
 ## 4. Review around 2026-11-20
 
 Planned with the owner on 2026-10-30. Export from Search Console (Performance, last 28 days) and Bing Webmaster Tools:

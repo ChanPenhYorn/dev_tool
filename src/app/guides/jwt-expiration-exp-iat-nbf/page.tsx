@@ -144,6 +144,121 @@ console.log(secondsLeft); // 300 for a five-minute token just issued`}</code>
         can change its clock; the server must still call <code>verify</code>.
       </p>
 
+      <h2>Check if a JWT is expired in the browser</h2>
+      <p>
+        A client often wants to know whether to refresh before calling the API.
+        No library is needed: decode the payload and compare <code>exp</code>{" "}
+        with the current time in seconds.
+      </p>
+      <pre tabIndex={0}>
+        <code>{`function decodeJwtPayload(token) {
+  const part = token.split(".")[1];
+  const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function isJwtExpired(token, skewSeconds = 30) {
+  const { exp } = decodeJwtPayload(token);
+  if (typeof exp !== "number") return false; // no exp: never expires
+  return Math.floor(Date.now() / 1000) >= exp - skewSeconds;
+}
+
+const { exp } = decodeJwtPayload(token);
+console.log(new Date(exp * 1000).toISOString()); // the expiration time
+console.log(isJwtExpired(token));`}</code>
+      </pre>
+      <ul>
+        <li>
+          The payload is Base64URL, so <code>-</code> and <code>_</code> must be
+          mapped back before <code>atob</code>. See{" "}
+          <Link href="/guides/base64-vs-base64url/">Base64 vs Base64URL</Link>.
+        </li>
+        <li>
+          <code>TextDecoder</code> keeps non-ASCII claims intact. Plain{" "}
+          <code>JSON.parse(atob(...))</code> turns a name like <code>Pénh</code>{" "}
+          into <code>PÃ©nh</code>.
+        </li>
+        <li>
+          <code>skewSeconds</code> treats a token as expired a little early, so
+          a request does not leave with a token that expires in transit.
+        </li>
+      </ul>
+      <p>
+        Tested on Node.js 24.21.0, which implements the same <code>atob</code>{" "}
+        and <code>TextDecoder</code> web APIs as browsers. This check only
+        decides when to refresh. It proves nothing about the signature, so the
+        server must still verify the token.
+      </p>
+
+      <h2>Is there a default JWT expiration time?</h2>
+      <p>
+        No. The JWT standard does not define one, and neither{" "}
+        <code>jsonwebtoken</code> 9.0.3 nor <code>jose</code> 6.2.17 adds{" "}
+        <code>exp</code> unless you ask for it. Signing without a lifetime gives
+        a token that never expires:
+      </p>
+      <pre tabIndex={0}>
+        <code>{`jwt.decode(jwt.sign({ sub: "user_123" }, secret));
+// { sub: "user_123", iat: 1794822965 }   no exp
+
+jwt.decode(jwt.sign({ sub: "user_123" }, secret, { expiresIn: "15m" }));
+// { sub: "user_123", iat: 1794822965, exp: 1794823865 }`}</code>
+      </pre>
+      <p>
+        <code>expiresIn</code> takes a number of seconds or a string with a
+        unit. A string without a unit is read as <strong>milliseconds</strong>,
+        which catches people out:
+      </p>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>
+              <code>expiresIn</code>
+            </th>
+            <th>Lifetime (exp - iat)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>15</code> (number)
+            </td>
+            <td>15 seconds</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&quot;15s&quot;</code>
+            </td>
+            <td>15 seconds</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&quot;15&quot;</code>
+            </td>
+            <td>0 seconds: 15 ms, rounded down; expired at once</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&quot;1h&quot;</code>
+            </td>
+            <td>3600 seconds</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&quot;2 days&quot;</code>
+            </td>
+            <td>172800 seconds</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        So if every token fails with <code>jwt expired</code> right after login,
+        check for a unitless string such as one read from an environment
+        variable. Identity providers set their own lifetimes; read{" "}
+        <code>exp - iat</code> from a real token rather than assuming a value.
+      </p>
+
       <h2>nbf and clock skew</h2>
       <p>
         <code>nbf</code> is checked the same way as <code>exp</code>, but in the

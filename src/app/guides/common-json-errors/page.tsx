@@ -160,9 +160,10 @@ export default function Page() {
         whether it is HTML, empty or JSON.
       </p>
       <p>
-        If the message mentions <code>[object Object]</code> or{" "}
-        <code>Unexpected token o in JSON at position 1</code>, the input was not
-        text at all but an object that was already parsed. See{" "}
+        If the message mentions <code>[object Object]</code>,{" "}
+        <code>Unexpected token o in JSON at position 1</code> or (in Safari){" "}
+        <code>JSON Parse error: Unexpected identifier &quot;object&quot;</code>,
+        the input was not text at all but an object that was already parsed. See{" "}
         <Link href="/guides/json-parse-object-object-not-valid-json/">
           &quot;[object Object]&quot; is not valid JSON
         </Link>

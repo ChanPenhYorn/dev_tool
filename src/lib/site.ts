@@ -378,11 +378,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "jwt-expiration-exp-iat-nbf",
-    title: "JWT Expired? Read exp, iat and nbf Correctly",
+    title: "JWT Expiration Time: Check exp, iat and nbf",
     description:
-      "What exp, iat and nbf mean, why a JWT can expire early, and how to handle TokenExpiredError without ignoring the signature.",
+      "How to get a JWT's expiration time and check if it is expired, why there is no default expiry, what exp, iat and nbf mean, and how to handle TokenExpiredError.",
     published: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-11-16",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
@@ -409,7 +409,7 @@ export const GUIDES: GuideMeta[] = [
     description:
       "Fix JSON.parse errors such as unexpected character at line 1 column 1, trailing commas and single quotes, with the exact Chrome, Safari and Firefox messages.",
     published: "2026-10-23",
-    updated: "2026-11-06",
+    updated: "2026-11-16",
     relatedTools: ["json-formatter", "json-diff"],
   },
   {

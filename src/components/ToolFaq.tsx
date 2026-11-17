@@ -95,6 +95,46 @@ const FAQS: Record<string, FaqItem[]> = {
         </>
       ),
     },
+    {
+      question: "Can this tool verify a JWT signature or read a JWKS?",
+      answer: (
+        <>
+          No. It decodes only and never fetches keys, so nothing about your
+          token leaves the browser. To verify a token signed with a key from a
+          JWKS endpoint, use a library on your server. With <code>jose</code> 6:
+          <pre tabIndex={0}>
+            <code>{`import { jwtVerify, createRemoteJWKSet } from "jose";
+
+const JWKS = createRemoteJWKSet(
+  new URL("https://issuer.example/.well-known/jwks.json"),
+);
+const { payload } = await jwtVerify(token, JWKS, {
+  issuer: "https://issuer.example",
+  audience: "my-api",
+  algorithms: ["RS256"],
+});`}</code>
+          </pre>
+          A bad signature throws{" "}
+          <code>ERR_JWS_SIGNATURE_VERIFICATION_FAILED</code>. The{" "}
+          <code>kid</code> in the token header, which this tool shows, tells you
+          which key in the JWKS must match.
+        </>
+      ),
+    },
+    {
+      question: "What does jsonwebtoken's decode return?",
+      answer: (
+        <>
+          <code>jwt.decode(token)</code> returns the payload, and{" "}
+          <code>jwt.decode(token, {"{ complete: true }"})</code> returns{" "}
+          <code>header</code>, <code>payload</code> and <code>signature</code>.
+          Like this tool, it does not check the signature or expiry; use{" "}
+          <code>jwt.verify</code> for that. See{" "}
+          <Link href="/guides/jsonwebtoken-errors/">jsonwebtoken errors</Link>{" "}
+          for every message <code>verify</code> can throw.
+        </>
+      ),
+    },
   ],
   "url-encoder": [
     {
@@ -124,6 +164,49 @@ const FAQS: Record<string, FaqItem[]> = {
         </>
       ),
     },
+    {
+      question: "Does a dash (-) need URL encoding?",
+      answer: (
+        <>
+          No. The dash, underscore, dot and tilde (<code>- _ . ~</code>) are
+          unreserved characters, so they are never encoded:{" "}
+          <code>encodeURIComponent(&quot;my-file_name.v2~&quot;)</code> returns
+          the input unchanged, and so does Python&apos;s{" "}
+          <code>quote(s, safe=&quot;&quot;)</code>. A dash encoded as{" "}
+          <code>%2D</code> still decodes to <code>-</code>, but no standard
+          encoder produces it.
+        </>
+      ),
+    },
+    {
+      question: "Why did the plus sign in my value turn into a space?",
+      answer: (
+        <>
+          The value was sent unencoded and the server decoded the query string
+          as form data, where <code>+</code> means a space:{" "}
+          <code>
+            new URLSearchParams(&quot;phone=+1 555&quot;).get(&quot;phone&quot;)
+          </code>{" "}
+          returns <code>&quot; 1 555&quot;</code>. Encode the value first:{" "}
+          <code>encodeURIComponent(&quot;+1 555&quot;)</code> gives{" "}
+          <code>%2B1%20555</code>.
+        </>
+      ),
+    },
+    {
+      question: "How do I URL encode in Python?",
+      answer: (
+        <>
+          Use <code>urllib.parse.quote(s, safe=&quot;&quot;)</code> for a single
+          value (<code>&quot;+1 555&quot;</code> becomes <code>%2B1%20555</code>
+          ), <code>quote_plus</code> for form-style output (
+          <code>%2B1+555</code>), and <code>urlencode(dict)</code> to build a
+          whole query string. Without <code>safe=&quot;&quot;</code>,{" "}
+          <code>quote</code> leaves <code>/</code> unencoded. Checked with
+          Python 3.9.6.
+        </>
+      ),
+    },
   ],
   "timestamp-converter": [
     {
@@ -149,6 +232,25 @@ const FAQS: Record<string, FaqItem[]> = {
           value read as seconds lands tens of thousands of years in the future;
           a seconds value read as milliseconds lands in January 1970. Check the
           digit count and the selected unit.
+        </>
+      ),
+    },
+    {
+      question: "How do I convert Unix milliseconds to a date in code?",
+      answer: (
+        <>
+          JavaScript&apos;s <code>Date</code> takes milliseconds directly; most
+          other languages expect seconds, so divide by 1000 first:
+          <pre tabIndex={0}>
+            <code>{`// JavaScript
+new Date(1700000000000).toISOString(); // "2023-11-14T22:13:20.000Z"
+
+# Python
+from datetime import datetime, timezone
+datetime.fromtimestamp(1700000000000 / 1000, tz=timezone.utc)
+# 2023-11-14 22:13:20+00:00`}</code>
+          </pre>
+          Checked on Node.js 24.21.0 and Python 3.9.6.
         </>
       ),
     },

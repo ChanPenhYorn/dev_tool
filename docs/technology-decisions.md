@@ -14,7 +14,7 @@ Next.js 16 features deliberately not used: `cacheComponents`/Partial Prerenderin
 
 | Package | Version | License | Role |
 |---|---|---|---|
-| next | 16.4.2 | MIT | Framework, static export |
+| next | 16.4.6 | MIT | Framework, static export (upgraded from 16.4.2 on 2026-11-17 for GHSA-mfr8-8qww-v76h, which did not affect this static export) |
 | react, react-dom | 19.3.0 | MIT | UI |
 | tailwindcss, @tailwindcss/turbopack | 4.3.3 | MIT | Styling |
 | lucide-react | 1.61.0 | ISC | Icons |
@@ -26,7 +26,7 @@ Next.js 16 features deliberately not used: `cacheComponents`/Partial Prerenderin
 | jsdom | 30.1.3 | MIT | Test DOM |
 | @testing-library/react, /dom, /user-event | 16.3.3 / 10.4.2 / 14.6.8 | MIT | Component tests |
 | @vitejs/plugin-react | 6.1.2 | MIT | JSX in Vitest |
-| eslint + eslint-config-next | 9.39.5 / 16.4.2 | MIT | Linting |
+| eslint + eslint-config-next | 9.39.5 / 16.4.6 | MIT | Linting |
 | prettier | 3.9.10 | MIT | Formatting |
 
 There are no runtime dependencies beyond React, Next.js, Lucide, jsonrepair and @cfworker/json-schema. JSON parsing, diffing, JWT decoding, URL encoding and date maths all use platform APIs (`JSON`, `atob`, `TextDecoder`, `URL`, `encodeURIComponent`, `Intl`), so the only third-party code on an input path is jsonrepair (JSON Formatter repair) and @cfworker/json-schema (JSON Schema validation), both bundled and run locally.

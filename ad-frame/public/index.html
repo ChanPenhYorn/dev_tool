@@ -87,12 +87,19 @@
       }
       var handlers = " onerror=\"reportStatus('failed')\"";
 
+      // Paused 2026-11-26 during the AdSense review: AdSense holds the
+      // publisher responsible for every ad network on the domain, and this
+      // frame stays reachable at ads.devpenh.com/?unit=... even when the
+      // site has Adsterra turned off. Set to false to serve Adsterra again.
+      var PAUSED = true;
+
       var params = new URLSearchParams(location.search);
       var name = params.get("unit");
       var placement = params.get("placement");
-      var baseUnit = Object.prototype.hasOwnProperty.call(UNITS, name)
-        ? UNITS[name]
-        : null;
+      var baseUnit =
+        !PAUSED && Object.prototype.hasOwnProperty.call(UNITS, name)
+          ? UNITS[name]
+          : null;
       var placementKeys =
         placement &&
         Object.prototype.hasOwnProperty.call(PLACEMENT_KEYS, placement)

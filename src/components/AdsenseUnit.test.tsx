@@ -42,7 +42,7 @@ describe("AdsenseUnit", () => {
     await renderUnit("page");
     const ins = adElement();
     expect(ins).toBeTruthy();
-    expect(ins?.getAttribute("data-ad-client")).toBe("ca-pub-8314443080279132");
+    expect(ins?.getAttribute("data-ad-client")).toBe("ca-pub-2113285548164234");
     expect(ins?.getAttribute("data-ad-slot")).toBe(SLOT_PAGE);
     expect(screen.getByText("Advertisements")).toBeTruthy();
     const queue = (window as Window & { adsbygoogle?: unknown[] }).adsbygoogle;
@@ -64,7 +64,7 @@ describe("AdsenseUnit", () => {
     ).toHaveLength(1);
     expect(
       document.querySelector('script[src*="adsbygoogle"]')?.getAttribute("src"),
-    ).toContain("client=ca-pub-8314443080279132");
+    ).toContain("client=ca-pub-2113285548164234");
 
     first.unmount();
     await renderUnit("inline");

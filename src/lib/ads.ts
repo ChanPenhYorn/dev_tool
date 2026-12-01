@@ -17,7 +17,7 @@ export const ADS_ENABLED =
  * Google AdSense publisher ID. Used for the site-ownership meta tag in
  * layout.tsx, the matching line in public/ads.txt, and the ad code.
  */
-export const ADSENSE_PUBLISHER_ID = "ca-pub-8314443080279132";
+export const ADSENSE_PUBLISHER_ID = "ca-pub-2113285548164234";
 
 /**
  * Client ID for the AdSense code. Defaults to the publisher ID above; override

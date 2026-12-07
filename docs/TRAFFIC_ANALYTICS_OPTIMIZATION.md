@@ -94,9 +94,17 @@ Read in the dashboard on 2026-12-07 **(measured)**. Plan: Free.
 
 ## 5. UptimeRobot
 
-The dashboard needed the owner's login, so nothing was changed there. Current monitors were identified from Cloudflare logs (section 2).
+**Applied 2026-12-07** after the owner signed in (Free plan, 3 of 50 monitors):
 
-Recommended change (all within the Free plan, 5-minute interval):
+| Monitor (ID) | Before | After |
+| --- | --- | --- |
+| "devpenh.com" (804453605) | HTTP `https://devpenh.com/`, 5 min | HTTP `https://devpenh.com/api/health`, 5 min. Monitor type can't be changed in the editor, so it stays an HTTP status check (up on 2xx/3xx) rather than a keyword check; a static 200 is what it needs to prove. |
+| "Keyword on devpenh.com/tools/json-formatter/" (804453644) | Keyword, alert when "JSON Formatter" is absent, 5 min | Same, **every 1 hour** |
+| "devpenh.com/contact" (804453607) | HTTP `https://devpenh.com/contact/`, 5 min | **Paused** (not deleted, so its history stays; delete it in the dashboard if no longer wanted) |
+
+None of the three monitors is attached to a status page. Email alerts to the owner are unchanged.
+
+Original recommendation, for reference:
 
 | Monitor | Now | Change to |
 | --- | --- | --- |
@@ -191,7 +199,7 @@ GA4 end-to-end check on the live site, same day, in Chrome:
 
 ## 13. Remaining blockers and manual actions
 
-1. **UptimeRobot** — sign in and apply section 5 (needs the owner's login).
+1. **UptimeRobot** — done 2026-12-07 (section 5). Optionally delete the paused `/contact/` monitor.
 2. **GA4 settings left for the owner** (optional): Admin → Data retention → 14 months; Admin → Data streams → devpenh.com web → Configure tag settings → Define internal traffic, then Data filters → activate "Internal traffic"; Admin → Custom definitions → event-scoped dimensions `tool_slug`, `tool_category`, `guide_slug` so the event parameters appear in reports.
 3. **Consent message** — needed for AdSense anyway; once live it also grants GA4 storage for consenting EEA/UK/CH visitors.
 4. **Watch for 7 days** — Chrome 114 crawler, DataForSeoBot, Barkrowler, `Nx-zDHub`; apply section 9 only if they persist.
@@ -204,7 +212,7 @@ $0. Cloudflare Free, Workers static assets (static requests are free), UptimeRob
 
 - Code: `git revert` the two commits from 2026-12-07, then `npm run check && npm run deploy`. Or roll back the Worker in Cloudflare → Workers & Pages → `yornchanpenh-tools` → Deployments → previous version.
 - GA4 only: deploy without `NEXT_PUBLIC_GA4_ID`; CSP and privacy text revert automatically.
-- UptimeRobot: point monitor 1 back to `https://devpenh.com/` (HTTP, HEAD) and recreate the `/contact/` monitor if wanted.
+- UptimeRobot: edit monitor 804453605 back to `https://devpenh.com/`, set the json-formatter keyword monitor back to 5 minutes, and resume the `/contact/` monitor.
 - Cloudflare: nothing changed.
 
 ## 16. Next steps for organic growth

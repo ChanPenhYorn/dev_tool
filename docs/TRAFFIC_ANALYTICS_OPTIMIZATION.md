@@ -114,7 +114,7 @@ Effect, by arithmetic: 864 monitor requests a day become 288 + 24 = 312, and onl
 | --- | --- | --- |
 | Cloudflare zone analytics / Security Analytics | Requests, bandwidth, security events, bots | Working. Not a visitor count. |
 | Cloudflare Web Analytics | Human page views, referrers, countries, Core Web Vitals | Working, bots excluded, owner excluded. |
-| Google Analytics 4 | Users, sessions, returning users, tool events | **On since 2026-12-07.** Owner approved creating property "DevPenh" (account `a282029928`) with web stream "devpenh.com web" (stream ID `16494543641`, measurement ID `G-8EKFK7GN4F`, enhanced measurement on). The ID is public and is the default in `npm run deploy`. Property time zone was left at the default (US, Los Angeles); change it in Admin → Property details if reports should use Cambodia time. |
+| Google Analytics 4 | Users, sessions, returning users, tool events | **On since 2026-12-07.** Owner approved creating property "DevPenh" (ID `567602920`, account `282029928` "Default Account for Firebase", time zone Cambodia) with web stream "devpenh.com web" (stream ID `16494543641`, measurement ID `G-8EKFK7GN4F`, enhanced measurement on). The setup form pre-filled the name "Chanpenh"; it was renamed to "DevPenh". The ID is public and is the default in `npm run deploy`. |
 | Search Console | Organic clicks and impressions | Working. Domain property verified, `https://devpenh.com/sitemap.xml` read 2026-12-07, 45 URLs, status Success. |
 
 GA4 design:
@@ -181,12 +181,18 @@ A first version imported the tool and guide registries into the client and cost 
 
 ## 12. Deployment
 
-Deployed with `npm run deploy` on 2026-12-07 (Worker version `5a77f0a9-65bf-47ea-a13d-e5fe46b713d6` for the first commit) and pushed to `origin/main`. The bundle-size follow-up is deployed the same way.
+Deployed with `npm run deploy` on 2026-12-07 and pushed to `origin/main` after each step: `/api/health` and dormant GA4 code (Worker version `5a77f0a9`), bundle trim (`bc9e7b2c`), GA4 on with `G-8EKFK7GN4F` (`74d33141`).
+
+GA4 end-to-end check on the live site, same day, in Chrome:
+
+- With the `/exclude/` opt-out set: `gtag` undefined, no Google requests. Opt-out works.
+- With the opt-out removed for the test (then restored): `gtag.js?id=G-8EKFK7GN4F` loaded, no CSP violations, two `/g/collect` requests. Typing `{"password":"hunter2SECRET", bad` into the JSON formatter produced `tool_open`, `tool_used` and `tool_error` with only `tool_slug`, `tool_category` and `success`; no request URL or `dataLayer` entry contained the typed text.
+- GA4 Realtime for property DevPenh: 1 active user (this test), events `first_visit`, `session_start`, `page_view` ×1, `tool_open`, `tool_used`, `tool_error`. One page load gave one `page_view`, so pages are not double counted. This test visit is the only owner visit in the property.
 
 ## 13. Remaining blockers and manual actions
 
 1. **UptimeRobot** — sign in and apply section 5 (needs the owner's login).
-2. **GA4 settings left for the owner** (optional): Admin → Data retention → 14 months; Admin → Data streams → devpenh.com web → Configure tag settings → Define internal traffic, then Data filters → activate "Internal traffic"; Admin → Custom definitions → event-scoped dimensions `tool_slug`, `tool_category`, `guide_slug` so the event parameters appear in reports; property time zone.
+2. **GA4 settings left for the owner** (optional): Admin → Data retention → 14 months; Admin → Data streams → devpenh.com web → Configure tag settings → Define internal traffic, then Data filters → activate "Internal traffic"; Admin → Custom definitions → event-scoped dimensions `tool_slug`, `tool_category`, `guide_slug` so the event parameters appear in reports.
 3. **Consent message** — needed for AdSense anyway; once live it also grants GA4 storage for consenting EEA/UK/CH visitors.
 4. **Watch for 7 days** — Chrome 114 crawler, DataForSeoBot, Barkrowler, `Nx-zDHub`; apply section 9 only if they persist.
 

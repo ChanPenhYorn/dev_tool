@@ -9,6 +9,7 @@ import {
   SITE_NAME,
 } from "@/lib/site";
 import { AdSlot } from "./AdSlot";
+import { GuideReadTracker } from "./GuideReadTracker";
 import { JsonLd } from "./JsonLd";
 
 export function GuideLayout({
@@ -119,6 +120,7 @@ export function GuideLayout({
           </>
         )}
       </article>
+      <GuideReadTracker slug={slug} />
       <AdSlot placement="guide" />
       {slug !== PILLAR_GUIDE && (
         <p className="mt-10 text-sm text-fg-muted">

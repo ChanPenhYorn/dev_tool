@@ -10,6 +10,7 @@ import {
   ADSENSE_ENABLED,
   ADSENSE_PUBLISHER_ID,
 } from "@/lib/ads";
+import { GA4_ENABLED } from "@/lib/analytics";
 import { OG_IMAGE } from "@/lib/metadata";
 import {
   SITE_DESCRIPTION,
@@ -91,6 +92,7 @@ const CSP = [
   [
     // Cloudflare Web Analytics beacon, injected by the host (see /privacy/).
     "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    ...(GA4_ENABLED ? ["https://www.googletagmanager.com"] : []),
     ...(ADSENSE_ENABLED
       ? [
           "'unsafe-eval'",
@@ -105,6 +107,9 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   [
     "img-src 'self' data:",
+    ...(GA4_ENABLED
+      ? ["https://www.googletagmanager.com", "https://*.google-analytics.com"]
+      : []),
     ...(ADSENSE_ENABLED
       ? [
           "https://*.googlesyndication.com",
@@ -117,6 +122,14 @@ const CSP = [
   ADSENSE_ENABLED ? "font-src 'self' https://*.gstatic.com" : "font-src 'self'",
   [
     "connect-src 'self' https://cloudflareinsights.com",
+    // Google Analytics 4, only when NEXT_PUBLIC_GA4_ID is set (src/lib/ga.ts).
+    ...(GA4_ENABLED
+      ? [
+          "https://*.google-analytics.com",
+          "https://*.analytics.google.com",
+          "https://www.googletagmanager.com",
+        ]
+      : []),
     ...(ADSENSE_ENABLED
       ? [
           "https://pagead2.googlesyndication.com",

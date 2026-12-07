@@ -5,6 +5,7 @@ import { absoluteUrl, GUIDES, TOOLS, type ToolMeta } from "@/lib/site";
 import { AdSlot } from "./AdSlot";
 import { JsonLd } from "./JsonLd";
 import { ToolFaq } from "./ToolFaq";
+import { ToolTracker } from "./ToolTracker";
 
 export function ToolPage({
   tool,
@@ -94,7 +95,7 @@ export function ToolPage({
       <AdSlot placement="tool-top" />
 
       <section aria-label={`${tool.name} tool`} className="mt-6">
-        {children}
+        <ToolTracker slug={tool.slug}>{children}</ToolTracker>
       </section>
 
       <aside className="mt-6 flex gap-3 rounded-lg border border-border bg-bg-subtle p-4 text-sm">

@@ -8,6 +8,8 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from "react";
+import { track } from "@/lib/ga";
+import { trackOnce, useToolSlug } from "./ToolTracker";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -40,6 +42,7 @@ export function CopyButton({
 }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const slug = useToolSlug();
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -47,6 +50,13 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(text);
       setState("copied");
+      // Only the tool slug is sent; the copied text never is.
+      if (slug) {
+        track("copy_result", { tool_slug: slug, success: true });
+        trackOnce("completed", slug, () =>
+          track("tool_completed", { tool_slug: slug, success: true }),
+        );
+      }
     } catch {
       setState("failed");
     }

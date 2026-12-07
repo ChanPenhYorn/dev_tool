@@ -1,6 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { useEffect } from "react";
+import { track } from "@/lib/ga";
 import type { ToolCategory, ToolMeta } from "@/lib/site";
 
 export const ALL_CATEGORIES = "All";
@@ -21,6 +23,22 @@ export function ToolFilters({
   onCategoryChange: (value: CategoryFilter) => void;
   searchId?: string;
 }) {
+  // search_tools after typing pauses. Sends the query length and the category
+  // only, never the query text, which could contain anything.
+  const length = query.trim().length;
+  useEffect(() => {
+    if (length === 0) return;
+    const timer = setTimeout(
+      () =>
+        track("search_tools", {
+          query_length: length,
+          ...(category !== ALL_CATEGORIES ? { tool_category: category } : {}),
+        }),
+      1500,
+    );
+    return () => clearTimeout(timer);
+  }, [length, category]);
+
   const categories: CategoryFilter[] = [
     ALL_CATEGORIES,
     ...Array.from(new Set(tools.map((tool) => tool.category))),

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProsePage } from "@/components/ProsePage";
 import { ADS_ENABLED, ADSENSE_ENABLED } from "@/lib/ads";
 import { pageMetadata } from "@/lib/metadata";
+import { GA4_ENABLED } from "@/lib/analytics";
 import { ANALYTICS_TOKEN } from "@/lib/owner";
 import { PAYPAL_ENABLED, SITE_NAME } from "@/lib/site";
 
@@ -120,6 +121,35 @@ export default function Page() {
         listed above. The tools never pass your input to it. A content blocker
         will stop it.
       </p>
+      {GA4_ENABLED && (
+        <>
+          <p>
+            The site also uses{" "}
+            <a href="https://support.google.com/analytics/answer/6004245">
+              Google Analytics 4
+            </a>
+            , loaded from <code>www.googletagmanager.com</code>, to count visits
+            and see which tools are useful. Besides page views it records a few
+            named actions: opening a tool, first editing a tool&apos;s input, a
+            tool showing an error, copying a result, searching the tool list,
+            and reaching the end of a guide. Each action carries only the tool
+            or guide name, its category, and for searches the length of the
+            search text. Your tool input, output and search text are never sent.
+            Google signals and ad personalization are turned off.
+          </p>
+          <p>
+            In the European Economic Area, the United Kingdom and Switzerland,
+            Google Analytics stores no cookies unless you agree to them; until
+            then it sends only cookieless measurements. Elsewhere it sets
+            first-party cookies (<code>_ga</code>) to tell repeat visits apart.
+            You can block it with a content blocker, Google&apos;s{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout">
+              opt-out add-on
+            </a>
+            , or the opt-out described above.
+          </p>
+        </>
+      )}
 
       <h2>Advertising</h2>
       {!ADS_ENABLED && !ADSENSE_ENABLED ? (

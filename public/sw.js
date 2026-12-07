@@ -36,6 +36,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/cdn-cgi/")) return;
   if (url.pathname === "/sw.js") return;
+  // Health checks must reflect the live site, never a cached copy.
+  if (url.pathname.startsWith("/api/")) return;
 
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(cacheFirst(request));

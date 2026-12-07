@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  ANALYTICS_GUIDE_SLUGS,
+  ANALYTICS_TOOL_CATEGORIES,
+} from "./analyticsSlugs";
+import { GUIDES, TOOLS } from "./site";
+import {
   EVENT_NAMES,
   isAnalyticsHost,
   isGa4Id,
@@ -76,5 +81,16 @@ describe("sanitizeEvent", () => {
       });
       expect(result?.params).toEqual({ guide_slug: "common-json-errors" });
     }
+  });
+});
+
+describe("analyticsSlugs", () => {
+  it("matches the TOOLS and GUIDES registries", () => {
+    expect(ANALYTICS_TOOL_CATEGORIES).toEqual(
+      Object.fromEntries(TOOLS.map((t) => [t.slug, t.category])),
+    );
+    expect([...ANALYTICS_GUIDE_SLUGS].sort()).toEqual(
+      GUIDES.map((g) => g.slug).sort(),
+    );
   });
 });

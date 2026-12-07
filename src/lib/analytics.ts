@@ -1,4 +1,8 @@
-import { GUIDES, TOOLS, type ToolCategory } from "./site";
+import {
+  ANALYTICS_GUIDE_SLUGS,
+  ANALYTICS_TOOL_CATEGORIES,
+} from "./analyticsSlugs";
+import type { ToolCategory } from "./site";
 
 /**
  * Google Analytics 4. Off unless the build sets NEXT_PUBLIC_GA4_ID to a
@@ -6,7 +10,7 @@ import { GUIDES, TOOLS, type ToolCategory } from "./site";
  *
  * This module is the privacy boundary for analytics events: every event goes
  * through sanitizeEvent(), which keeps only known parameter names with values
- * from closed sets (tool and guide slugs from the registries, tool
+ * from closed sets (tool and guide slugs from analyticsSlugs.ts, tool
  * categories) or small rounded numbers. Free text cannot pass, so tool input,
  * search queries, tokens or keys never reach Google even if a caller passes
  * them by mistake.
@@ -95,9 +99,9 @@ export type EventParams = {
 export type SafeParams = Record<string, string | number | boolean>;
 
 const TOOL_CATEGORY: ReadonlyMap<string, ToolCategory> = new Map(
-  TOOLS.map((t) => [t.slug, t.category]),
+  Object.entries(ANALYTICS_TOOL_CATEGORIES),
 );
-const GUIDE_SLUGS: ReadonlySet<string> = new Set(GUIDES.map((g) => g.slug));
+const GUIDE_SLUGS: ReadonlySet<string> = new Set(ANALYTICS_GUIDE_SLUGS);
 const CATEGORIES: ReadonlySet<string> = new Set(TOOL_CATEGORY.values());
 
 /** A non-negative integer no larger than max, or undefined. */

@@ -114,7 +114,7 @@ Effect, by arithmetic: 864 monitor requests a day become 288 + 24 = 312, and onl
 | --- | --- | --- |
 | Cloudflare zone analytics / Security Analytics | Requests, bandwidth, security events, bots | Working. Not a visitor count. |
 | Cloudflare Web Analytics | Human page views, referrers, countries, Core Web Vitals | Working, bots excluded, owner excluded. |
-| Google Analytics 4 | Users, sessions, returning users, tool events | **Code deployed, switched off.** No GA4 web property exists for devpenh.com (the Google Analytics account has only an Android app property). Needs the owner's decision (section 13). |
+| Google Analytics 4 | Users, sessions, returning users, tool events | **On since 2026-12-07.** Owner approved creating property "DevPenh" (account `a282029928`) with web stream "devpenh.com web" (stream ID `16494543641`, measurement ID `G-8EKFK7GN4F`, enhanced measurement on). The ID is public and is the default in `npm run deploy`. Property time zone was left at the default (US, Los Angeles); change it in Admin → Property details if reports should use Cambodia time. |
 | Search Console | Organic clicks and impressions | Working. Domain property verified, `https://devpenh.com/sitemap.xml` read 2026-12-07, 45 URLs, status Success. |
 
 GA4 design:
@@ -177,7 +177,7 @@ A first version imported the tool and guide registries into the client and cost 
 - `npm run check` (Prettier, ESLint, typecheck, Vitest, production build): **passed** before the first deploy (36 test files, 474 tests) and again after the bundle fix (36 files, 475 tests).
 - New tests: event allowlist (unknown events, free text, passwords and tokens dropped, numbers clamped), GA4 loader (one script, consent defaults first, no manual `page_view`, opt-out loads nothing), registry sync, `/api/health` body and headers.
 - Live checks with curl after deploy: `/api/health` 200, `content-type: application/json; charset=utf-8`, `cache-control: no-store`, `x-robots-tag: noindex, nofollow`, body `{"status":"ok"}`; HEAD 200; UptimeRobot user agent 200; `/`, a tool, a guide, `/privacy/`, `robots.txt`, `sitemap.xml`, `ads.txt` 200; Googlebot user agent 200.
-- **Not tested end to end:** GA4 events in a real browser, because no measurement ID exists. Unit tests cover the payloads.
+- GA4 end-to-end check in a real browser: see section 12.
 
 ## 12. Deployment
 
@@ -186,7 +186,7 @@ Deployed with `npm run deploy` on 2026-12-07 (Worker version `5a77f0a9-65bf-47ea
 ## 13. Remaining blockers and manual actions
 
 1. **UptimeRobot** — sign in and apply section 5 (needs the owner's login).
-2. **GA4** — decide whether to add it. If yes: Google Analytics → Admin → Create → Property "DevPenh", time zone, then a Web data stream for `https://devpenh.com` with enhanced measurement on. Copy the `G-…` ID and either run `NEXT_PUBLIC_GA4_ID=G-… npm run deploy` or add it as a default in the `deploy` script like the Cloudflare beacon token. Then in GA4: Admin → Data streams → Configure tag settings → Define internal traffic (optional), Data filters → activate "Internal traffic"; Admin → Data retention → 14 months; register custom dimensions `tool_slug`, `tool_category`, `guide_slug` (event scope).
+2. **GA4 settings left for the owner** (optional): Admin → Data retention → 14 months; Admin → Data streams → devpenh.com web → Configure tag settings → Define internal traffic, then Data filters → activate "Internal traffic"; Admin → Custom definitions → event-scoped dimensions `tool_slug`, `tool_category`, `guide_slug` so the event parameters appear in reports; property time zone.
 3. **Consent message** — needed for AdSense anyway; once live it also grants GA4 storage for consenting EEA/UK/CH visitors.
 4. **Watch for 7 days** — Chrome 114 crawler, DataForSeoBot, Barkrowler, `Nx-zDHub`; apply section 9 only if they persist.
 

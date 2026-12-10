@@ -40,7 +40,9 @@ export default function Page() {
           models, inspecting JWTs, testing regular expressions, URL and Base64
           encoding, and converting timestamps. It is built and maintained by{" "}
           {AUTHOR_NAME}, an independent developer in Cambodia, who also writes
-          the guides.
+          the guides. Each guide comes from problems met in real projects — the
+          JSON error messages, 401 responses and design-to-Flutter conversions
+          that the tools exist to solve.
         </p>
         <h2>Principles</h2>
         <ul>
@@ -62,6 +64,26 @@ export default function Page() {
             Lucide icons.
           </li>
         </ul>
+        <h2>How the tools and guides are checked</h2>
+        <p>
+          The Flutter generators (JSON to Dart, colours, box shadows and SVG
+          icons) produce code that was compiled with{" "}
+          <code>flutter analyze</code> and painted on a real Flutter SDK before
+          publication. Where a page claims that generated output matches what a
+          browser draws, that claim comes from a pixel-by-pixel comparison of
+          the two renderings, and the page states the test set and date. Guide
+          examples quote the exact error messages that Node.js, Dart and the
+          tested libraries emit, and shell commands are run as written before
+          they are published.
+        </p>
+        <p>
+          When behaviour depends on a version — Flutter&apos;s 3.27 colour
+          deprecations, a library&apos;s current release — the page says which
+          version was tested. Corrections to anything that turns out to be wrong
+          are treated as bugs: report them through the{" "}
+          <Link href="/contact/">contact page</Link> and they get fixed rather
+          than argued with.
+        </p>
         <h2>Funding</h2>
         <p>
           The site may show clearly labelled advertising, and some guides

@@ -136,6 +136,45 @@ echo 'aGVsbG8gd29ybGQ=' | base64 -d      # hello world`}</code>
             kilobytes a normal file is usually better, because Base64 makes it
             bigger and it cannot be cached separately.
           </p>
+
+          <h2>Where Base64 shows up</h2>
+          <ul>
+            <li>
+              <strong>Email attachments</strong> are Base64-encoded MIME parts
+              (RFC 2045), which is why attachment files are always a multiple of
+              four characters long after padding.
+            </li>
+            <li>
+              <strong>JWTs</strong> (header, payload and signature) use the
+              URL-safe alphabet, usually unpadded. The{" "}
+              <Link href="/tools/jwt-decoder/">JWT decoder</Link> splits a token
+              into its three parts for you.
+            </li>
+            <li>
+              <strong>HTTP Basic Authentication</strong> encodes{" "}
+              <code>user:password</code> in one Base64 string. Because the
+              encoding is trivially reversible, this only obfuscates the header;
+              the connection must be HTTPS for it to be safe.
+            </li>
+            <li>
+              <strong>Binary data in JSON or YAML</strong> (keys, certificates,
+              images inside config) is commonly carried as Base64 so it can
+              survive text-only formats, XML escaping and line-based logs.
+            </li>
+          </ul>
+
+          <h2>Base64 is not compression or encryption</h2>
+          <p>
+            It is worth being precise about what the encoding does to size: any
+            3 bytes become 4 characters, so a 1,000-byte file is about 1,368
+            characters after padding — roughly a third larger, never smaller.
+            Compress first (gzip) and encode second if size matters; that is how
+            compressed responses with binary payloads are transported. And
+            because decoding is free for anyone with the string, Base64 provides
+            no confidentiality: a &quot;hidden&quot; API key in Base64 is as
+            readable as one in plain text.
+          </p>
+
           <p>
             To read a JWT, use the{" "}
             <Link href="/tools/jwt-decoder/">JWT decoder</Link>: it splits the

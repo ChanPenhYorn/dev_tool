@@ -138,6 +138,62 @@ export default function Home() {
         }))}
       />
 
+      <section aria-labelledby="what-heading" className="mt-16">
+        <h2 id="what-heading" className="text-xl font-semibold">
+          What you can do here
+        </h2>
+        <div className="mt-4 grid gap-8 sm:grid-cols-2">
+          <div>
+            <h3 className="font-medium">Debug JSON and API responses</h3>
+            <p className="mt-1 text-sm text-fg-muted">
+              Paste a response from a log or an API call into the{" "}
+              <Link href="/tools/json-formatter/" className="hover:underline">
+                JSON formatter
+              </Link>{" "}
+              to repair and format it, compare two responses side by side in the{" "}
+              <Link href="/tools/json-diff/" className="hover:underline">
+                JSON diff
+              </Link>{" "}
+              ignoring the fields that change on every request, and turn a
+              sample payload into a Dart model with{" "}
+              <Link href="/tools/json-to-dart/" className="hover:underline">
+                JSON to Dart
+              </Link>
+              . When a request fails, the{" "}
+              <Link href="/tools/jwt-decoder/" className="hover:underline">
+                JWT decoder
+              </Link>{" "}
+              shows the claims an API is actually sending, including the{" "}
+              <code>exp</code> time that explains a 401.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-medium">Move designs into Flutter</h3>
+            <p className="mt-1 text-sm text-fg-muted">
+              Copy a colour, shadow or icon from a design tool and get the Dart
+              for it:{" "}
+              <Link href="/tools/flutter-color/" className="hover:underline">
+                Flutter Color
+              </Link>{" "}
+              handles the <code>0xAARRGGBB</code> order that trips up{" "}
+              <code>Color(0x1E88E5)</code>,{" "}
+              <Link
+                href="/tools/flutter-box-shadow/"
+                className="hover:underline"
+              >
+                Flutter Box Shadow
+              </Link>{" "}
+              converts a CSS blur the way Flutter actually paints it, and{" "}
+              <Link href="/tools/svg-to-flutter/" className="hover:underline">
+                SVG to Flutter
+              </Link>{" "}
+              turns an icon into a <code>CustomPainter</code> with no
+              dependency.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="flutter-heading" className="mt-16">
         <h2 id="flutter-heading" className="text-xl font-semibold">
           For Flutter developers
@@ -223,6 +279,35 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="built-heading" className="mt-16">
+        <h2 id="built-heading" className="text-xl font-semibold">
+          How these tools are built
+        </h2>
+        <div className="mt-4 max-w-3xl space-y-3 text-sm text-fg-muted">
+          <p>
+            Every tool runs entirely in your browser as JavaScript. There is no
+            backend that sees your input, no account to create, and nothing to
+            install. That is why this site can be used for real configuration
+            files, tokens and API payloads that would not belong in an upload
+            form.
+          </p>
+          <p>
+            The Flutter generators are not hand-wavy transcriptions: their
+            output was run on a real Flutter SDK and compared, pixel by pixel,
+            with how a browser paints the same input before the pages were
+            published. Each tool page documents its exact behaviour and its
+            limits — how arrays are matched in the diff, which SVG features are
+            skipped, when numbers lose precision — so the output is predictable.
+            The{" "}
+            <Link href="/guides/" className="hover:underline">
+              {GUIDES.length} guides
+            </Link>{" "}
+            cover the errors these tools exist to fix, from V8&apos;s JSON
+            messages to JWT expiry bugs.
+          </p>
+        </div>
       </section>
 
       <section className="mt-16 rounded-lg border border-border bg-bg-subtle p-5 text-sm">

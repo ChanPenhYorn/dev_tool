@@ -106,6 +106,106 @@ export default function Page() {
             decoded as UTF-8.
           </p>
 
+          <h2>Characters that must be escaped</h2>
+          <p>
+            Any character that has structural meaning in a URL breaks the URL
+            when it appears inside a value, and has to be percent-encoded. The
+            table lists the ones that cause the most bugs, with their escapes
+            (all verified in this tool&apos;s component mode):
+          </p>
+          <table tabIndex={0}>
+            <thead>
+              <tr>
+                <th>Character</th>
+                <th>Meaning in a URL</th>
+                <th>Escape</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>?</code>
+                </td>
+                <td>Starts the query string</td>
+                <td>
+                  <code>%3F</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>&amp;</code>
+                </td>
+                <td>Separates query parameters</td>
+                <td>
+                  <code>%26</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>=</code>
+                </td>
+                <td>Separates a parameter name from its value</td>
+                <td>
+                  <code>%3D</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>#</code>
+                </td>
+                <td>Starts the fragment; the rest never reaches a server</td>
+                <td>
+                  <code>%23</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>+</code>
+                </td>
+                <td>Space in form encoding; a literal plus elsewhere</td>
+                <td>
+                  <code>%2B</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>%</code>
+                </td>
+                <td>Introduces every escape above</td>
+                <td>
+                  <code>%25</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>/</code>
+                </td>
+                <td>Separates path segments</td>
+                <td>
+                  <code>%2F</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>space</code>
+                </td>
+                <td>Not allowed raw in a URL</td>
+                <td>
+                  <code>%20</code> (<code>+</code> in form mode)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Which characters JavaScript&apos;s two encoders leave alone is the
+            other common trap: <code>encodeURI</code> keeps every reserved URL
+            character (<code>:/?#[]@!$&amp;&apos;()*+,;=</code>) so a full URL
+            stays a URL, while <code>encodeURIComponent</code> escapes all of
+            them except <code>-_.!~*&apos;()</code>. The full-URI mode here
+            behaves like <code>encodeURI</code> and the component mode like{" "}
+            <code>encodeURIComponent</code>.
+          </p>
+
           <h2>Encoding in code</h2>
           <pre tabIndex={0}>
             <code>{`// JavaScript

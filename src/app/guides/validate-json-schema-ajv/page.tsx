@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { getGuide } from "@/lib/site";
@@ -15,15 +16,75 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
+      <h2>Short answer: the five lines that work</h2>
       <p>
         <code>JSON.parse</code> tells you whether text is JSON. It does not tell
         you whether the JSON has the fields your code expects. A JSON Schema
         describes that shape, and <strong>Ajv</strong> is a JavaScript library
-        that checks data against one. This guide is a quick start: install Ajv,
-        pick the right class for your schema&apos;s draft, compile once, read
-        the errors, and avoid the strict-mode and format errors you are likely
-        to hit first.
+        that checks data against one. This is the whole setup:
       </p>
+      <pre tabIndex={0}>
+        <code>{`import Ajv2020 from "ajv/dist/2020.js";   // draft 2020-12; "ajv" is draft-07
+import addFormats from "ajv-formats";           // adds the "format" checks
+
+const ajv = new Ajv2020({ allErrors: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);          // compile once, at startup
+
+if (!validate(data)) {
+  console.log(validate.errors);                // why it failed
+}`}</code>
+      </pre>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>
+                no schema with key or ref &quot;…/draft/2020-12/schema&quot;
+              </code>
+            </td>
+            <td>
+              Import <code>ajv/dist/2020.js</code>, not <code>ajv</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>unknown format &quot;email&quot; ignored in schema</code>
+            </td>
+            <td>
+              Call <code>addFormats(ajv)</code> before <code>compile</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Only one error reported</td>
+            <td>
+              <code>
+                new Ajv2020({"{"} allErrors: true {"}"})
+              </code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>use allowUnionTypes to allow union type keyword</code>
+            </td>
+            <td>
+              <code>allowUnionTypes: true</code>, or use one type in the schema
+            </td>
+          </tr>
+          <tr>
+            <td>Slow validation in a request handler</td>
+            <td>
+              Call <code>compile</code> once at startup, not per request
+            </td>
+          </tr>
+        </tbody>
+      </table>
       <p>
         Every snippet, output and error message below was run on Node.js 24.21.0
         with <code>ajv</code> 8.20.0, <code>ajv-formats</code> 3.0.1 and{" "}
@@ -647,6 +708,7 @@ writeFileSync("validate-users.generated.cjs", standaloneCode(ajv, validate));`}<
         first, use the <Link href="/tools/json-formatter/">JSON formatter</Link>
         .
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

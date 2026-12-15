@@ -51,6 +51,8 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 
 5c. **Search, ranking and duplicate content (2026-12-14).** The tool search is now a ranked, token-based match instead of a substring filter, so "diff json" or "hex color" find the right tool instead of nothing, and the closest match comes first. `/guides/` gained a search of its own. The 237 crawlable Next.js payloads are noindexed, the soft-404 paths are gone, the homepage and the hub guide link every guide, and every tool publishes FAQPage data. Details, measurements and the owner actions that remain are in [search-ranking-monetization.md](search-ranking-monetization.md).
 
+5d. **Answer-first guides (2026-12-15).** The four guides that get impressions but sit at position 25–50 — `common-json-errors` (245 impressions, pos 24.6), `validate-json-schema-ajv` (110, 29.9), `url-encoding-explained` (70, 49.2) and `jwt-expiration-exp-iat-nbf` (71, 56.1) — now open with the answer instead of the background, like the guide that already ranks at position 8.1. Two titles were shortened to under 60 characters, and the four publish FAQPage structured data through a new shared `GuideFaq` component. Every new claim was run on Node.js 22.23.4, Ajv 8.20.0, jsonwebtoken 9.0.3 and Python 3.14.3 before publishing. Details and the 28-day review are in [guide-rewrites-2026-12-15.md](guide-rewrites-2026-12-15.md).
+
 ## Risks
 
 - Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.

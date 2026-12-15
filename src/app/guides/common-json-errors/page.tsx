@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { getGuide } from "@/lib/site";
@@ -15,13 +16,97 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
+      <h2>Short answer: the error points at the mistake, or just after it</h2>
       <p>
-        JSON looks like JavaScript, but it is much stricter. Most parse failures
-        come from a handful of habits carried over from JavaScript, Python or
-        YAML. This guide lists them with the error messages you are likely to
-        see and how to fix each one. Paste your document into the{" "}
-        <Link href="/tools/json-formatter/">JSON formatter</Link> to get the
-        exact line and column of the first problem.
+        A <code>JSON.parse</code> error reports the position where the parser
+        gave up. That is the offending character itself for a single quote, an
+        unquoted key, a comment or a second document, and the character{" "}
+        <em>after</em> the mistake for a trailing comma or a bad escape
+        sequence. So look at the reported column and the one before it. In
+        practice the cause is one of about eight habits, and the fix is one
+        character or one line:
+      </p>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>Message (V8 / Chrome)</th>
+            <th>Cause</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>Expected double-quoted property name in JSON</code>
+            </td>
+            <td>A trailing comma</td>
+            <td>Remove the comma before the closing brace</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{"Expected property name or '}'"}</code>
+            </td>
+            <td>Single quotes or an unquoted key</td>
+            <td>Use double quotes around keys and strings</td>
+          </tr>
+          <tr>
+            <td>
+              <code>{"Expected ',' or '}' after property value"}</code>
+            </td>
+            <td>A comment</td>
+            <td>Remove the comment</td>
+          </tr>
+          <tr>
+            <td>
+              <code>Unexpected token &apos;u&apos;</code>
+            </td>
+            <td>
+              <code>undefined</code>, <code>NaN</code> or <code>Infinity</code>
+            </td>
+            <td>
+              Use <code>null</code>, or omit the key
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>Unexpected token &apos;&lt;&apos;</code>
+            </td>
+            <td>The server returned HTML, not JSON</td>
+            <td>
+              Check the HTTP status and <code>Content-Type</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>Unexpected end of JSON input</code>
+            </td>
+            <td>The body was empty or truncated</td>
+            <td>
+              Handle an empty body and a <code>204</code> response
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>Bad escaped character</code>
+            </td>
+            <td>An invalid escape sequence</td>
+            <td>Double every backslash</td>
+          </tr>
+          <tr>
+            <td>
+              <code>Unexpected non-whitespace character after JSON</code>
+            </td>
+            <td>Two documents in one body</td>
+            <td>Wrap them in an array, or parse JSON Lines</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The fastest way to see which one you have is to paste the document into
+        the <Link href="/tools/json-formatter/">JSON formatter</Link>: it
+        reports the exact line and column of the first problem and can repair
+        the common cases (trailing commas, single quotes, unquoted keys,
+        comments). Nothing you paste is uploaded — it is parsed in your browser.
       </p>
 
       <h2>Reading the error message</h2>
@@ -414,6 +499,7 @@ const data = await res.json();`}</code>
           <Link href="/tools/json-diff/">JSON diff</Link> tool.
         </li>
       </ul>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

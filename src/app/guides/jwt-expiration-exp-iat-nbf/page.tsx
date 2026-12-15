@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { getGuide } from "@/lib/site";
@@ -15,13 +16,64 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
+      <h2>Short answer: read exp, compare in seconds</h2>
       <p>
         A JWT is expired when its <code>exp</code> claim is earlier than the
         verifier&apos;s clock. The error usually appears as{" "}
         <code>TokenExpiredError: jwt expired</code>, not as a message about the
-        signature. This guide shows how to read the timestamp claims, check them
-        correctly, and handle expiry without disabling verification.
+        signature. <code>exp</code> is <strong>seconds</strong> since the Unix
+        epoch, so the two lines that answer the question are:
       </p>
+      <pre tabIndex={0}>
+        <code>{`const payload = jwt.decode(token);
+const now = Math.floor(Date.now() / 1000);   // seconds, not milliseconds
+const secondsLeft = payload.exp - now;       // 300 for a five-minute token`}</code>
+      </pre>
+      <p>
+        To get the date instead, multiply by 1000:{" "}
+        <code>new Date(payload.exp * 1000).toISOString()</code>. The{" "}
+        <Link href="/tools/jwt-decoder/">JWT decoder</Link> shows the same value
+        in UTC and local time, in your browser, without sending the token
+        anywhere.
+      </p>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>How do I get the expiration time?</td>
+            <td>
+              <code>new Date(payload.exp * 1000)</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Is there a default expiration time?</td>
+            <td>
+              No. The standard defines none, and no library adds{" "}
+              <code>exp</code> unless you pass <code>expiresIn</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>How do I check it in the browser?</td>
+            <td>
+              Decode the payload, read <code>exp</code>, compare with{" "}
+              <code>Math.floor(Date.now() / 1000)</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>Why expired right after login?</td>
+            <td>
+              A short lifetime, milliseconds used as seconds, a wrong verifier
+              clock, or <code>expiresIn: &quot;15&quot;</code> read as 15
+              milliseconds.
+            </td>
+          </tr>
+        </tbody>
+      </table>
       <p>
         The examples use <code>jsonwebtoken</code> 9.0.2 on Node.js 22.23.4. The
         same claim rules apply to other libraries; only the error class names
@@ -362,6 +414,7 @@ try {
         <Link href="/tools/timestamp-converter/">timestamp converter</Link> when
         you need to compare it with a log entry.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

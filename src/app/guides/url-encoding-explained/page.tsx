@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { getGuide } from "@/lib/site";
@@ -15,21 +16,105 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <GuideLayout slug={SLUG}>
-      <h2>What is URL encoding?</h2>
+      <h2>Short answer: which function to use</h2>
       <p>
-        URL encoding (percent-encoding) is how arbitrary text is made safe to
-        put in a URL. It looks trivial — <code>%20</code> for a space — but
-        choosing the wrong function, encoding twice, or confusing <code>+</code>{" "}
-        with a space causes some of the most persistent bugs in web development.
-        This guide explains the rules and shows the exact output of the common
-        functions.
+        For one query value or one path segment, use{" "}
+        <code>encodeURIComponent(value)</code> in JavaScript, or{" "}
+        <code>quote(value, safe=&quot;&quot;)</code> in Python. Never build a
+        URL by concatenating a raw value into a query string, and never encode a
+        value twice. Those two rules fix most URL encoding bugs.
+      </p>
+      <table tabIndex={0}>
+        <thead>
+          <tr>
+            <th>You want to</th>
+            <th>Use</th>
+            <th>Produces</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Encode one query value</td>
+            <td>
+              <code>encodeURIComponent(v)</code>
+            </td>
+            <td>
+              <code>%20</code> for a space
+            </td>
+          </tr>
+          <tr>
+            <td>Build a whole query string</td>
+            <td>
+              <code>new URLSearchParams(obj)</code>
+            </td>
+            <td>
+              <code>+</code> for a space
+            </td>
+          </tr>
+          <tr>
+            <td>Encode one path segment</td>
+            <td>
+              <code>encodeURIComponent(v)</code>
+            </td>
+            <td>
+              <code>/</code> becomes <code>%2F</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Escape a whole URL</td>
+            <td>
+              <code>encodeURI(url)</code>
+            </td>
+            <td>
+              Leaves <code>= &amp; / ?</code> alone
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The three answers people search for most often:</p>
+      <ul>
+        <li>
+          <strong>
+            Space: <code>%20</code> or <code>+</code>?
+          </strong>{" "}
+          <code>%20</code> in a path or a URL component. <code>+</code> means a
+          space only in <code>application/x-www-form-urlencoded</code> data,
+          such as an HTML form body. A literal plus sign must be sent as{" "}
+          <code>%2B</code>, because most servers decode query strings the form
+          way.
+        </li>
+        <li>
+          <strong>Does a dash need encoding?</strong> No. The dash, underscore,
+          dot and tilde (<code>- _ . ~</code>) are unreserved characters and no
+          standard encoder touches them:{" "}
+          <code>encodeURIComponent(&quot;my-file_name.v2&quot;)</code> returns
+          the input unchanged.
+        </li>
+        <li>
+          <strong>Why did my plus sign become a space?</strong> The value was
+          sent unencoded and the server decoded the query string as form data.
+          Encode it first: <code>encodeURIComponent(&quot;+1 555&quot;)</code>{" "}
+          gives <code>%2B1%20555</code>.
+        </li>
+      </ul>
+      <p>
+        Paste any URL into the{" "}
+        <Link href="/tools/url-encoder/">URL encoder</Link> to see every query
+        parameter exactly as the server will decode it.
+      </p>
+
+      <h2>How percent-encoding works</h2>
+      <p>
+        Percent-encoding is how arbitrary text is made safe to put in a URL. The
+        rules are short, but choosing the wrong function, encoding twice, or
+        confusing <code>+</code> with a space causes some of the most persistent
+        bugs in web development. This section gives the rules and shows the
+        exact output of the common functions.
       </p>
       <p className="text-sm">
         Examples were run with Node.js 24.21, Python 3.9.6 and curl 8.7.1. Try
         any of them in the <Link href="/tools/url-encoder/">URL encoder</Link>.
       </p>
-
-      <h2>How percent-encoding works</h2>
       <p>
         A URL may only contain a limited set of ASCII characters, and some of
         those — <code>: / ? # [ ] @ ! $ &amp; &apos; ( ) * + , ; =</code> — are{" "}
@@ -567,6 +652,7 @@ curl -G https://api.example.com/search --data-urlencode "q=price=10€ & tax/fee
         </Link>
         .
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

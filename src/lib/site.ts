@@ -351,11 +351,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "url-encoding-explained",
-    title: "URL Encoding: Query Parameters and Special Characters",
+    title: "URL Encoding: How to Encode Query Parameters",
     description:
-      "What URL encoding is, which characters get encoded (with a table), how to encode query parameters, encodeURIComponent vs encodeURI, + vs %20 and double encoding.",
+      "Which function to use for URL encoding: encodeURIComponent vs encodeURI, %20 vs +, which characters get encoded, and how to avoid double encoding.",
     published: "2026-10-23",
-    updated: "2026-11-11",
+    updated: "2026-12-15",
     relatedTools: ["url-encoder"],
   },
   {
@@ -378,11 +378,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "jwt-expiration-exp-iat-nbf",
-    title: "JWT Expiration Time: Check exp, iat and nbf",
+    title: "JWT Expiration Time: How to Check exp, iat and nbf",
     description:
       "How to get a JWT's expiration time and check if it is expired, why there is no default expiry, what exp, iat and nbf mean, and how to handle TokenExpiredError.",
     published: "2026-11-04",
-    updated: "2026-11-16",
+    updated: "2026-12-15",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
   },
   {
@@ -405,11 +405,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "common-json-errors",
-    title: "JSON.parse Errors: Unexpected Character and Other Fixes",
+    title: "JSON.parse Errors: Unexpected Character and Fixes",
     description:
-      "Fix JSON.parse errors such as unexpected character at line 1 column 1, trailing commas and single quotes, with the exact Chrome, Safari and Firefox messages.",
+      "Fix JSON.parse unexpected character errors: trailing commas, single quotes, comments and undefined, with the exact Chrome, Safari, Firefox and Python messages.",
     published: "2026-10-23",
-    updated: "2026-11-16",
+    updated: "2026-12-15",
     relatedTools: ["json-formatter", "json-diff"],
   },
   {
@@ -518,11 +518,11 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "validate-json-schema-ajv",
-    title: "Ajv: Validate JSON Schema in JavaScript (npm, Formats, Errors)",
+    title: "Ajv: Validate JSON Schema in JavaScript with npm",
     description:
-      "Validate JSON with the Ajv npm package: install, compile a schema, read validate.errors, add ajv-formats, and choose draft 2020-12 or draft-07. Tested on Node.js 24.",
+      "Validate JSON with the Ajv npm package: install, compile a schema, read validate.errors, add ajv-formats, and choose draft 2020-12 or draft-07.",
     published: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-12-15",
     relatedTools: ["json-to-json-schema", "json-formatter"],
   },
   {

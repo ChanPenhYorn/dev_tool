@@ -269,7 +269,7 @@ rewritten:
 
 | What | Before | After |
 | --- | --- | --- |
-| Commit author email | `REDACTED_PERSONAL_EMAIL` | `138199200+ChanPenhYorn@users.noreply.github.com` |
+| Commit author email | the owner's personal Gmail | `138199200+ChanPenhYorn@users.noreply.github.com` |
 | Commit author name | `Gitlab`, `Yorn Chanpenh` | `ChanPenhYorn` |
 | The Gmail in `docs/ad-monetization.md` | present | removed |
 | The account names in `docs/ads-growth-tasks.md` | present | `REDACTED_PERSONAL_ACCOUNT` |

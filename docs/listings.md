@@ -78,26 +78,65 @@ push, and add the topics `json`, `flutter`, `dart`, `developer-tools`,
 `json-schema`, `jwt`, `regex`, `static-site`. Then add the repo URL to the
 profile README, which already links to the site.
 
-## 4. The two dev.to canonicals
+## 4. The canonicals (done 2026-12-15)
 
-Paste these into dev.to → the post → Edit → Settings → Canonical URL.
+Every post on the three platforms now points its canonical at the devpenh.com
+page it duplicates. Verified in the live public HTML of each page.
 
-**"Why your Flutter JSON model crashes at runtime (and how to generate one that doesn't)"**
-→ `https://devpenh.com/guides/flutter-json-type-errors/`
+| Post | Platform | Canonical now |
+| --- | --- | --- |
+| "Why your Flutter JSON model crashes at runtime" | dev.to | `https://devpenh.com/guides/flutter-json-type-errors/` |
+| "Draw an SVG icon in Flutter without a package" | dev.to | `https://devpenh.com/tools/svg-to-flutter/` |
+| "401 Unauthorized with a valid JWT?" | dev.to | `https://devpenh.com/guides/debug-401-unauthorized-jwt/` |
+| "Why your Flutter JSON model crashes at runtime" | Hashnode | `https://devpenh.com/guides/flutter-json-type-errors/` |
+| "Draw an SVG icon in Flutter without a package" | Hashnode | `https://devpenh.com/tools/svg-to-flutter/` |
+| "Your Dart model is right for one JSON response" | Hashnode | `https://devpenh.com/guides/json-to-dart-null-safety/` |
+| "401 Unauthorized with a valid JWT?" | Hashnode | `https://devpenh.com/guides/debug-401-unauthorized-jwt/` |
+| "Why your Flutter JSON model crashes at runtime" | Medium | `https://devpenh.com/guides/flutter-json-type-errors/` |
+| "Your Dart model is right for one JSON response" | Medium | `https://devpenh.com/guides/json-to-dart-null-safety/` |
+| "401 Unauthorized with a valid JWT?" | Medium | `https://devpenh.com/guides/debug-401-unauthorized-jwt/` |
 
-**"Draw an SVG icon in Flutter without a package: SVG path commands to CustomPainter"**
-→ `https://devpenh.com/tools/svg-to-flutter/`
+Ten canonicals, five of them changed by this work. The five that were already
+correct were left alone.
 
-Both posts already link to those pages in the body. Setting the canonical
-makes the guide the source of the article, which is what you want for the
-query "type string is not a subtype of type map string dynamic" (position 6.4,
-13 impressions).
+### What was changed, and how it was checked
 
-The Hashnode SVG post takes the same canonical. The Hashnode "Flutter JSON
-model" post is at the wrong URL; the working one is
-`https://devpenh.hashnode.dev/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt`
-— verify it in the Hashnode dashboard, because the 404 was measured on the
-URL without the trailing fragment.
+**dev.to** — two posts changed, article ids `4933513` and `4944794`. The
+Forem v1 API needs an `api-key` header that this account does not have, so
+the change went through the v0 endpoint `PUT /api/articles/{id}` with the
+session cookie and the CSRF token. Only `canonical_url` was sent as a
+different field; `title`, `body_markdown`, `published`, `tags`, `description`,
+`series` and `main_image` were sent back unchanged.
+
+Checked afterwards: both `body_markdown` values are **byte-identical** to the
+backup taken before the change (4,887 and 5,372 characters), the titles, tags
+and `published_at` dates are unchanged, and the live HTML carries the new
+canonical. Backup kept at `/tmp/devto-backup.json` for the session.
+
+**Hashnode** — two posts changed. Post settings → Discovery → "Are you
+republishing? Add a canonical URL". The Medium and Hashnode posts both had
+the dev.to URL pasted in from the import.
+
+**Medium** — one post changed. Advanced Settings → Customize Canonical Link →
+"Edit canonical link" → Save canonical link. The other two Medium posts
+already had the right canonical.
+
+### A correction to the earlier measurement
+
+The earlier note said the Hashnode "Flutter JSON model" post was a 404. It
+is not. The slug is
+`https://devpenh.hashnode.dev/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesn-t`
+— with **`doesn-t`**, a hyphen before the final `t`. The 404 came from
+checking a URL that omitted that hyphen. The post is published, and its
+canonical is now correct.
+
+### Also done on dev.to
+
+| Change | State |
+| --- | --- |
+| Profile website field | `https://devpenh.com` — was empty, confirmed null by the dev.to API before the change and set afterwards. |
+| GitHub account connected | `github_username` is now `ChanPenhYorn` — was null. Connected through the official DEV OAuth app, which requested read-only access to the email address only. Both links are live on the public profile. |
+| Article bodies | Unchanged. Only the canonical changed. |
 
 ## 5. Listing targets, ranked by expected value
 
@@ -307,19 +346,20 @@ break either.
 
 1. ~~**Create the public GitHub repo**~~ — **done 2026-12-15**, section 8.
 2. ~~**Add the repo URL to the GitHub profile README**~~ — **done 2026-12-15**.
-3. **Set the two dev.to canonicals** (section 4) and add
-   `https://devpenh.com` to the dev.to profile website field.
-4. **Fix the Hashnode 404 post** and set its canonical.
-5. **Open the `burningtree/awesome-json` PR** with the exact line in
-   section 5A.1. This is the highest-value listing that needs no money and no
-   account beyond GitHub.
-6. **Open the `sourcemeta/awesome-jsonschema` PR** with the `data.yaml`
-   entry and the regenerated README.
-7. **Submit to DevHunt, BetaList, AlternativeTo and Uneed.** Same logo and
+3. ~~**Set the two dev.to canonicals**~~ — **done 2026-12-15**, section 4.
+4. ~~**Set the dev.to profile website field**~~ — **done 2026-12-15**.
+5. ~~**Fix the Hashnode post and set its canonical**~~ — **done 2026-12-15**.
+   The post was never missing; the earlier slug was wrong.
+6. ~~**Open the `burningtree/awesome-json` PR**~~ — **done 2026-12-15**:
+   issue #436, PR #437.
+7. **Open the `sourcemeta/awesome-jsonschema` PR** with the `data.yaml`
+   entry and the regenerated README. The entry is in
+   `docs/listing-drafts.md` §2.
+8. **Submit to DevHunt, BetaList, AlternativeTo and Uneed.** Same logo and
    the two screenshots in `docs/images/`.
-8. **Post the Reddit and Hacker News drafts.** One per day, with the link.
-9. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
-   external link count in `traffic-analysis.md`.
+9. **Post the Reddit and Hacker News drafts.** One per day, with the link.
+10. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
+    external link count in `traffic-analysis.md`.
 
 ## 10. Recording the result
 

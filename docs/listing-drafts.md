@@ -4,7 +4,15 @@ Written 2026-12-15. Each target's rules were read on that date; the source is
 quoted in `docs/listings.md` §5. Every URL below was checked to return 200 on
 2026-12-15.
 
-## 1. `burningtree/awesome-json`
+## 1. `burningtree/awesome-json` — **opened 2026-12-15**
+
+**Issue:** https://github.com/burningtree/awesome-json/issues/436
+**Pull request:** https://github.com/burningtree/awesome-json/pull/437
+(open, mergeable, +1 −0 on one file)
+
+The repo's flow is issue first, then a PR that says "Fixes #<issue>". The
+last two merged PRs both did that, and the last one placed its entry at the
+**end** of the `Online tools` section rather than alphabetically.
 
 **Target:** https://github.com/burningtree/awesome-json — 1,582 stars, CC0-1.0
 **Section:** `## Online tools` — add at the **bottom** of the section
@@ -229,16 +237,29 @@ The subreddit bans advertising apps; a post needs real Flutter insight. The
 Flutter JSON model crash is exactly that, and the draft leads with the two
 runtime errors and their causes before mentioning the tool.
 
-## 7. The dev.to and Hashnode canonical fixes
+## 7. The canonical fixes — **done 2026-12-15**
 
-No PR. Settings per post, listed in `docs/listings.md` §4.
+All ten canonicals are set and verified in the live HTML. The table below is
+kept as the reference for what each platform's setting is called and where it
+lives, for the next time a post is published there.
 
-| Post | Canonical URL to paste |
-| --- | --- |
-| dev.to — "Why your Flutter JSON model crashes at runtime (and how to generate one that doesn't)" | `https://devpenh.com/guides/flutter-json-type-errors/` |
-| dev.to — "Draw an SVG icon in Flutter without a package: SVG path commands to CustomPainter" | `https://devpenh.com/tools/svg-to-flutter/` |
-| Hashnode — "Draw an SVG icon in Flutter without a package" | `https://devpenh.com/tools/svg-to-flutter/` |
-| dev.to profile → website field | `https://devpenh.com` |
+| Platform | Where the setting is | Post | Canonical URL |
+| --- | --- | --- | --- |
+| dev.to | Edit → Settings → Canonical URL | "Why your Flutter JSON model crashes at runtime" | `https://devpenh.com/guides/flutter-json-type-errors/` |
+| dev.to | Edit → Settings → Canonical URL | "Draw an SVG icon in Flutter without a package" | `https://devpenh.com/tools/svg-to-flutter/` |
+| Hashnode | Post settings → Discovery → "Are you republishing? Add a canonical URL" | "Why your Flutter JSON model crashes at runtime" | `https://devpenh.com/guides/flutter-json-type-errors/` |
+| Hashnode | Post settings → Discovery → "Are you republishing? Add a canonical URL" | "Draw an SVG icon in Flutter without a package" | `https://devpenh.com/tools/svg-to-flutter/` |
+| Medium | Advanced Settings → Customize Canonical Link → "Edit canonical link" | "Why your Flutter JSON model crashes at runtime" | `https://devpenh.com/guides/flutter-json-type-errors/` |
 
-The two dev.to posts that already have the right canonical — the 401 guide
-and the null-safety guide — need nothing.
+The dev.to profile website field is `https://devpenh.com` and the GitHub
+account is connected, so the profile carries both a site link and a GitHub
+link.
+
+Two things to remember for next time:
+
+- **Hashnode needs the "Edit canonical link" button pressed** only on Medium.
+  On Hashnode the field is editable straight away once the checkbox is on.
+- **On Medium the field is disabled until "Edit canonical link" is pressed**,
+  and then the URL has to be confirmed with "Save canonical link" before the
+  story is published. Pressing "Save and publish" first publishes the old
+  value.

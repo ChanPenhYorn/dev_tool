@@ -49,6 +49,8 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 6. **Monetization:** Adsterra was chosen as the ad network. Sandboxed ad slots are built behind `NEXT_PUBLIC_ADS_ENABLED` but stay off until the site is added in Adsterra and unit codes are filled in (ad-monetization.md, section 6). AdSense remains an option once there is content and some traffic. Add affiliate links only in relevant guides, with disclosures. Update the privacy policy and add a consent tool before any ad script goes live. Current ordered work, including the CMP and review-network decisions, is in [ads-growth-tasks.md](ads-growth-tasks.md).
 7. **Later tools** (~~Base64~~ done 2026-10-28 at `/tools/base64-encoder/`, then possibly cron) only after the first five show real usage. Research shows regex, cron and cURL conversion are dominated by strong incumbents. The regex tester was nevertheless built on 2026-10-23 at the owner's request (regex-tester.md).
 
+5c. **Search, ranking and duplicate content (2026-12-14).** The tool search is now a ranked, token-based match instead of a substring filter, so "diff json" or "hex color" find the right tool instead of nothing, and the closest match comes first. `/guides/` gained a search of its own. The 237 crawlable Next.js payloads are noindexed, the soft-404 paths are gone, the homepage and the hub guide link every guide, and every tool publishes FAQPage data. Details, measurements and the owner actions that remain are in [search-ranking-monetization.md](search-ranking-monetization.md).
+
 ## Risks
 
 - Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.

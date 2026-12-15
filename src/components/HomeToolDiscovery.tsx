@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { ToolMeta } from "@/lib/site";
+import { rankEntries, suggestionsFor } from "@/lib/toolSearch";
 import { AdSlot } from "./AdSlot";
 import { ToolCard } from "./ToolCard";
 import {
@@ -27,17 +28,21 @@ export function HomeToolDiscovery({
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>(ALL_CATEGORIES);
-  const q = query.trim().toLowerCase();
+  const q = query.trim();
 
-  const matches = tools.filter((tool) => {
-    if (category !== ALL_CATEGORIES && tool.category !== category) return false;
-    if (!q) return true;
-    return [tool.name, tool.summary, tool.category, ...tool.keywords].some(
-      (field) => field.toLowerCase().includes(q),
-    );
-  });
+  const matches = useMemo(() => {
+    const inCategory =
+      category === ALL_CATEGORIES
+        ? tools
+        : tools.filter((tool) => tool.category === category);
+    return rankEntries(inCategory, query);
+  }, [tools, query, category]);
 
   const hasFilters = q.length > 0 || category !== ALL_CATEGORIES;
+  const suggestions = useMemo(
+    () => (matches.length === 0 ? suggestionsFor(tools, query) : []),
+    [matches.length, tools, query],
+  );
 
   function reset() {
     setQuery("");
@@ -57,6 +62,7 @@ export function HomeToolDiscovery({
           onQueryChange={setQuery}
           onCategoryChange={setCategory}
           searchId="home-tool-search"
+          resultCount={matches.length}
         />
         <p className="mt-3 text-xs text-fg-muted" aria-live="polite">
           {matches.length} {matches.length === 1 ? "tool" : "tools"}
@@ -90,10 +96,30 @@ export function HomeToolDiscovery({
               ))}
             </ul>
           ) : (
-            <p className="mt-5 text-sm text-fg-muted">
-              No tool matches the current filters. Try a shorter word or clear
-              the category.
-            </p>
+            <div className="mt-5 text-sm text-fg-muted">
+              <p>
+                No tool matches the current filters. Try a shorter word or clear
+                the category.
+              </p>
+              {suggestions.length > 0 && (
+                <p className="mt-2">
+                  Try{" "}
+                  {suggestions.map((name, index) => (
+                    <span key={name}>
+                      <button
+                        type="button"
+                        className="text-accent underline"
+                        onClick={() => setQuery(name)}
+                      >
+                        {name}
+                      </button>
+                      {index < suggestions.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
+            </div>
           )}
         </section>
       ) : (

@@ -62,6 +62,38 @@ export default function Page() {
             here shows the Flutter result.
           </p>
 
+          <h2>A worked conversion</h2>
+          <p>
+            A common button style in CSS is{" "}
+            <code>box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15)</code>. The CSS
+            numbers are an offset, a blur and a colour; Flutter needs a{" "}
+            <code>BoxShadow</code>, and its blur is a radius, not a blur length.
+            Convert it:
+          </p>
+          <pre tabIndex={0}>
+            <code>{`// CSS
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+// Flutter
+BoxShadow(
+  color: Color(0x26000000),   // 0.15 * 255 = 38.25 -> 38 = 0x26
+  offset: Offset(0, 2),
+  blurRadius: 6.06,           // (8 / 2 - 0.5) / 0.57735
+  spreadRadius: 0,
+)`}</code>
+          </pre>
+          <p>
+            The offset and the spread carry over unchanged. The blur is the only
+            number that changes, and the alpha is rounded: 0.15 × 255 is 38.25,
+            which becomes 38 (<code>0x26</code>). The converter does both for
+            you.
+          </p>
+          <p>
+            Check the result against your own design: a shadow that looks too
+            soft or too tight is almost always a blur that was copied instead of
+            converted.
+          </p>
+
           <h2>Material elevation shadows</h2>
           <p>
             The presets are Flutter&apos;s own <code>kElevationToShadow</code>{" "}

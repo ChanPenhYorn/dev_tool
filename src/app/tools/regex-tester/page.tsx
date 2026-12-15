@@ -363,42 +363,6 @@ text.replace(re, "$<month>/$<year>"); // "10/2026 and 01/2027"`}</code>
             flag in place of <code>\A</code> and <code>\z</code>.
           </p>
 
-          <h2>FAQ</h2>
-          <h3>Why does my regex only find one match?</h3>
-          <p>
-            The <code>g</code> flag is off. Without it, JavaScript stops at the
-            first match, and <code>replace</code> changes only that one.
-          </p>
-          <h3>Why does my pattern work in Python or PHP but fail here?</h3>
-          <p>
-            Each language has its own regex flavor. Check the list of
-            unsupported features above; named groups are the most common
-            difference (<code>(?P&lt;name&gt;…)</code> in Python).
-          </p>
-          <h3>Why doesn&apos;t . match a new line?</h3>
-          <p>
-            By default <code>.</code> excludes line breaks. Turn on the{" "}
-            <code>s</code> flag, or use <code>[\s\S]</code>.
-          </p>
-          <h3>Can I validate an email address with a regex?</h3>
-          <p>
-            Only its rough shape. The full address grammar is too loose to be
-            useful, and a valid-looking address may not exist. Check the shape,
-            then send a confirmation email.
-          </p>
-          <h3>Do the match positions count characters or bytes?</h3>
-          <p>
-            The index range is in UTF-16 code units, exactly as{" "}
-            <code>match.index</code> reports it, so an emoji counts as 2. The
-            line and column count each emoji as one character.
-          </p>
-          <h3>Is my text sent anywhere?</h3>
-          <p>
-            No. Matching happens on your device, and nothing is saved when you
-            leave the page. The <Link href="/privacy/">privacy policy</Link>{" "}
-            covers the rest of the site.
-          </p>
-
           <h2>Related tools</h2>
           <p>
             Escape a value for a query string with the{" "}

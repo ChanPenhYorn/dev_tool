@@ -24,3 +24,38 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
+
+# Next.js client-navigation payloads. The static export writes four .txt
+# payloads per route (index.txt, __next._tree.txt, __next._index.txt,
+# __next._full.txt and one per page segment). They are fetched by the
+# browser for client-side routing, not linked from any page, and they
+# contain the same prose as the HTML page, so search engines can treat them
+# as duplicate content and split ranking signals. Keep them out of the index.
+# The files that must stay crawlable are listed below and detach this header.
+/*.txt
+  X-Robots-Tag: noindex, nofollow
+
+/robots.txt
+  ! X-Robots-Tag
+
+/ads.txt
+  ! X-Robots-Tag
+
+# The IndexNow key file and the Naver verification file must stay crawlable:
+# the search engines fetch them to confirm ownership.
+/33cc82077d3dc12abc1167b412b8dfcf.txt
+  ! X-Robots-Tag
+
+/db48523ea28a8eed15e6d3a2c99aed0f.txt
+  ! X-Robots-Tag
+
+/naver23e45536a5d1712eccdcd2d0bd07f259.html
+  ! X-Robots-Tag
+
+# llms.txt and llms-full.txt are a machine-readable index of the site for
+# language models. They are meant to be read, not indexed.
+/llms.txt
+  ! X-Robots-Tag
+
+/llms-full.txt
+  ! X-Robots-Tag

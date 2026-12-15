@@ -1,10 +1,66 @@
 import Link from "next/link";
 import { GuideLayout } from "@/components/GuideLayout";
 import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { getGuide, GUIDES } from "@/lib/site";
 
 const SLUG = "how-to-debug-api-responses";
 const guide = getGuide(SLUG);
+
+/**
+ * The other guides, grouped so the hub page reads as an index of the series
+ * rather than a flat list. Every guide links back here, so this is the page
+ * that gives the whole series one path into the site.
+ */
+const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
+  {
+    heading: "JSON",
+    slugs: [
+      "common-json-errors",
+      "json-parse-object-object-not-valid-json",
+      "format-validate-json",
+      "compare-json-files",
+      "deep-compare-objects-javascript",
+      "compare-api-responses-staging-production",
+      "validate-json-schema-ajv",
+    ],
+  },
+  {
+    heading: "Flutter and Dart",
+    slugs: [
+      "flutter-json-type-errors",
+      "flutter-json-serialization",
+      "json-to-dart-null-safety",
+      "flutter-datetime-json",
+      "print-dart-map-as-json",
+      "flutter-color-from-hex",
+      "css-box-shadow-to-flutter",
+      "svg-to-flutter-custompainter-vs-flutter-svg",
+    ],
+  },
+  {
+    heading: "Auth and tokens",
+    slugs: [
+      "jwt-decoding-vs-verification",
+      "jwt-expiration-exp-iat-nbf",
+      "debug-401-unauthorized-jwt",
+      "jsonwebtoken-errors",
+    ],
+  },
+  {
+    heading: "Encoding and time",
+    slugs: [
+      "url-encoding-explained",
+      "base64-vs-base64url",
+      "unix-timestamps-explained",
+      "convert-local-time-to-utc",
+      "javascript-regex-flags",
+    ],
+  },
+  {
+    heading: "Monitoring",
+    slugs: ["how-to-monitor-an-api-endpoint"],
+  },
+];
 
 export const metadata = pageMetadata({
   title: guide.title,
@@ -389,6 +445,31 @@ $ curl -s "https://api.example.com/v1/search?q=caf%25C3%25A9"
         bodies and tokens without sending them to another server — though it is
         still good practice to use test data or expired tokens where you can.
       </p>
+
+      <h2>The rest of the series</h2>
+      <p>
+        Each guide below goes deeper on one step of this workflow. Pick the one
+        that matches the error you are looking at.
+      </p>
+      {GUIDE_GROUPS.map((group) => (
+        <div key={group.heading}>
+          <h3>{group.heading}</h3>
+          <ul>
+            {group.slugs.map((slug) => {
+              const other = GUIDES.find((g) => g.slug === slug);
+              if (!other) return null;
+              return (
+                <li key={slug}>
+                  <Link href={`/guides/${slug}/`} className="text-accent">
+                    {other.title}
+                  </Link>
+                  <span className="text-fg-muted"> — {other.description}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </GuideLayout>
   );
 }

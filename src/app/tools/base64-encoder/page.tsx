@@ -166,12 +166,13 @@ echo 'aGVsbG8gd29ybGQ=' | base64 -d      # hello world`}</code>
           <h2>Base64 is not compression or encryption</h2>
           <p>
             It is worth being precise about what the encoding does to size: any
-            3 bytes become 4 characters, so a 1,000-byte file is about 1,368
-            characters after padding — roughly a third larger, never smaller.
-            Compress first (gzip) and encode second if size matters; that is how
-            compressed responses with binary payloads are transported. And
-            because decoding is free for anyone with the string, Base64 provides
-            no confidentiality: a &quot;hidden&quot; API key in Base64 is as
+            3 bytes become 4 characters, so a 1,000-byte file becomes 1,336
+            characters after padding — about a third larger, never smaller. The
+            exact length is <code>4 × ceil(bytes / 3)</code>. Compress first
+            (gzip) and encode second if size matters; that is how compressed
+            responses with binary payloads are transported. And because decoding
+            is free for anyone with the string, Base64 provides no
+            confidentiality: a &quot;hidden&quot; API key in Base64 is as
             readable as one in plain text.
           </p>
 

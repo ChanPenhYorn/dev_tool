@@ -15,6 +15,7 @@ export function ToolFilters({
   onQueryChange,
   onCategoryChange,
   searchId = "tool-search",
+  resultCount,
 }: {
   tools: ToolMeta[];
   query: string;
@@ -22,9 +23,13 @@ export function ToolFilters({
   onQueryChange: (value: string) => void;
   onCategoryChange: (value: CategoryFilter) => void;
   searchId?: string;
+  /** How many entries the current query matched, sent with the event. */
+  resultCount?: number;
 }) {
-  // search_tools after typing pauses. Sends the query length and the category
-  // only, never the query text, which could contain anything.
+  // search_tools after typing pauses. Sends the query length and the number
+  // of matches only, never the query text, which could contain anything. A
+  // result count of 0 marks a search that found nothing, which is the signal
+  // for a missing tool.
   const length = query.trim().length;
   useEffect(() => {
     if (length === 0) return;
@@ -32,12 +37,13 @@ export function ToolFilters({
       () =>
         track("search_tools", {
           query_length: length,
+          ...(resultCount !== undefined ? { result_count: resultCount } : {}),
           ...(category !== ALL_CATEGORIES ? { tool_category: category } : {}),
         }),
       1500,
     );
     return () => clearTimeout(timer);
-  }, [length, category]);
+  }, [length, category, resultCount]);
 
   const categories: CategoryFilter[] = [
     ALL_CATEGORIES,

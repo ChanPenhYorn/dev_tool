@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { ToolMeta } from "@/lib/site";
+import { rankEntries, suggestionsFor } from "@/lib/toolSearch";
 import {
   ALL_CATEGORIES,
   ToolFilters,
@@ -12,17 +13,20 @@ import { ToolCard } from "./ToolCard";
 export function ToolDirectory({ tools }: { tools: ToolMeta[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>(ALL_CATEGORIES);
-  const q = query.trim().toLowerCase();
 
-  const matches = tools.filter((tool) => {
-    if (category !== ALL_CATEGORIES && tool.category !== category) return false;
-    if (!q) return true;
-    return [tool.name, tool.summary, tool.category, ...tool.keywords].some(
-      (field) => field.toLowerCase().includes(q),
-    );
-  });
+  const matches = useMemo(() => {
+    const inCategory =
+      category === ALL_CATEGORIES
+        ? tools
+        : tools.filter((tool) => tool.category === category);
+    return rankEntries(inCategory, query);
+  }, [tools, query, category]);
 
-  const hasFilters = q.length > 0 || category !== ALL_CATEGORIES;
+  const hasFilters = query.length > 0 || category !== ALL_CATEGORIES;
+  const suggestions = useMemo(
+    () => (matches.length === 0 ? suggestionsFor(tools, query) : []),
+    [matches.length, tools, query],
+  );
 
   function reset() {
     setQuery("");
@@ -42,7 +46,7 @@ export function ToolDirectory({ tools }: { tools: ToolMeta[] }) {
       <p className="mt-3 text-xs text-fg-muted" aria-live="polite">
         {matches.length} {matches.length === 1 ? "tool" : "tools"}
         {category !== ALL_CATEGORIES ? ` in ${category}` : ""}
-        {q ? ` matching “${query.trim()}”` : ""}
+        {query ? ` matching “${query.trim()}”` : ""}
       </p>
 
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,18 +58,36 @@ export function ToolDirectory({ tools }: { tools: ToolMeta[] }) {
       </ul>
 
       {matches.length === 0 && (
-        <p className="mt-5 text-sm text-fg-muted">
-          No tool matches the current filters.{" "}
+        <div className="mt-5 text-sm text-fg-muted">
+          <p>No tool matches the current filters.</p>
+          {suggestions.length > 0 && (
+            <p className="mt-2">
+              Try{" "}
+              {suggestions.map((name, index) => (
+                <span key={name}>
+                  <button
+                    type="button"
+                    className="text-accent underline"
+                    onClick={() => setQuery(name)}
+                  >
+                    {name}
+                  </button>
+                  {index < suggestions.length - 1 ? ", " : ""}
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {hasFilters && (
             <button
               type="button"
-              className="text-accent underline"
+              className="mt-2 text-accent underline"
               onClick={reset}
             >
               Clear search and category
             </button>
           )}
-        </p>
+        </div>
       )}
     </div>
   );

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/postbuild.mjs",
     "start": "npx --yes serve@14 out",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
-    "deploy": "npx --yes wrangler@4 deploy --config ad-frame/wrangler.jsonc && NEXT_PUBLIC_SITE_URL=https://devpenh.com NEXT_PUBLIC_CONTACT_EMAIL=contact@devpenh.com NEXT_PUBLIC_ADS_ENABLED=${NEXT_PUBLIC_ADS_ENABLED:-false} NEXT_PUBLIC_ADSENSE_ENABLED=${NEXT_PUBLIC_ADSENSE_ENABLED:-false} NEXT_PUBLIC_ADSENSE_CMP_ENABLED=${NEXT_PUBLIC_ADSENSE_CMP_ENABLED:-false} NEXT_PUBLIC_ADSENSE_SLOT_HOME=${NEXT_PUBLIC_ADSENSE_SLOT_HOME:-} NEXT_PUBLIC_ADSENSE_SLOT_GUIDE=${NEXT_PUBLIC_ADSENSE_SLOT_GUIDE:-} NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID=${NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID:-} NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.devpenh.com NEXT_PUBLIC_CF_ANALYTICS_TOKEN=${NEXT_PUBLIC_CF_ANALYTICS_TOKEN:-3c77d230182a4e6eafd6d0113d41d8cf} NEXT_PUBLIC_GA4_ID=${NEXT_PUBLIC_GA4_ID:-G-8EKFK7GN4F} next build && node scripts/indexnow.mjs snapshot && npx --yes wrangler@4 deploy && node scripts/indexnow.mjs submit"
+    "deploy": "npx --yes wrangler@4 deploy --config ad-frame/wrangler.jsonc && NEXT_PUBLIC_SITE_URL=https://devpenh.com NEXT_PUBLIC_CONTACT_EMAIL=contact@devpenh.com NEXT_PUBLIC_ADS_ENABLED=${NEXT_PUBLIC_ADS_ENABLED:-false} NEXT_PUBLIC_ADSENSE_ENABLED=${NEXT_PUBLIC_ADSENSE_ENABLED:-false} NEXT_PUBLIC_ADSENSE_CMP_ENABLED=${NEXT_PUBLIC_ADSENSE_CMP_ENABLED:-false} NEXT_PUBLIC_ADSENSE_SLOT_HOME=${NEXT_PUBLIC_ADSENSE_SLOT_HOME:-} NEXT_PUBLIC_ADSENSE_SLOT_GUIDE=${NEXT_PUBLIC_ADSENSE_SLOT_GUIDE:-} NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID=${NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID:-} NEXT_PUBLIC_AD_FRAME_ORIGIN=https://ads.devpenh.com NEXT_PUBLIC_CF_ANALYTICS_TOKEN=${NEXT_PUBLIC_CF_ANALYTICS_TOKEN:-3c77d230182a4e6eafd6d0113d41d8cf} NEXT_PUBLIC_GA4_ID=${NEXT_PUBLIC_GA4_ID:-G-8EKFK7GN4F} npm run build && node scripts/indexnow.mjs snapshot && npx --yes wrangler@4 deploy && node scripts/indexnow.mjs submit"
   },
   "dependencies": {
     "@cfworker/json-schema": "4.1.4",

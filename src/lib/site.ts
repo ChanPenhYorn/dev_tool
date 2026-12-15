@@ -554,4 +554,55 @@ export function getGuide(slug: string): GuideMeta {
   return guide;
 }
 
+/**
+ * A guide in the shape the search module expects. Built on the server so the
+ * client bundle does not carry the whole registry. `name` is the guide's
+ * title and `summary` its description, named as the search module names them.
+ */
+export interface GuideSearchEntry {
+  slug: string;
+  name: string;
+  summary: string;
+  updated: string;
+  /** Extra search terms derived from the title and the tools it covers. */
+  keywords: string[];
+}
+
+/**
+ * Words that carry no search intent on their own. They appear in most guide
+ * titles, so leaving them in would match nearly every guide.
+ */
+const SEARCH_STOPWORDS: Record<string, true> = {
+  a: true,
+  an: true,
+  and: true,
+  the: true,
+  to: true,
+  of: true,
+  in: true,
+  for: true,
+  on: true,
+  with: true,
+  your: true,
+  vs: true,
+};
+
+/**
+ * The guide registry as searchable entries. The keywords come from the guide
+ * title and the tools it covers, so a search for "dart" finds the Dart
+ * guides even when the word is not in the title.
+ */
+export const GUIDE_SEARCH_ENTRIES: GuideSearchEntry[] = GUIDES.map((g) => ({
+  slug: g.slug,
+  name: g.title,
+  summary: g.description,
+  updated: g.updated,
+  keywords: [
+    ...g.title.toLowerCase().split(/\s+/),
+    // Tool slugs carry the words a reader would search for, so split them:
+    // "json-to-dart" must match a search for "dart".
+    ...g.relatedTools.flatMap((tool) => tool.split("-")),
+  ].filter((word) => word.length > 1 && !SEARCH_STOPWORDS[word]),
+}));
+
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`;

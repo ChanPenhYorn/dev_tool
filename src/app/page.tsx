@@ -49,6 +49,61 @@ const HOME_GUIDES = [
   "json-to-dart-null-safety",
 ].map(getGuide);
 
+/**
+ * Every guide, grouped by topic. The homepage listed only six of them, so
+ * most guides had a link from the guide index but none from the page a
+ * visitor is most likely to land on. Grouping keeps the list readable and
+ * gives each guide a path from the homepage.
+ */
+const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
+  {
+    heading: "JSON and API responses",
+    slugs: [
+      "how-to-debug-api-responses",
+      "common-json-errors",
+      "json-parse-object-object-not-valid-json",
+      "format-validate-json",
+      "compare-json-files",
+      "deep-compare-objects-javascript",
+      "compare-api-responses-staging-production",
+      "validate-json-schema-ajv",
+      "how-to-monitor-an-api-endpoint",
+    ],
+  },
+  {
+    heading: "Flutter and Dart",
+    slugs: [
+      "flutter-json-type-errors",
+      "flutter-json-serialization",
+      "json-to-dart-null-safety",
+      "flutter-datetime-json",
+      "print-dart-map-as-json",
+      "flutter-color-from-hex",
+      "css-box-shadow-to-flutter",
+      "svg-to-flutter-custompainter-vs-flutter-svg",
+    ],
+  },
+  {
+    heading: "Auth and tokens",
+    slugs: [
+      "jwt-decoding-vs-verification",
+      "jwt-expiration-exp-iat-nbf",
+      "debug-401-unauthorized-jwt",
+      "jsonwebtoken-errors",
+    ],
+  },
+  {
+    heading: "Encoding, time and text",
+    slugs: [
+      "url-encoding-explained",
+      "base64-vs-base64url",
+      "unix-timestamps-explained",
+      "convert-local-time-to-utc",
+      "javascript-regex-flags",
+    ],
+  },
+];
+
 /** Tools and guides for the Flutter section, in display order. */
 const FLUTTER_TOOLS = [
   "json-to-dart",
@@ -279,6 +334,30 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {GUIDE_GROUPS.map((group) => (
+            <div key={group.heading}>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">
+                {group.heading}
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {group.slugs.map((slug) => {
+                  const g = getGuide(slug);
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={`/guides/${slug}/`}
+                        className="hover:underline"
+                      >
+                        {g.title}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="built-heading" className="mt-16">

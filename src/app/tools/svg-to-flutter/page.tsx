@@ -42,6 +42,78 @@ export default function Page() {
             path&apos;s own bounds.
           </p>
 
+          <h2>A complete example</h2>
+          <p>This icon, from a typical icon set, is the input:</p>
+          <pre tabIndex={0}>
+            <code>{`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+     fill="none" stroke="#1E88E5" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 10l-5 6 5 6M21 10l5 6-5 6M18 8l-4 16"/>
+</svg>`}</code>
+          </pre>
+          <p>
+            The tool turns it into a painter with one path. The relative
+            commands (<code>l-5 6</code>) become absolute <code>lineTo</code>
+            calls, and the SVG attributes become the paint settings:
+          </p>
+          <pre tabIndex={0}>
+            <code>{`import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+class IconPainter extends CustomPainter {
+  const IconPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = math.min(size.width / 24, size.height / 24);
+    canvas.translate((size.width - 24 * scale) / 2, (size.height - 24 * scale) / 2);
+    canvas.scale(scale);
+
+    final path0 = Path()
+      ..moveTo(11, 10)
+      ..lineTo(6, 16)
+      ..lineTo(11, 22)
+      ..moveTo(21, 10)
+      ..lineTo(26, 16)
+      ..lineTo(21, 22)
+      ..moveTo(18, 8)
+      ..lineTo(14, 24);
+
+    canvas.drawPath(
+      path0,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = const Color(0xFF1E88E5)
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}`}</code>
+          </pre>
+          <p>Use it like any other widget:</p>
+          <pre tabIndex={0}>
+            <code>{`CustomPaint(
+  size: const Size(24, 24),
+  painter: const IconPainter(),
+)`}</code>
+          </pre>
+          <p>
+            The <code>scale</code> and <code>translate</code> lines are what
+            make the icon fill the box the way a browser does: the 24 × 24{" "}
+            <code>viewBox</code> is scaled to fit the size you pass and centred,
+            so a 48 × 48 box shows the same icon twice as large. To change the
+            colour at runtime, keep the painter but pass the colour in, or edit
+            the <code>Color</code> literal. To{" "}
+            <Link href="/tools/flutter-color/">convert the colour</Link> to
+            Flutter&apos;s <code>0xAARRGGBB</code> order, use the Flutter Color
+            converter.
+          </p>
+
           <h2>CustomPainter or flutter_svg?</h2>
           <p>
             To show many SVG files as they are, the <code>flutter_svg</code>{" "}

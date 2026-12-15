@@ -33,4 +33,13 @@ describe("public/_redirects", () => {
       expect(from).not.toMatch(/\.[a-z0-9]+$/i);
     }
   });
+
+  it("sends the soft-404 paths to the homepage", () => {
+    // The static export serves its 404 page at /404 and /404/ with a 200
+    // status, which search engines read as a soft 404. A 301 to the homepage
+    // keeps those URLs out of the index.
+    for (const path of ["/404", "/404/"]) {
+      expect(rules).toContainEqual([path, "/", "301"]);
+    }
+  });
 });

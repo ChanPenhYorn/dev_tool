@@ -12,6 +12,12 @@
 /support /support/ 301
 /exclude /exclude/ 301
 
+# The static export's 404 page is served at /404 and /404/ with a 200 status,
+# which search engines read as a soft 404. The real 404 answer is the one for
+# any URL that does not exist, so send these two to the homepage instead.
+/404 / 301
+/404/ / 301
+
 # One rule per tool and guide. A placeholder rule such as /tools/:slug would
 # also match the files Next.js fetches for client navigation
 # (/tools/__next._tree.txt), redirect them to a .txt/ path and 404.

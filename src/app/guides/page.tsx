@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
+import { GuideDirectory } from "@/components/GuideDirectory";
 import { pageMetadata } from "@/lib/metadata";
-import { GUIDES } from "@/lib/site";
+import { GUIDE_SEARCH_ENTRIES } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Developer Guides",
@@ -21,22 +21,9 @@ export default function Page() {
         Examples are checked against real runtimes.
       </p>
       <AdSlot placement="top" />
-      <ul className="mt-8 divide-y divide-border">
-        {GUIDES.map((g) => (
-          <li key={g.slug} className="py-5">
-            <Link
-              href={`/guides/${g.slug}/`}
-              className="text-lg font-medium hover:text-accent"
-            >
-              {g.title}
-            </Link>
-            <p className="mt-1 text-fg-muted">{g.description}</p>
-            <p className="mt-1 text-sm text-fg-muted">
-              Updated <time dateTime={g.updated}>{g.updated}</time>
-            </p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-8">
+        <GuideDirectory guides={GUIDE_SEARCH_ENTRIES} />
+      </div>
       <AdSlot placement="page" />
     </div>
   );

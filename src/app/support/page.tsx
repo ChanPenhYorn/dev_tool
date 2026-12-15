@@ -9,11 +9,18 @@ import {
   SITE_NAME,
 } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "Support",
-  description: `Support ${SITE_NAME} with a voluntary PayPal contribution. The tools stay free, need no account and run in your browser.`,
-  path: "/support/",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "Support",
+    description: `Support ${SITE_NAME} with a voluntary PayPal contribution. The tools stay free, need no account and run in your browser.`,
+    path: "/support/",
+  }),
+  // While contributions are closed this page says so and offers nothing, so
+  // it is thin content with no reason to be in the index. The sitemap already
+  // leaves it out until a PayPal link exists; this keeps the page itself out
+  // of search results too. Turning contributions back on restores both.
+  robots: PAYPAL_ENABLED ? undefined : { index: false, follow: true },
+};
 
 export default function Page() {
   return (

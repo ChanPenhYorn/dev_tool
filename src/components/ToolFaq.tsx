@@ -407,6 +407,66 @@ datetime.fromtimestamp(1700000000000 / 1000, tz=timezone.utc)
       ),
     },
   ],
+  "regex-tester": [
+    {
+      question: "Why does my regex only find one match?",
+      answer: (
+        <>
+          The <code>g</code> flag is off. Without it, JavaScript stops at the
+          first match, and <code>replace</code> changes only that one.
+        </>
+      ),
+    },
+    {
+      question: "Why does my pattern work in Python or PHP but fail here?",
+      answer: (
+        <>
+          Each language has its own regex flavor. Check the list of unsupported
+          features above; named groups are the most common difference (
+          <code>(?P&lt;name&gt;…)</code> in Python).
+        </>
+      ),
+    },
+    {
+      question: "Why doesn&apos;t . match a new line?",
+      answer: (
+        <>
+          By default <code>.</code> excludes line breaks. Turn on the{" "}
+          <code>s</code> flag, or use <code>[\s\S]</code>.
+        </>
+      ),
+    },
+    {
+      question: "Can I validate an email address with a regex?",
+      answer: (
+        <>
+          Only its rough shape. The full address grammar is too loose to be
+          useful, and a valid-looking address may not exist. Check the shape,
+          then send a confirmation email.
+        </>
+      ),
+    },
+    {
+      question: "Do the match positions count characters or bytes?",
+      answer: (
+        <>
+          The index range is in UTF-16 code units, exactly as{" "}
+          <code>match.index</code> reports it, so an emoji counts as 2. The line
+          and column count each emoji as one character.
+        </>
+      ),
+    },
+    {
+      question: "Is my text sent anywhere?",
+      answer: (
+        <>
+          No. Matching happens on your device, and nothing is saved when you
+          leave the page. The <Link href="/privacy/">privacy policy</Link>{" "}
+          covers the rest of the site.
+        </>
+      ),
+    },
+  ],
 };
 
 /** Plain text of a JSX answer, for the FAQPage structured data. */

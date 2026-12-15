@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { TOOLS } from "@/lib/site";
 import { ToolFaq } from "./ToolFaq";
 
 describe("ToolFaq", () => {
@@ -31,8 +32,28 @@ describe("ToolFaq", () => {
     );
   });
 
-  it("renders nothing for a tool that already has its own FAQ", () => {
-    const { container } = render(<ToolFaq slug="regex-tester" />);
+  it("renders the regex tester questions", () => {
+    render(<ToolFaq slug="regex-tester" />);
+    expect(screen.getByText("Common questions")).toBeTruthy();
+    expect(
+      screen.getByText("Why does my regex only find one match?"),
+    ).toBeTruthy();
+  });
+
+  it("renders nothing for a tool without questions", () => {
+    const { container } = render(<ToolFaq slug="not-a-tool" />);
     expect(container.innerHTML).toBe("");
+  });
+
+  it("gives every tool at least one question", () => {
+    // A tool with no FAQPage structured data has no chance of ranking for a
+    // question-shaped query, which is how people search for a tool.
+    for (const tool of TOOLS) {
+      const { container } = render(<ToolFaq slug={tool.slug} />);
+      expect(
+        container.querySelector('script[type="application/ld+json"]'),
+        `${tool.slug} has no FAQ`,
+      ).toBeTruthy();
+    }
   });
 });

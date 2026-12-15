@@ -82,6 +82,8 @@ const AD_FRAME_SOURCES = [
         // Google publishes the certified consent message (CMP ID 300) through
         // the AdSense tag, from this host.
         "https://fundingchoicesmessages.google.com",
+        // Google's ad traffic quality check runs in a frame.
+        "https://*.adtrafficquality.google",
       ]
     : []),
 ];
@@ -108,6 +110,8 @@ const CSP = [
           // The AdSense tag loads Google's certified consent message from
           // this host.
           "https://fundingchoicesmessages.google.com",
+          // Google checks the ad traffic quality from these hosts.
+          "https://*.adtrafficquality.google",
         ]
       : []),
   ].join(" "),
@@ -125,6 +129,8 @@ const CSP = [
           "https://*.gstatic.com",
           // The consent message draws in a Google frame.
           "https://fundingchoicesmessages.google.com",
+          // Google's ad traffic quality check sends a pixel.
+          "https://*.adtrafficquality.google",
         ]
       : []),
   ].join(" "),
@@ -149,6 +155,8 @@ const CSP = [
           // The consent message asks the browser for the visitor's region and
           // reads the consent it stored.
           "https://fundingchoicesmessages.google.com",
+          // Google checks the ad traffic quality from these hosts.
+          "https://*.adtrafficquality.google",
         ]
       : []),
   ].join(" "),

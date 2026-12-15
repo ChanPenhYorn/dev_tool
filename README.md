@@ -48,6 +48,8 @@ JSON Schema.
 
 Browse them at [devpenh.com/guides](https://devpenh.com/guides/).
 
+![The DevPenh guides hub](docs/images/guides.png)
+
 ## How it is built
 
 - **Next.js 16** static export (`output: "export"`). No server, no API routes,
@@ -94,6 +96,7 @@ writes static files to `out/`. See
 - Website: [devpenh.com](https://devpenh.com/)
 - Guides: [devpenh.com/guides](https://devpenh.com/guides/)
 - Source: [github.com/ChanPenhYorn/dev_tool](https://github.com/ChanPenhYorn/dev_tool)
+- DevHunt: [devhunt.org/tool/devpenh](https://devhunt.org/tool/devpenh)
 - dev.to: [dev.to/chanpenh](https://dev.to/chanpenh)
 - Hashnode: [devpenh.hashnode.dev](https://devpenh.hashnode.dev/)
 - Medium: [medium.com/@yornchanpenh666](https://medium.com/@yornchanpenh666)

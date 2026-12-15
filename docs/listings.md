@@ -216,8 +216,8 @@ A 1-star list is worth very little. Submit only if it costs nothing.
 
 | Target | Cost | What to know | Status |
 | --- | --- | --- | --- |
-| **DevHunt** (devhunt.org) | Free listing, $19–$49 paid launch | "The Launchpad and Directory for New Developer Tools". Sign in with GitHub or Google. Submit the name, website, description, logo and screenshots. Free listings are permanent but the review queue is slow and links are nofollow on new entries. | Reachability 526 from here; submit from a browser. |
-| **BetaList** (betalist.com) | Free | Standard launch platform. Needs a logo and screenshots. | 200 from here. |
+| **DevHunt** (devhunt.org) | Free listing, $19–$49 paid launch | "The Launchpad and Directory for New Developer Tools". Sign in with GitHub or Google. Submit the name, website, description, logo and screenshots. Free listings are permanent but the review queue is slow and links are nofollow on new entries. | **Done 2026-12-15** — free permanent listing at `https://devhunt.org/tool/devpenh`. Section 5.B.1. |
+| **BetaList** (betalist.com) | **Paid only** — Lite $39, Standard $99, Premium $299, all one-time | Not a free directory any more. Their help page: "All submissions are paid. There is no free submission option." Full refund if they do not select it. All plans include a do-follow DR 76 backlink. | **Draft written 2026-12-15, publish blocked on the owner's payment decision.** Section 5.B.2. |
 | **AlternativeTo** (alternativeto.net) | Free | "Suggest new application" from the user menu, then fill in platforms, license, description and tags. Note: its robots.txt disallows `/outgoing/`, so the Official Website link may be nofollow. | 403 to bots; submit from a browser. |
 | **Uneed** (uneed.best) | Free | Launch platform for indie tools. | 200 from here. |
 | **LaunchingNext** (launchingnext.com) | Free | Launch platform. | 200 from here. |
@@ -228,6 +228,133 @@ A 1-star list is worth very little. Submit only if it costs nothing.
 **Do not use**: `daily.dev`. Its content guidelines (checked 2026-10-21) remove
 AI-generated content and content made mainly for self-promotion or backlinks.
 Only share there an article the owner writes personally.
+
+### 5.B.1 DevHunt — submitted 2026-12-15
+
+**Live:** https://devhunt.org/tool/devpenh
+
+Signed in with GitHub. The form asks for a name, slogan, website, GitHub
+repository, description, logo, up to 3 screenshots, a category, a pricing
+type, and a maker comment. What was submitted:
+
+| Field | Value |
+| --- | --- |
+| Name | DevPenh |
+| Slogan | Free browser-based developer tools for JSON, JWT, Flutter and more |
+| Website | `https://devpenh.com/` |
+| GitHub | `https://github.com/ChanPenhYorn/dev_tool` |
+| Category | Open Source |
+| Pricing | Free |
+| Logo | `public/icon-512.png`, resized to 220x220 |
+| Screenshots | `docs/images/home.png`, `docs/images/json-formatter.png`, and a new capture of `/guides/` |
+
+The maker comment states the two things that distinguish the site: nothing
+leaves the browser, and every code example in the guides was executed on a
+real runtime before publishing.
+
+The link on the listing is `https://devpenh.com/?ref=devhunt` with
+`rel="nofollow noopener"`, so it passes no SEO value. DevHunt's paid options
+are $49 for a boosted launch and $19 for a same-week basic launch; **neither
+was taken.** The free option puts the tool in a queue with 10,602 tools ahead
+of it. Their own dashboard says posting about it on X or LinkedIn moves it up
+for free, and the free listing is permanent regardless.
+
+### 5.B.2 BetaList — drafted 2026-12-15, not published
+
+**Status:** the listing is complete and saved as a draft in the BetaList
+dashboard ("In progress → DevPenh → Draft → Started Dec 15"). Nothing is
+published and nothing has been paid.
+
+**Why it is not published:** BetaList has no free tier. Their help page says
+"All submissions are paid. There is no free submission option." The plans
+shown at the submit step are Lite $39 (featured within about two weeks),
+Standard $99 (before the weekend) and Premium $299 (featured today). All
+three are one-time, all three include the do-follow DR 76 backlink, and all
+three are refunded in full if the listing is not selected.
+
+**The cost-benefit, measured on 2026-12-15:**
+
+| | Value to this site |
+| --- | --- |
+| One do-follow DR 76 link | The site already has three do-follow links from high-authority domains: two dev.to posts (`rel="noopener noreferrer"`), the GitHub profile README and the repository README. A BetaList link is worth roughly one more dev.to post, not a step change. |
+| The 70,000-subscriber newsletter slot | The site has **no email capture at all** — no signup form, no newsletter, no API route. Nothing in `src/` collects an address. 70,000 people would land on a site that cannot ask them to return. |
+| Traffic from the listing | BetaList's own claim is "500,000+ pageviews a month" for the whole site, and it features 5 startups a day, so about 1,800 per year. One listing's share of that is small. |
+| Fit with their criteria | Their criteria want "a distinct, decent-looking landing page" and "visitors can sign up or get access", and they filter for "new to our audience". A free utility site with no signup path matches that least well of the targets tried. |
+
+**Recommendation: do not pay yet.** Two free do-follow links from
+`burningtree/awesome-json` (1,582 stars) and `sourcemeta/awesome-jsonschema`
+(172 stars) are already pending, they cost nothing, and they sit in exactly
+the JSON-developer audience. The higher-leverage change is to add email
+capture to the site first, so that any traffic these links bring has
+somewhere to go.
+
+**What was written into the draft** (verified by reopening it from the
+dashboard):
+
+| Field | Value |
+| --- | --- |
+| Name | DevPenh |
+| Website | `https://devpenh.com/` |
+| Pitch (75-char limit) | Format, validate and diff JSON in your browser, without uploading anything |
+| Description | Two plain paragraphs, 522 characters, no bullets and no URLs |
+| Topics | API Testing, Code Generation, Developer Tools, APIs, Web Tools |
+| Icon | `public/icon-512.png` resized to 400x400 |
+| Gallery | `home.png`, `json-formatter.png`, the `/guides/` capture |
+
+BetaList auto-drafted the listing from the homepage. Three of its defaults
+were corrected against their `help/submitting` guide: it had picked the
+topics "News Aggregation" and "Data Enrichment" (both wrong for this
+product, and removed), it had used a banner image as the icon (replaced with
+the logomark), and it had put its own generated marketing card first in the
+gallery (removed, so a real screenshot leads).
+
+### 5.B.3 Uneed — submitted 2026-12-15
+
+**Public page:** https://www.uneed.best/tool/devpenh — "DevPenh: Launching
+Soon on Uneed". Signed in with Google, so the listing belongs to the same
+account as the DevHunt one.
+
+| Field | Value |
+| --- | --- |
+| Name | DevPenh |
+| Slug | `uneed.best/tool/devpenh` |
+| Url | `https://devpenh.com/` |
+| Category | Development |
+| Pricing | Free |
+| Tags | API & Data, Testing, Development |
+| Open Source | Yes |
+| Tagline | Free developer tools that keep your data in your browser |
+| Rich description | Two plain paragraphs |
+| Logo | `public/icon-512.png` resized to 400x400 |
+
+Uneed's robots read the homepage and auto-drafted the listing, then checked
+it. Three of its defaults were corrected against their own rules: the tags
+came out as **CSS, Testing, Development** — wrong for a JSON and Flutter tool
+site — and **CSS** was replaced with **API & Data**; the tagline was an
+auto-generated run-on ("JSON formatter, diff, JWT decoder, regex tester, and
+Flutter tools"), which was rewritten to a single sentence; and the listing
+was **incomplete** until the logo was uploaded.
+
+Their tag picker offers 198 tags, of which "Open Source" is a separate
+boolean field, not a tag, and the options in it are rendered disabled for
+tags that cannot be added. "CSS" was the only one of the three that could
+actually be removed.
+
+**Launch:** joined the **free** waiting line. The date assigned is
+**September 9, 2027** — 10,602 tools were ahead of it, and the next free
+date was roughly 269 days out. The paid alternatives on offer were Fast-track
+$19.99 and Skip the line $39.99; **neither was taken.**
+
+The important conditions of the free tier, from Uneed's own page: a free
+launch **stays published only if it reaches an upvote score of 10** on launch
+day, and **keeps the do-follow backlink only at an upvote score of 20**. With
+no launch audience, that is a real risk of the listing never earning its
+backlink. The 254-day wait also means it contributes nothing to the current
+link-building push.
+
+**The outbound link is `rel="noopener nofollow"`** and points at
+`https://devpenh.com/?ref=uneed.best&utm_source=uneed.best&utm_medium=referral`,
+so it passes no link equity but is trackable in analytics.
 
 ### C. Communities (the real traffic, not just a link)
 
@@ -354,10 +481,16 @@ break either.
    issue #436, PR #437.
 7. ~~**Open the `sourcemeta/awesome-jsonschema` PR**~~ — **done 2026-12-15**:
    PR #84.
-8. **Submit to DevHunt, BetaList, AlternativeTo and Uneed.** Same logo and
-   the two screenshots in `docs/images/`.
-9. **Post the Reddit and Hacker News drafts.** One per day, with the link.
-10. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
+8. ~~**Submit to DevHunt**~~ — **done 2026-12-15**, free permanent listing,
+   `https://devhunt.org/tool/devpenh`. Section 5.B.1.
+9. **Decide on the BetaList plan** ($39 / $99 / $299) or let the draft lapse.
+   Section 5.B.2. My recommendation is to skip it for now.
+10. ~~**Submit to Uneed**~~ — **done 2026-12-15**, free waiting line,
+    launch date 2027-09-09. Section 5.B.3.
+11. **Submit to AlternativeTo.** Still free. Same logo and the two
+    screenshots in `docs/images/`.
+12. **Post the Reddit and Hacker News drafts.** One per day, with the link.
+13. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
     external link count in `traffic-analysis.md`.
 
 ## 10. Recording the result

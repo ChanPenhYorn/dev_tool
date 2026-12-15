@@ -164,8 +164,14 @@ the repository has some stars.
 
 ## 4. Directory submissions (no PR, one form each)
 
-Use this text for every directory form. Keep it under the character limit the
-form shows.
+**Done 2026-12-15:** DevHunt (free permanent listing, live) and Uneed (free
+waiting line, launch date 2027-09-09). **BetaList is drafted but not
+published** — it is paid-only and the payment decision is still open. See
+`listings.md` sections 5.B.1 to 5.B.3 for what each one took, including the
+auto-generated fields that had to be corrected.
+
+**AlternativeTo is still outstanding.** Use this text for it. Keep it under
+the character limit the form shows.
 
 **Name:** DevPenh
 
@@ -194,8 +200,8 @@ https://devpenh.com/
 **Source code:** https://github.com/ChanPenhYorn/dev_tool
 
 **Logo:** `public/icon-512.png` in the repository (512×512 PNG).
-**Screenshots:** `docs/images/home.png` and `docs/images/json-formatter.png` in
-the repository (1280×900 PNG, dark theme).
+**Screenshots:** `docs/images/home.png`, `docs/images/json-formatter.png` and
+`docs/images/guides.png` in the repository (dark theme PNG).
 
 **One-line description for a list that wants 60 characters:**
 

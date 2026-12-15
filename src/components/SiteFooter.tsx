@@ -5,6 +5,7 @@ import {
   NEWSLETTER_RSS_URL,
   NEWSLETTER_URL,
 } from "@/lib/newsletter";
+import { ConsentSettingsLink } from "./ConsentSettingsLink";
 import { InstallButton } from "./InstallButton";
 
 export function SiteFooter() {
@@ -41,7 +42,6 @@ export function SiteFooter() {
                 ]
               : []),
             { href: "/contact/", label: "Contact" },
-            { href: "/privacy/", label: "Privacy" },
             { href: "/terms/", label: "Terms" },
           ]}
         />
@@ -49,7 +49,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <p className="mx-auto max-w-6xl px-4 py-4 text-fg-muted">
           © {new Date().getFullYear()} {SITE_NAME}. Provided as is, without
-          warranty.
+          warranty. <ConsentSettingsLink className="hover:underline" />
         </p>
       </div>
     </footer>

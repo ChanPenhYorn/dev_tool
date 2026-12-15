@@ -4,7 +4,7 @@ Date checked: 2026-10-23. Owner: research track (spec section 7).
 
 **Status (2026-12-01):** Adsterra runs again (`NEXT_PUBLIC_ADS_ENABLED=true`, ad frame unpaused) after three AdSense rejections; AdSense stays off and is not being resubmitted while the duplicate account `pub-2113285548164234` remains open. See `docs/ads-growth-tasks.md`.
 
-**Status (2026-11-04, later):** Adsterra runs; AdSense is off by default until the site is approved and a certified CMP is confirmed. `npm run deploy` defaults `NEXT_PUBLIC_ADSENSE_ENABLED` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED` to `false`; `NEXT_PUBLIC_ADS_ENABLED` stays `true`. On the homepage, guide index and guides, each slot asks AdSense first. If AdSense marks the unit `unfilled`, its script fails to load, or it reports nothing within 15 s, the same slot loads the Adsterra frame instead (`src/components/AdSlot.tsx`, `AdsenseUnit.tsx`). While Google has not approved the site, those slots therefore show Adsterra; once Google fills them, they show Google ads with no code change. Tool pages, the tool sidebar and the top banner stay Adsterra-only, because Google's code must not run on pages with tool input. This makes no claim about how Google treats a site under review that also runs another network: that is a judgement call, not a documented rule.
+**Status (2026-12-15):** The certified consent message is published (CMP ID 300, "DevPenh consent", English, devpenh.com) and `npm run deploy` now defaults `NEXT_PUBLIC_ADSENSE_ENABLED=true` and `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true`, with the three ad unit IDs set. Google's site review was requested 2026-12-10 and is still "Getting ready"; the AdSense code is now on the site, which is what Google's own checklist asks for before a review. Auto ads are **off** in AdSense, so Google's code only runs on the homepage, guide index and guides. On those pages each slot asks AdSense first. If AdSense marks the unit `unfilled`, its script fails to load, or it reports nothing within 15 s, the same slot loads the Adsterra frame instead (`src/components/AdSlot.tsx`, `AdsenseUnit.tsx`). Tool pages, the tool sidebar and the top banner stay Adsterra-only, because Google's code runs in the page and could read what you type into a tool.
 
 AdSense review state seen by the owner on 2026-11-04 for `yornchanpenh.com`: **Getting ready**, ads.txt **Authorized**, added 2026-10-29. "Getting ready" is not the approved state (that shows as "Ready"), so the earlier 2026-11-03 note below that the site was "not approved" means not approved yet, not a confirmed rejection [owner report; the status meaning is not checked against a Google page here]. `devpenh.com` was added as its own AdSense site on 2026-11-04 at 2:25 PM GMT+7 (owner report): status **Getting ready**, ads.txt **Authorized**. Until it shows **Ready**, AdSense units on devpenh.com are expected to stay unfilled and fall back to Adsterra.
 
@@ -98,10 +98,10 @@ The code path is complete and **off by default**. Nothing here implies approval,
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_ADSENSE_ENABLED=true` | Loads Google's ad code and gives AdSense the page, guide and inline placements. |
-| `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` | Owner confirmation that a certified consent message is live. AdSense stays off without it. |
-| `NEXT_PUBLIC_ADSENSE_SLOT_HOME` | Ad unit ID for the homepage and guide-index unit (`page` placement). |
-| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE` | Ad unit ID for the unit after each guide article. |
-| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID` | Ad unit ID for the mid-article rectangle (`inline` placement). |
+| `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` | Owner confirmation that a certified consent message is live. AdSense stays off without it. The message is published, so the deploy script turns it on. |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HOME` | Ad unit ID for the homepage and guide-index unit (`page` placement). Created 2026-12-15: **7443465928** ("DevPenh Page"). |
+| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE` | Ad unit ID for the unit after each guide article. Created 2026-12-15: **5967053523** ("DevPenh Guide"). |
+| `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID` | Ad unit ID for the mid-article rectangle (`inline` placement). Created 2026-12-15: **2191139244** ("DevPenh Guide Mid"). |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Optional; defaults to `ca-pub-8314443080279132`. |
 
 A placement with a missing or malformed slot ID renders nothing. AdSense takes a content placement only when its slot ID is set; otherwise Adsterra serves that placement if it is on.
@@ -124,7 +124,9 @@ A placement with a missing or malformed slot ID renders nothing. AdSense takes a
 
 Google supports only a strict CSP with a per-response nonce for AdSense, and a domain allowlist "may break without notice". A static export cannot issue a per-response nonce. The site uses a Google-host allowlist only while AdSense is enabled and accepts that Google may change hosts. If ads stop filling, check the console for CSP violations first.
 
-**Consent must be configured before the flag is set.** Google's own CMP (Privacy & messaging in AdSense) is the cheapest option and runs from the account, not this repository. Without a certified CMP, EEA, UK and Swiss traffic is limited to non-personalised or limited ads, which is a policy matter. `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` is the owner's confirmation that the message is live.
+**Consent must be configured before the flag is set.** Google's own CMP (Privacy & messaging in AdSense) is the cheapest option and runs from the account, not this repository. Without a certified CMP, EEA, UK and Swiss traffic is limited to non-personalised or limited ads, which is a policy matter. `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true` is the owner's confirmation that the message is live. It is live: **CMP ID 300**, published 2026-12-15, English (en), site devpenh.com, site name DevPenh, privacy policy `https://devpenh.com/privacy/`, 1200x240 logo. Choices: Consent **On**, Manage options **On**, **Do not consent On for all 32 countries**, Close (do not consent) **Off**, Optimize consent message **On**, Standard message (blocking). It says "Complies with IAB TCF".
+
+**No separate consent script is loaded.** Google publishes the message through the AdSense tag: the tag's code builds `https://fundingchoicesmessages.google.com/i/<publisher-id>` and injects it, and it also defines `window.googlefc.showRevocationMessage`. A second copy of the CMP would be a second certified CMP on the page, which Google's troubleshooting page warns causes script conflicts and stops crawlers verifying the message. `src/components/ConsentSettingsLink.tsx` is the only consent code here: it calls `showRevocationMessage()` so a visitor can change their mind, as IAB TCF requires.
 
 **Going live after approval**
 
@@ -182,7 +184,7 @@ Google supports only a strict CSP with a per-response nonce for AdSense, and a d
 - [x] Clear navigation, sitemap submitted in Search Console, pages indexed, no crawl errors. Search Console showed 21 indexed pages on 2026-10-28.
 - [ ] Some organic traffic visible in Search Console. Google publishes no minimum. Baseline on 2026-10-28: 18 clicks in the chart range, which is thin.
 - [x] Ad slots designed per section 3 and reviewed on mobile. Code path and placements are implemented; real AdSense fill can only be reviewed after approval.
-- [x] CMP configured for EEA, UK and Switzerland. Configure Google's CMP in AdSense before setting `NEXT_PUBLIC_ADSENSE_CMP_ENABLED=true`. Done 2026-11-05: the existing Google CMP message in AdSense → Privacy & messaging → European regulations (published for `yornchanpenh.com` on 2026-10-29) now also covers `devpenh.com` (site name DevPenh, privacy policy `https://devpenh.com/privacy/`, existing DevPenh logo). Choices: Consent, Do not consent, Manage options; English; "Optimize consent message" left on. Status Published, Last modified 2026-11-05. Google says it can take up to an hour to show. It only appears where Google's ad tag runs, so nothing shows on devpenh.com until AdSense is enabled.
+- [x] CMP configured for EEA, UK and Switzerland. Done **2026-12-15** in the account that is actually live (`pub-2113285548164234`): message "DevPenh consent", **CMP ID 300**, status **Published**, English (en), site devpenh.com, site name DevPenh, privacy policy `https://devpenh.com/privacy/`, 1200x240 (5:1) logo. Choices: Consent On, Manage options On, Do not consent On for all 32 countries, Close (do not consent) Off, Optimize consent message On, Standard message (blocking). The message states "Complies with IAB TCF". The message it replaces was published 2026-11-05 but only in the account that was later closed, so it never reached this site. It appears where Google's ad tag runs, so it shows on the homepage, guide index and guides.
 - [x] `ads.txt` served from the site root. Correct publisher ID at `https://yornchanpenh.com/ads.txt` and `https://tool.yornchanpenh.com/ads.txt` on 2026-10-29; since 2026-11-04 the Worker serves it at `https://devpenh.com/ads.txt` directly.
 - [ ] Owner is 18+, payment profile name matches the bank account, postal address can receive the PIN letter.
 - [ ] Owner has read the Program policies and agreed never to click own ads or ask others to.
@@ -234,7 +236,7 @@ Account: https://beta.publishers.adsterra.com/websites (owner's publisher accoun
 - Ad quality: creatives seen on 2026-10-23 included a fake "DOWNLOAD" button and a "WATCH NOW!" clickbait banner. Whether Adsterra lets publishers block such categories **[unconfirmed]**; ask Adsterra support. AdSense reviews the whole site, including other networks' ads.
 - Adsterra payout methods, thresholds and Cambodia support **[unconfirmed]**. Check the dashboard's payment settings.
 - Adsterra's ad-quality and content policy for publishers **[unconfirmed]**.
-- No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap.
+- No certified CMP is integrated. EEA, UK and Swiss visitors get the privacy-policy disclosure only. This is a known compliance gap. **Closed 2026-12-15**: Google's own certified CMP (CMP ID 300) is published and live; the AdSense tag publishes it.
 
 ## First AdSense guide test
 
@@ -262,3 +264,12 @@ AdSense and redeploy if the placement disrupts the guide or consent fails.
 References: [Page RPM](https://support.google.com/adsense/answer/112030),
 [Active View](https://support.google.com/adsense/answer/3481946),
 [layout shift](https://web.dev/articles/cls).
+
+## Account actions, 2026-12-15
+
+- **Consent message published.** "DevPenh consent", CMP ID 300, site devpenh.com, English (en). Verified in AdSense → Privacy & messaging → European regulations → Messages: status Published, last modified Dec 15, 2026, and the message preview renders with the DevPenh logo and the three buttons (Do not consent / Consent / Manage options).
+- **Three ad units created.** "DevPenh Page" 7443465928 (responsive), "DevPenh Guide" 5967053523 (responsive), "DevPenh Guide Mid" 2191139244 (responsive). The AdSense code Google gives for this account is the `adsbygoogle.js` tag, which is what `src/components/AdsenseUnit.tsx` already injects.
+- **Auto ads turned off** (site settings → Auto ads → Apply now → Save). It was ON. Auto ads would inject Google's code on tool pages too, which this site deliberately avoids, and Google's code runs in the page where it could read what you type. Auto optimize stays on: that is Google's own test optimisation, not ad placement.
+- **Review status.** "Getting ready", review requested 2026-12-10 18:56. Google's checklist asks you to "Confirm you've placed the AdSense code on your site" before requesting a review, and the site had none until this deploy. If nothing happens in 1-2 weeks, submit a fresh review request rather than waiting for the old one to be re-checked.
+- **Policy center:** "Nice work, you've completed all the steps" — profile complete, ads settings confirmed, site connected, no issues.
+- **Payments:** the payments account exists (AdSense (Cambodia)). Identity verification is only needed once earnings reach the verification threshold, so it is not a blocker. Google warns that missing payments information can delay a review.

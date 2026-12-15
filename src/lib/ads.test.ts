@@ -168,11 +168,40 @@ describe("adsenseSlotFor", () => {
   it("stays off until the consent platform is confirmed", async () => {
     vi.resetModules();
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
-    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "");
+    // The consent message is published, so the flag is on unless it is
+    // explicitly turned off. Set it to "0" to withhold the message.
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "0");
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
     const ads = await import("./ads");
     expect(ads.ADSENSE_ENABLED).toBe(false);
     expect(ads.adsenseSlotFor("page")).toBeNull();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("treats the published consent message as confirmed by default", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "1234567890");
+    const ads = await import("./ads");
+    expect(ads.ADSENSE_CMP_ENABLED).toBe(true);
+    expect(ads.ADSENSE_ENABLED).toBe(true);
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("reads the ad unit IDs from the environment", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CMP_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_HOME", "7443465928");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_GUIDE", "5967053523");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_SLOT_GUIDE_MID", "2191139244");
+    const ads = await import("./ads");
+    expect(ads.adsenseSlotFor("page")).toBe("7443465928");
+    expect(ads.adsenseSlotFor("guide")).toBe("5967053523");
+    expect(ads.adsenseSlotFor("inline")).toBe("2191139244");
     vi.unstubAllEnvs();
     vi.resetModules();
   });

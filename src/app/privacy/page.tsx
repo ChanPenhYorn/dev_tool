@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConsentSettingsLink } from "@/components/ConsentSettingsLink";
 import { ProsePage } from "@/components/ProsePage";
 import { ADS_ENABLED, ADSENSE_ENABLED } from "@/lib/ads";
 import { pageMetadata } from "@/lib/metadata";
@@ -221,6 +222,12 @@ export default function Page() {
                   Google Privacy Policy
                 </a>{" "}
                 describe that processing in more detail.
+              </p>
+              <p>
+                You can change your choice at any time with the{" "}
+                <ConsentSettingsLink /> link at the bottom of this page. It
+                reopens the consent message so you can withdraw or change what
+                you agreed to.
               </p>
             </>
           )}

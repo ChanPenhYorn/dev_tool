@@ -36,10 +36,13 @@ export const ADSENSE_CLIENT = (
  *
  * NEXT_PUBLIC_ADSENSE_CMP_ENABLED is the owner's confirmation that the consent
  * message is live. Requiring it stops a build from serving Google ads to the
- * EEA, UK or Switzerland without the certified CMP Google requires.
+ * EEA, UK or Switzerland without the certified CMP Google requires. The
+ * message is published (CMP ID 300, "DevPenh consent", English, devpenh.com),
+ * so the deploy script turns it on; set NEXT_PUBLIC_ADSENSE_CMP_ENABLED=0 to
+ * turn the consent message off without a code change.
  */
 export const ADSENSE_CMP_ENABLED =
-  process.env.NEXT_PUBLIC_ADSENSE_CMP_ENABLED === "true";
+  process.env.NEXT_PUBLIC_ADSENSE_CMP_ENABLED !== "0";
 
 export const ADSENSE_ENABLED =
   process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
@@ -53,7 +56,12 @@ export const ADSENSE_GUIDE_PILOT =
 export const ADSENSE_PLACEMENTS = ["page", "guide", "inline"] as const;
 export type AdsensePlacement = (typeof ADSENSE_PLACEMENTS)[number];
 
-/** Ad unit IDs from AdSense → Ads → By ad unit. Empty until they exist. */
+/**
+ * Ad unit IDs from AdSense → Ads → By ad unit. The deploy script passes them:
+ * "DevPenh Page" (page), "DevPenh Guide" (guide) and "DevPenh Guide Mid"
+ * (inline), created 2026-12-15. An empty value means the placement shows no
+ * unit, so a slot can be switched off without a code change.
+ */
 const ADSENSE_SLOTS: Record<AdsensePlacement, string> = {
   page: (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME ?? "").trim(),
   guide: (process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? "").trim(),

@@ -79,6 +79,9 @@ const AD_FRAME_SOURCES = [
         "https://*.googlesyndication.com",
         "https://*.doubleclick.net",
         "https://*.google.com",
+        // Google publishes the certified consent message (CMP ID 300) through
+        // the AdSense tag, from this host.
+        "https://fundingchoicesmessages.google.com",
       ]
     : []),
 ];
@@ -102,6 +105,9 @@ const CSP = [
           "https://*.doubleclick.net",
           "https://*.google.com",
           "https://*.googleadservices.com",
+          // The AdSense tag loads Google's certified consent message from
+          // this host.
+          "https://fundingchoicesmessages.google.com",
         ]
       : []),
   ].join(" "),
@@ -117,6 +123,8 @@ const CSP = [
           "https://*.doubleclick.net",
           "https://*.google.com",
           "https://*.gstatic.com",
+          // The consent message draws in a Google frame.
+          "https://fundingchoicesmessages.google.com",
         ]
       : []),
   ].join(" "),
@@ -138,6 +146,9 @@ const CSP = [
           "https://*.doubleclick.net",
           "https://*.google.com",
           "https://*.googleadservices.com",
+          // The consent message asks the browser for the visitor's region and
+          // reads the consent it stored.
+          "https://fundingchoicesmessages.google.com",
         ]
       : []),
   ].join(" "),

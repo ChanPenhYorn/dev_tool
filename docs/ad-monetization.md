@@ -273,3 +273,18 @@ References: [Page RPM](https://support.google.com/adsense/answer/112030),
 - **Review status.** "Getting ready", review requested 2026-12-10 18:56. Google's checklist asks you to "Confirm you've placed the AdSense code on your site" before requesting a review, and the site had none until this deploy. If nothing happens in 1-2 weeks, submit a fresh review request rather than waiting for the old one to be re-checked.
 - **Policy center:** "Nice work, you've completed all the steps" — profile complete, ads settings confirmed, site connected, no issues.
 - **Payments:** the payments account exists (AdSense (Cambodia)). Identity verification is only needed once earnings reach the verification threshold, so it is not a blocker. Google warns that missing payments information can delay a review.
+- **CSP hosts found by running the live page.** Google's ad code loads from `adtrafficquality.google` as well as the hosts already allowed: a script (`ep2.adtrafficquality.google/sodar/sodar2.js`), a connect (`ep1.adtrafficquality.google/getconfig/sodar`), a frame (`ep2.adtrafficquality.google/sodar/sodar2/257/runner.html`) and a pixel (`ep1.adtrafficquality.google/pagead/sodar`). The browser console refused each one, so `https://*.adtrafficquality.google` is now in script-src, connect-src, img-src and frame-src. `https://fundingchoicesmessages.google.com` is in all four too, because the AdSense tag pulls the certified consent message from it. After that the live page loads with **no console errors**.
+
+**Verified on the live site, 2026-12-15**
+
+| Page | Ad code | Slot |
+|---|---|---|
+| `/` | yes | 7443465928 |
+| `/guides/` | yes | 7443465928 |
+| `/guides/common-json-errors/` | yes | 5967053523 and 2191139244 |
+| `/tools/json-formatter/` | **none** | — |
+| `/privacy/` | **none** | — |
+
+The site is not approved yet, so Google marks the unit `unfilled` and the house card ("From DevPenh") takes its place. That is the intended fallback and it renders cleanly.
+
+**The consent message did not appear while testing from Cambodia.** Google's AdSense tag only asks for the consent message when the visitor is in the EEA, the UK or Switzerland; the loader is not fetched otherwise. `?fc=alwaysshow&fctype=gdpr` reached Google's servers (it appears in the ad request URL) but the message still did not render, so the region check is on Google's side of the loader, not in the page. To see the message, open devpenh.com from a European network or set the location in the browser's developer tools.

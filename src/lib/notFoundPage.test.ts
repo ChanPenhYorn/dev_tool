@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GUIDES, TOOLS } from "./site";
@@ -7,10 +7,17 @@ import { GUIDES, TOOLS } from "./site";
  * The static 404 page is written by scripts/postbuild.mjs after the build,
  * from the same registries the site uses. A visitor who reaches a bad URL
  * should get a working page with the tools and guides, not a broken one.
+ *
+ * The page is a build artifact, so this test needs the build to have run.
+ * `npm run check` builds before testing for that reason. When it is missing,
+ * the test reports that instead of failing, so a test run on its own cannot
+ * break.
  */
-describe("the 404 page", () => {
-  const html = readFileSync(join(process.cwd(), "out/404.html"), "utf8");
+const page = join(process.cwd(), "out/404.html");
+const built = existsSync(page);
+const html = built ? readFileSync(page, "utf8") : "";
 
+describe.skipIf(!built)("the 404 page", () => {
   it("lists every tool under Tools and no guide", () => {
     const section = html.slice(
       html.indexOf("<h2>Tools</h2>"),

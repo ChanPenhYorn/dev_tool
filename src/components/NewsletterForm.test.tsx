@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { NEWSLETTER_FORM_ACTION, NEWSLETTER_URL } from "@/lib/newsletter";
+import {
+  NEWSLETTER_FORM_ACTION,
+  NEWSLETTER_RSS_URL,
+  NEWSLETTER_URL,
+} from "@/lib/newsletter";
 import { NewsletterBlock } from "./NewsletterBlock";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -61,5 +65,9 @@ describe("NewsletterBlock", () => {
 
   it("points at the public subscribe page for the footer", () => {
     expect(NEWSLETTER_URL).toBe("https://buttondown.com/devpenh");
+  });
+
+  it("offers an RSS feed for readers who would rather not use email", () => {
+    expect(NEWSLETTER_RSS_URL).toBe("https://buttondown.com/devpenh/rss");
   });
 });

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { GUIDES, PAYPAL_ENABLED, SITE_NAME, TOOLS } from "@/lib/site";
-import { NEWSLETTER_ENABLED, NEWSLETTER_URL } from "@/lib/newsletter";
+import {
+  NEWSLETTER_ENABLED,
+  NEWSLETTER_RSS_URL,
+  NEWSLETTER_URL,
+} from "@/lib/newsletter";
 import { InstallButton } from "./InstallButton";
 
 export function SiteFooter() {
@@ -31,7 +35,10 @@ export function SiteFooter() {
               ? [{ href: "/support/", label: "Support" }]
               : []),
             ...(NEWSLETTER_ENABLED
-              ? [{ href: NEWSLETTER_URL, label: "Newsletter" }]
+              ? [
+                  { href: NEWSLETTER_URL, label: "Newsletter" },
+                  { href: NEWSLETTER_RSS_URL, label: "Newsletter RSS" },
+                ]
               : []),
             { href: "/contact/", label: "Contact" },
             { href: "/privacy/", label: "Privacy" },

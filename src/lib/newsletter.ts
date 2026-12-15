@@ -22,6 +22,9 @@ export const NEWSLETTER_FORM_ACTION = `https://buttondown.com/api/emails/embed-s
 /** The public subscribe page, for people who prefer it to the inline form. */
 export const NEWSLETTER_URL = `https://buttondown.com/${NEWSLETTER_USERNAME}`;
 
+/** The RSS feed, for readers who would rather not use email at all. */
+export const NEWSLETTER_RSS_URL = `${NEWSLETTER_URL}/rss`;
+
 /**
  * Whether to show the form. Set NEXT_PUBLIC_NEWSLETTER=0 to remove it
  * without a code change, for example if the list ever has to be paused.

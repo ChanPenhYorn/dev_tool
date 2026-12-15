@@ -480,7 +480,16 @@ break either.
 6. ~~**Open the `burningtree/awesome-json` PR**~~ — **done 2026-12-15**:
    issue #436, PR #437.
 7. ~~**Open the `sourcemeta/awesome-jsonschema` PR**~~ — **done 2026-12-15**:
-   PR #84.
+   PR #84. **Still open, no maintainer response as of 2026-12-15.** A
+   `cla-assistant` bot has posted twice asking for the Sourcemeta CLA to be
+   signed. It is a comment-only bot: the only required check on the branch is
+   **DCO, which passes**. The commit already carries
+   `Signed-off-by: Yorn Chanpenh <138199200+ChanPenhYorn@users.noreply.github.com>`.
+   Signing the CLA on cla-assistant.io is a legal agreement to Sourcemeta's
+   Contribution License (a non-exclusive, irrevocable, royalty-free copyright
+   licence over the contribution, which they can sublicense commercially). It
+   applies to every contribution to any Sourcemeta project, past and future,
+   unless past contributions are excluded. The owner has to accept it.
 8. ~~**Submit to DevHunt**~~ — **done 2026-12-15**, free permanent listing,
    `https://devhunt.org/tool/devpenh`. Section 5.B.1.
 9. **Decide on the BetaList plan** ($39 / $99 / $299) or let the draft lapse.

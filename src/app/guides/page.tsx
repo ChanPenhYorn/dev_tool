@@ -1,5 +1,6 @@
 import { AdSlot } from "@/components/AdSlot";
 import { GuideDirectory } from "@/components/GuideDirectory";
+import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { pageMetadata } from "@/lib/metadata";
 import { GUIDE_SEARCH_ENTRIES } from "@/lib/site";
 
@@ -25,6 +26,7 @@ export default function Page() {
         <GuideDirectory guides={GUIDE_SEARCH_ENTRIES} />
       </div>
       <AdSlot placement="page" />
+      <NewsletterBlock source="guides-index" className="mt-8" />
     </div>
   );
 }

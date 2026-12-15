@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <ProsePage title="Privacy Policy" updated="2026-10-29">
+    <ProsePage title="Privacy Policy" updated="2026-12-15">
       <h2>Summary</h2>
       <ul>
         <li>
@@ -44,6 +44,11 @@ export default function Page() {
         <li>
           Our host, Cloudflare, measures page views and load times with
           Cloudflare Web Analytics. It never receives tool input.
+        </li>
+        <li>
+          If you subscribe to the newsletter, your address goes to Buttondown,
+          which hosts the list and sends the emails. Nothing else you type
+          leaves your browser.
         </li>
       </ul>
 
@@ -266,6 +271,30 @@ export default function Page() {
           live.
         </p>
       )}
+
+      <h2>Newsletter</h2>
+      <p>
+        The site offers a newsletter by email. If you subscribe, your email
+        address is sent to <a href="https://buttondown.com">Buttondown</a>, the
+        service that hosts the list, and it is used only to send that
+        newsletter. Buttondown stores your address and the confirmation status;
+        the site itself never receives it, and no list of addresses is kept
+        here.
+      </p>
+      <p>
+        Subscribing is optional and does not change what the tools do. Every
+        email contains a one-click unsubscribe link, and you can also{" "}
+        <a href="https://buttondown.com/portal">manage your subscription</a>{" "}
+        without leaving the newsletter service. The emails contain no tracking
+        pixels.
+      </p>
+      <p>
+        The signup form is a plain HTML form that posts directly to Buttondown,
+        so the address is not sent to this site or its host on the way. That is
+        the one place on this site where something you type is transmitted to a
+        third party, and it happens only when you choose to subscribe. Nothing
+        you type into a tool is ever transmitted anywhere.
+      </p>
 
       <h2>Children</h2>
       <p>

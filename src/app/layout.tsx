@@ -12,6 +12,7 @@ import {
 } from "@/lib/ads";
 import { GA4_ENABLED } from "@/lib/analytics";
 import { OG_IMAGE } from "@/lib/metadata";
+import { NEWSLETTER_ENABLED } from "@/lib/newsletter";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -145,7 +146,12 @@ const CSP = [
     : []),
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  // The newsletter form posts straight to Buttondown's embed-subscribe
+  // endpoint. It must be a plain form submission, not a fetch, so the
+  // browser follows the response to finish the CAPTCHA check.
+  NEWSLETTER_ENABLED
+    ? `form-action 'self' https://buttondown.com`
+    : "form-action 'self'",
 ].join("; ");
 
 // Applies the saved or system theme before first paint to avoid a flash.

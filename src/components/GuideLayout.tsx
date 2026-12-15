@@ -11,6 +11,7 @@ import {
 import { AdSlot } from "./AdSlot";
 import { GuideReadTracker } from "./GuideReadTracker";
 import { JsonLd } from "./JsonLd";
+import { NewsletterBlock } from "./NewsletterBlock";
 
 export function GuideLayout({
   slug,
@@ -153,6 +154,7 @@ export function GuideLayout({
           })}
         </ul>
       </aside>
+      <NewsletterBlock source={`guide-${slug}`} className="mt-8" />
     </div>
   );
 }

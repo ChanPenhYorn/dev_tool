@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GUIDES, PAYPAL_ENABLED, SITE_NAME, TOOLS } from "@/lib/site";
+import { NEWSLETTER_ENABLED, NEWSLETTER_URL } from "@/lib/newsletter";
 import { InstallButton } from "./InstallButton";
 
 export function SiteFooter() {
@@ -28,6 +29,9 @@ export function SiteFooter() {
             { href: "/about/", label: "About" },
             ...(PAYPAL_ENABLED
               ? [{ href: "/support/", label: "Support" }]
+              : []),
+            ...(NEWSLETTER_ENABLED
+              ? [{ href: NEWSLETTER_URL, label: "Newsletter" }]
               : []),
             { href: "/contact/", label: "Contact" },
             { href: "/privacy/", label: "Privacy" },

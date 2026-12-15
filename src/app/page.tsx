@@ -3,6 +3,7 @@ import { Lock, Zap, Code2 } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { HomeToolDiscovery } from "@/components/HomeToolDiscovery";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { pageMetadata } from "@/lib/metadata";
 import {
   AUTHOR_NAME,
@@ -388,6 +389,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <NewsletterBlock source="homepage" className="mt-16" />
 
       <section className="mt-16 rounded-lg border border-border bg-bg-subtle p-5 text-sm">
         <p className="font-medium">A note on privacy</p>

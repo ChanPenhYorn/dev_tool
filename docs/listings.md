@@ -352,9 +352,8 @@ break either.
    The post was never missing; the earlier slug was wrong.
 6. ~~**Open the `burningtree/awesome-json` PR**~~ — **done 2026-12-15**:
    issue #436, PR #437.
-7. **Open the `sourcemeta/awesome-jsonschema` PR** with the `data.yaml`
-   entry and the regenerated README. The entry is in
-   `docs/listing-drafts.md` §2.
+7. ~~**Open the `sourcemeta/awesome-jsonschema` PR**~~ — **done 2026-12-15**:
+   PR #84.
 8. **Submit to DevHunt, BetaList, AlternativeTo and Uneed.** Same logo and
    the two screenshots in `docs/images/`.
 9. **Post the Reddit and Hacker News drafts.** One per day, with the link.

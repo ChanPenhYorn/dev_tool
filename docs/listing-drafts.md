@@ -52,7 +52,10 @@ The tools are open source (MIT): https://github.com/ChanPenhYorn/dev_tool
 Note: the description avoids the word "JSON" as the contribution rules
 require. The PR body may use it.
 
-## 2. `sourcemeta/awesome-jsonschema`
+## 2. `sourcemeta/awesome-jsonschema` — **opened 2026-12-15**
+
+**Pull request:** https://github.com/sourcemeta/awesome-jsonschema/pull/84
+(open, mergeable, 2 files, +9 −1)
 
 **Target:** https://github.com/sourcemeta/awesome-jsonschema — 172 stars,
 CC0-1.0, last pushed 2026-12-08
@@ -64,7 +67,7 @@ A pull request must include **both** `data.yaml` and the regenerated
 describe a community resource as officially produced or endorsed by the JSON
 Schema organization.
 
-**`data.yaml` entry to add:**
+**`data.yaml` entry added:**
 
 ```yaml
 - title: DevPenh
@@ -72,34 +75,47 @@ Schema organization.
   type: Development Tools
   level: beginner
   summary: >-
-    Generates a JSON Schema from sample documents and validates data against it in the browser
+    Infers a JSON Schema from sample documents, as draft 2020-12 or draft-07, and validates
+    documents against it in the browser
 ```
 
-**PR title:**
+### Two things the earlier draft had wrong
+
+**The entry is not placed by hand.** `index.js` generates `README.md` from
+`data.yaml` with Handlebars, and the `Development Tools` section is sorted by
+title. The generator put the entry between `Context.dev Extract API` and
+`JSON Schema CLI`, and appended `?utm_source=awesome-jsonschema` to the URL.
+The `data.yaml` entry itself goes at the **end of the file** — that is where
+the last three merged PRs put theirs.
+
+**The commit needs a DCO sign-off.** The repository runs a DCO check, and a
+commit without `Signed-off-by:` is rejected. Use `git commit -s`. The first
+push of this PR failed the check for exactly that reason and was amended with
+`git commit --amend --signoff` and force-pushed.
+
+### The CI that has to pass
+
+`.github/workflows/pr.yml` runs, on Node 20:
 
 ```
-Add DevPenh to Development Tools
+npm ci
+npm run lint        # shellcheck .github/*.sh
+npm test            # eslint *.js
+npm start           # regenerates README.md
+./.github/no-staged-uncommitted-files.sh
 ```
 
-**PR body:**
+The last step fails if `npm start` changes any file, which is why `data.yaml`
+and the regenerated `README.md` must be committed together.
 
-```
-Adds DevPenh to the Development Tools category.
+`npm run lint` needs `shellcheck`, which was not installed on this machine.
+It was installed with Homebrew (0.12.0) to run the check locally.
 
-DevPenh infers a JSON Schema from sample documents — draft 2020-12 or draft-07
-— and validates data against it in the browser. Everything runs client-side, so
-the sample documents are never uploaded.
-
-- https://devpenh.com/tools/json-to-json-schema/
-- https://devpenh.com/guides/validate-json-schema-ajv/
-
-The tool is open source (MIT): https://github.com/ChanPenhYorn/dev_tool
-```
-
-**Before opening the PR:** fork the repository, add the entry to `data.yaml`,
-run `npm install && npm start && npm test && npm run lint`, and commit
-`data.yaml` **and** the regenerated `README.md` in the same commit. A pull
-request with only `data.yaml` will fail the maintainer's build.
+All four steps were run from a clean clone of the pushed branch and passed.
+The `Test` workflow on the PR shows `action_required` rather than `success`,
+because the repository requires a maintainer to approve a workflow run from a
+fork. That approval is the maintainer's to give, not something the PR can do
+for itself.
 
 ## 3. `Solido/awesome-flutter`
 

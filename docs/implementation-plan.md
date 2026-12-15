@@ -59,6 +59,8 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 
 5g. **Every backlink now points at the right page (2026-12-15).** The five wrong canonicals are fixed: two dev.to posts, two Hashnode posts and one Medium post all pointed at dev.to or at themselves, so the devpenh.com page was never the declared source. All ten canonicals across the three platforms now name the devpenh.com page they duplicate, verified in the live public HTML. The dev.to profile gained the missing `https://devpenh.com` website field and a connected GitHub account. The `burningtree/awesome-json` pull request is open ([PR #437](https://github.com/burningtree/awesome-json/pull/437), with [issue #436](https://github.com/burningtree/awesome-json/issues/436)). The article bodies were verified byte-identical after the canonical change. Details in [listings.md](listings.md) §4 and [listing-drafts.md](listing-drafts.md).
 
+5h. **Two awesome-list pull requests are open (2026-12-15).** `sourcemeta/awesome-jsonschema` [PR #84](https://github.com/sourcemeta/awesome-jsonschema/pull/84) adds DevPenh to Development Tools. That list generates its README from `data.yaml`, so both files are in the commit, the DCO sign-off is present, and all four of the repository's own CI steps — `npm run lint`, `npm test`, `npm start`, and the check that a regenerated README leaves no diff — were run from a clean clone of the pushed branch and passed. Its workflow shows `action_required` until a maintainer approves a fork run. Details in [listing-drafts.md](listing-drafts.md) §2.
+
 ## Risks
 
 - Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.

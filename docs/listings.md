@@ -244,12 +244,69 @@ Two things worth a decision before the repo goes public, both in `docs/`:
   low, so the exposure is small, but it is the one document in the repository
   that describes the security perimeter rather than the product.
 
-## 8. Owner action list, in order
+## 8. The GitHub repository (done 2026-12-15)
 
-1. **Create the public GitHub repo** and push this project. Topics: `json`,
-   `flutter`, `dart`, `developer-tools`, `json-schema`, `jwt`, `regex`.
-2. **Add the repo URL to the GitHub profile README**, which already links to
-   the site.
+**Live:** https://github.com/ChanPenhYorn/dev_tool — public, MIT, default
+branch `main`, 14 branches pushed.
+
+| Item | State |
+| --- | --- |
+| Repository | Public, created 2026-12-15 under `ChanPenhYorn`. |
+| Description | "Free developer tools that keep your data in your browser — JSON formatter, diff, JWT decoder, regex tester and Flutter code generators. The source for devpenh.com." |
+| Homepage field | `https://devpenh.com/` |
+| Topics | `json`, `flutter`, `dart`, `developer-tools`, `json-schema`, `jwt`, `regex`, `nextjs`, `static-site`, `tools` |
+| Issues | On. Discussions on. Wiki off. |
+| Branches | `main` plus the 13 feature branches, so nothing is lost. |
+| CI | `.github/workflows/ci.yml` runs `npm run check` on Node 22. |
+| Profile README | Links the repository, which already linked the site. |
+
+### The published history is not the same as the local history
+
+The local repository keeps the owner's real email in commit metadata and in
+two documentation files. Publishing it unchanged would have exposed a
+personal Gmail address in every commit, so the published history was
+rewritten:
+
+| What | Before | After |
+| --- | --- | --- |
+| Commit author email | `REDACTED_PERSONAL_EMAIL` | `138199200+ChanPenhYorn@users.noreply.github.com` |
+| Commit author name | `Gitlab`, `Yorn Chanpenh` | `ChanPenhYorn` |
+| The Gmail in `docs/ad-monetization.md` | present | removed |
+| The account names in `docs/ads-growth-tasks.md` | present | `REDACTED_PERSONAL_ACCOUNT` |
+| The Medium profile URL | present | **kept** — it is a public link, not a secret |
+
+The rewrite used `git filter-repo` on a mirror clone, so **the local
+repository is untouched** and still has its real history. Only the GitHub
+copy is rewritten. GitHub attributes both to the same account, because the
+noreply address is tied to `ChanPenhYorn`.
+
+Verified on the published repository, unauthenticated, after the push:
+
+- 0 occurrences of the personal Gmail in any commit, on any branch.
+- The only email in any patch is `news@mail.example.org`, an example in the
+  test data.
+- No `.env`, key or credential file is tracked; `.gitignore` excludes
+  `.env*`.
+- No `ghp_`, `glpat-`, `sk-`, `AIza` or private-key pattern in any commit.
+- A fresh anonymous `git clone` + `npm ci` + `npm run check` passes: 41 test
+  files, 521 tests.
+
+### One bug found and fixed while doing this
+
+`npm run check` ran the tests **before** the build, but the 404 page test
+reads `out/404.html`, which only the build writes. On a fresh clone the
+check failed with `ENOENT: no such file or directory, open 'out/404.html'`.
+It passed locally only because `out/` was left over from an earlier build.
+
+This was pre-existing, not caused by the rewrite. It would have failed CI on
+the public repository. Fixed by building before testing, and by making the
+404 suite skip when the artifact is absent so a standalone `npm test` cannot
+break either.
+
+## 9. Owner action list, in order
+
+1. ~~**Create the public GitHub repo**~~ — **done 2026-12-15**, section 8.
+2. ~~**Add the repo URL to the GitHub profile README**~~ — **done 2026-12-15**.
 3. **Set the two dev.to canonicals** (section 4) and add
    `https://devpenh.com` to the dev.to profile website field.
 4. **Fix the Hashnode 404 post** and set its canonical.
@@ -264,7 +321,7 @@ Two things worth a decision before the repo goes public, both in `docs/`:
 9. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
    external link count in `traffic-analysis.md`.
 
-## 9. Recording the result
+## 10. Recording the result
 
 When a listing goes live, add a row to the weekly log in
 `traffic-analysis.md`: date, target, the exact URL, whether the link is

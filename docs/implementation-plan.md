@@ -53,6 +53,8 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 
 5d. **Answer-first guides (2026-12-15).** The four guides that get impressions but sit at position 25–50 — `common-json-errors` (245 impressions, pos 24.6), `validate-json-schema-ajv` (110, 29.9), `url-encoding-explained` (70, 49.2) and `jwt-expiration-exp-iat-nbf` (71, 56.1) — now open with the answer instead of the background, like the guide that already ranks at position 8.1. Two titles were shortened to under 60 characters, and the four publish FAQPage structured data through a new shared `GuideFaq` component. Every new claim was run on Node.js 22.23.4, Ajv 8.20.0, jsonwebtoken 9.0.3 and Python 3.14.3 before publishing. Details and the 28-day review are in [guide-rewrites-2026-12-15.md](guide-rewrites-2026-12-15.md).
 
+5e. **Backlinks and listings (2026-12-15).** The README now links the live site, lists all 12 tools with their page URLs, names the 26 guides and carries two screenshots, and the repository has an MIT `LICENSE`, so it can be listed and forked. Every existing backlink was fetched and counted: two dev.to posts and one Hashnode post had a canonical pointing at the wrong URL, one Hashnode post 404s, and the dev.to profile has no website field. The measured targets, their submission rules, the exact lines to paste and the owner action list are in [listings.md](listings.md) and [listing-drafts.md](listing-drafts.md). Creating the public GitHub repository needs the owner's account.
+
 ## Risks
 
 - Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.

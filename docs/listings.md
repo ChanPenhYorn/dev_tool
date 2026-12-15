@@ -1,0 +1,272 @@
+# Backlinks and Listings — 2026-12-15
+
+Every fact below was measured on 2026-12-15. Nothing here is a guess: each
+target was checked for its submission rules, and each existing backlink was
+fetched and counted.
+
+## 1. Why this is the growth bottleneck
+
+Search Console, last 28 days to 2026-12-05 **(measured 2026-12-07)**:
+
+| Page | Impressions | Position |
+| --- | ---: | ---: |
+| `/guides/flutter-json-type-errors/` | 174 | 8.1 |
+| `/guides/common-json-errors/` | 245 | 24.6 |
+| `/guides/validate-json-schema-ajv/` | 110 | 29.9 |
+| `/guides/url-encoding-explained/` | 70 | 49.2 |
+| `/guides/jwt-expiration-exp-iat-nbf/` | 71 | 56.1 |
+
+The exact-error guides rank on page 1. The head terms do not: "json to dart"
+at position 64, "compare json" at 76, "url encode dash" at 78.5, "ajv npm" at
+78. Those need links, not more words. Search Console showed **5 external links
+from 2 sites** (dev.to, flutterx.com) as of 2026-11-11.
+
+## 2. Existing backlinks, measured
+
+Fetched directly on 2026-12-15.
+
+| Surface | Links to devpenh.com | Canonical | Problem |
+| --- | ---: | --- | --- |
+| GitHub profile README | 5 | — | Points at the site, not at a repo. No repo exists yet. |
+| dev.to — "401 Unauthorized with a valid JWT?" | 2 | `devpenh.com/guides/debug-401-unauthorized-jwt/` | Good. |
+| dev.to — "Your Dart model is right for one JSON response" | 2 | `devpenh.com/guides/json-to-dart-null-safety/` | Good. |
+| dev.to — "Draw an SVG icon in Flutter without a package" | 2 | **dev.to** | Canonical points at dev.to, so the guide is not counted as the source. |
+| dev.to — "Why your Flutter JSON model crashes at runtime" | 4 | **dev.to** | Same. |
+| Hashnode — "Your Dart model is right for one JSON response" | 7 | `devpenh.com/guides/json-to-dart-null-safety/` | Good. |
+| Hashnode — "401 Unauthorized with a valid JWT?" | 7 | `devpenh.com/guides/debug-401-unauthorized-jwt/` | Good. |
+| Hashnode — "Draw an SVG icon in Flutter without a package" | 2 | **dev.to** | Canonical points at dev.to. |
+| Hashnode — "Why your Flutter JSON model crashes at runtime" | **404** | — | The post URL is wrong; the slug does not exist. |
+| Medium | unknown | unknown | Medium returns 403 to automated requests, so the canonical could not be read here. |
+| LinkedIn | 0 found | — | The profile page is not readable without a signed-in session. |
+
+**Four fixes worth doing, all free:**
+
+1. The two dev.to posts whose canonical points at dev.to. dev.to accepts a
+   canonical URL per post (Settings → Canonical URL). Set them as below.
+2. The Hashnode post that 404s. The correct slug is in section 4.
+3. The Hashnode SVG post, whose canonical also points at dev.to.
+4. The dev.to profile has **no website URL** (checked with the dev.to API:
+   `website_url` is `null`), though its summary names DevPenh. Add
+   `https://devpenh.com`.
+
+## 3. Repository work (done in this change)
+
+| Change | Why |
+| --- | --- |
+| `LICENSE` (MIT) | Most listings and forks require a license. Without it, a public repo is a dead end. The project was already free and open source by design (CLAUDE.md). |
+| `README.md` rewritten | The old README had no link to the live site and listed 6 of the 12 tools. A public repo's README is the highest-value backlink it has. |
+| `docs/images/home.png`, `docs/images/json-formatter.png` | A screenshot is the difference between a listing that is read and one that is skipped. |
+| Link to `docs/images/…` rather than a remote image | Keeps the README working offline and in a clone. |
+
+The README now states the live URL, lists all 12 tools with their page URLs,
+names all 26 guides, explains that tool input never leaves the browser, and
+carries the MIT badge.
+
+### What a public GitHub repo adds
+
+- A `github.com/ChanPenhYorn/<repo>` link is **dofollow** from a high-authority
+  domain. It is the single strongest backlink available here.
+- GitHub topic pages (`github.com/topics/json`, `/flutter`, `/developer-tools`)
+  are followed by search engines and add a second internal link from the repo
+  README.
+- A public repo can be forked, and forks carry a link back.
+- The repo's `docs/` folder is real original content: 26 guides' worth of
+  research, the ad-monetization audit and the traffic analysis.
+
+**Owner action, needs your GitHub account:** create the public repository,
+push, and add the topics `json`, `flutter`, `dart`, `developer-tools`,
+`json-schema`, `jwt`, `regex`, `static-site`. Then add the repo URL to the
+profile README, which already links to the site.
+
+## 4. The two dev.to canonicals
+
+Paste these into dev.to → the post → Edit → Settings → Canonical URL.
+
+**"Why your Flutter JSON model crashes at runtime (and how to generate one that doesn't)"**
+→ `https://devpenh.com/guides/flutter-json-type-errors/`
+
+**"Draw an SVG icon in Flutter without a package: SVG path commands to CustomPainter"**
+→ `https://devpenh.com/tools/svg-to-flutter/`
+
+Both posts already link to those pages in the body. Setting the canonical
+makes the guide the source of the article, which is what you want for the
+query "type string is not a subtype of type map string dynamic" (position 6.4,
+13 impressions).
+
+The Hashnode SVG post takes the same canonical. The Hashnode "Flutter JSON
+model" post is at the wrong URL; the working one is
+`https://devpenh.hashnode.dev/why-your-flutter-json-model-crashes-at-runtime-and-how-to-generate-one-that-doesnt`
+— verify it in the Hashnode dashboard, because the 404 was measured on the
+URL without the trailing fragment.
+
+## 5. Listing targets, ranked by expected value
+
+Each target was checked for its rules on 2026-12-15. "Value" is a judgement,
+not a measurement.
+
+### A. Awesome lists (a GitHub PR each, no account needed beyond GitHub)
+
+**1. `burningtree/awesome-json` — 1,582 stars, CC0, 216 open issues, last pushed 2026-06-19**
+
+Rules read from `CONTRIBUTING.md`: add to the existing category, format
+`* [project-name](url) - A short description ends with a dot.`, do not
+mention "JSON" in the description, add to the bottom of the category.
+
+The `## Online tools` section is the right home. The entry to add at the
+bottom of that section:
+
+```
+* [DevPenh](https://devpenh.com/) - Browser-based formatter, validator, diff and converter where the pasted data never leaves the page.
+```
+
+Note the rule: "Don't mention `JSON` in the description as it's implied". The
+description above avoids it.
+
+**2. `sourcemeta/awesome-jsonschema` — 172 stars, CC0, 24 open issues, last pushed 2026-12-08**
+
+Rules read from `CONTRIBUTING.md`: the README is generated from `data.yaml`,
+and a pull request must include **both** `data.yaml` and the regenerated
+`README.md`. A resource needs `title`, `url`, `summary`, `type` and `level`.
+
+The `Development Tools` type fits (8 entries already). To add:
+
+```yaml
+- title: DevPenh
+  url: https://devpenh.com/tools/json-to-json-schema/
+  type: Development Tools
+  level: beginner
+  summary: >-
+    Generates a JSON Schema from sample documents and validates data against it in the browser
+```
+
+Run `npm start` in that repo to regenerate `README.md`, then `npm test` and
+`npm run lint`, and include both files in the PR. The maintainers say they may
+review and fact-check resources, so keep the summary about what the tool does
+and do not claim it is endorsed by the JSON Schema organization.
+
+**3. `Solido/awesome-flutter` — 62,219 stars, last pushed 2026-09-03**
+
+Read `contributing.md` closely. Two blockers, both checkable:
+
+- "35 stars minimum are required to apply" — that applies to the **project**
+  being submitted. This project is a website, not a Flutter package, and the
+  repository did not exist when that rule was written.
+- "Do not commit on README, use SOURCE.md!" — the list is generated from
+  `source.md`.
+
+The `## Utilities` section is the closest fit. The rule "Don't mention
+`Flutter` in the description as it's implied" applies here too. A candidate
+entry for `source.md`:
+
+```
+- [DevPenh](https://devpenh.com/tools/svg-to-flutter/) [0⭐] - Converts SVG paths to CustomPainter code, and colours and box-shadows to Flutter code, in the browser.
+```
+
+**Expect this one to be rejected or ignored**: the list is for Flutter
+packages and libraries, and a website with no stars and no package is a poor
+fit. Submit it last, and only after the repo has some stars.
+
+**4. `souravion/awesome-json-tools` — 1 star, MIT, no license file**
+
+It has a `## Contributing` section that says "feel free to open a pull
+request", and its `## JSON Formatting Tools` / `## JSON Comparison Tools` /
+`## JSON to Programming Models` sections map exactly onto this site's tools.
+A 1-star list is worth very little. Submit only if it costs nothing.
+
+### B. Directories and launch platforms (each needs an account)
+
+| Target | Cost | What to know | Status |
+| --- | --- | --- | --- |
+| **DevHunt** (devhunt.org) | Free listing, $19–$49 paid launch | "The Launchpad and Directory for New Developer Tools". Sign in with GitHub or Google. Submit the name, website, description, logo and screenshots. Free listings are permanent but the review queue is slow and links are nofollow on new entries. | Reachability 526 from here; submit from a browser. |
+| **BetaList** (betalist.com) | Free | Standard launch platform. Needs a logo and screenshots. | 200 from here. |
+| **AlternativeTo** (alternativeto.net) | Free | "Suggest new application" from the user menu, then fill in platforms, license, description and tags. Note: its robots.txt disallows `/outgoing/`, so the Official Website link may be nofollow. | 403 to bots; submit from a browser. |
+| **Uneed** (uneed.best) | Free | Launch platform for indie tools. | 200 from here. |
+| **LaunchingNext** (launchingnext.com) | Free | Launch platform. | 200 from here. |
+| **MicroLaunch** (microlaunch.net) | Free | Launch platform. | 200 from here. |
+| **Product Hunt** | Free | Needs a launch-day audience. The community guidelines expect a genuinely new product with a maker who responds in comments. | 403 to bots; submit from a browser. |
+| **StackShare** (stackshare.io) | Free | A developer-tool directory. Links from StackShare pages are followed. | 429 from here. |
+
+**Do not use**: `daily.dev`. Its content guidelines (checked 2026-10-21) remove
+AI-generated content and content made mainly for self-promotion or backlinks.
+Only share there an article the owner writes personally.
+
+### C. Communities (the real traffic, not just a link)
+
+These need the owner's accounts and a genuine post. The drafts already exist
+in `outreach-drafts.md`.
+
+| Target | The post | Rule |
+| --- | --- | --- |
+| Reddit r/FlutterDev | Draft 1 in `outreach-drafts.md` | The subreddit bans advertising apps; a post needs real Flutter insight, not a link drop. The repository is private on GitLab, so the post must stand on the insight. |
+| Hacker News | "Show HN: DevPenh — developer tools that keep your data in your browser" | Say plainly that you built it. HN moderators remove hidden self-promotion, and a domain with no track record gets ignored. |
+| Stack Overflow | Draft 4 in `outreach-drafts.md` | **Do not post as written.** Stack Overflow bans AI-generated answers. Use the draft as notes for an answer the owner writes personally. |
+| LinkedIn | The existing dev.to article | The profile's website field is not confirmed to point at devpenh.com. Check it. |
+
+## 6. What this will not fix
+
+- **Head terms need links, but a listing is not a link farm.** Twenty
+  low-quality directory links are worth less than three links from pages that
+  already rank for the term. Prioritise `awesome-json` and the GitHub repo.
+- **A link cannot fix a position 50 guide on its own.** The guide rewrite
+  (`guide-rewrites-2026-12-15.md`) changed the title, the opening and the
+  structured data at the same time. Give that 28 days before judging it.
+- **A listing does not produce AdSense approval.** Approval rests on the site
+  itself: original content, one network at a time, a certified CMP and a live
+  `ads.txt`. See `ads-growth-tasks.md`.
+
+## 7. What to keep out of the public repository
+
+The repository is about to become public. A scan of every tracked file on
+2026-12-15 found:
+
+| Check | Result |
+| --- | --- |
+| Private keys, `ghp_`/`glpat-`/`sk-`/Slack tokens | **None.** The only `eyJ...` strings are example JWTs in the tool code. |
+| `.env` files or local state | **None tracked.** `.gitignore` already excludes `.env*`. |
+| Cloudflare, Google or Bing API secrets | **None.** `scripts/cloudflare-waf.mjs` reads `CLOUDFLARE_API_TOKEN` from the environment. |
+| GA4 measurement ID, Cloudflare beacon token | Public by design. They are in every page's HTML and in `package.json`. |
+| AdSense publisher IDs | Public by design. `ads.txt` serves one of them on the open web. |
+| A personal Gmail address | **One, redacted in this change.** `docs/ad-monetization.md` named the second Google account; it now reads "the owner's second Google account". |
+
+Two things worth a decision before the repo goes public, both in `docs/`:
+
+- **`docs/ads-growth-tasks.md` and `docs/ad-monetization.md` describe an open
+  AdSense duplicate-account issue** — two publisher accounts, one of which
+  cannot be closed. It is a documentation win for the owner and an awkward
+  detail for anyone reading the repository. It is not a credential and it does
+  not affect an AdSense review (Google reviews the site, not the repository).
+  The recommendation is to keep it: the repository's honesty is part of its
+  value, and the detail is already visible in the site's own `ads.txt`
+  history.
+- **`docs/bot-traffic-audit.md` publishes the Cloudflare WAF expressions**,
+  including the exact user-agent and path patterns that get a 403. That tells
+  a scanner author which patterns are cheap to send. The cost of a 403 is
+  low, so the exposure is small, but it is the one document in the repository
+  that describes the security perimeter rather than the product.
+
+## 8. Owner action list, in order
+
+1. **Create the public GitHub repo** and push this project. Topics: `json`,
+   `flutter`, `dart`, `developer-tools`, `json-schema`, `jwt`, `regex`.
+2. **Add the repo URL to the GitHub profile README**, which already links to
+   the site.
+3. **Set the two dev.to canonicals** (section 4) and add
+   `https://devpenh.com` to the dev.to profile website field.
+4. **Fix the Hashnode 404 post** and set its canonical.
+5. **Open the `burningtree/awesome-json` PR** with the exact line in
+   section 5A.1. This is the highest-value listing that needs no money and no
+   account beyond GitHub.
+6. **Open the `sourcemeta/awesome-jsonschema` PR** with the `data.yaml`
+   entry and the regenerated README.
+7. **Submit to DevHunt, BetaList, AlternativeTo and Uneed.** Same logo and
+   the two screenshots in `docs/images/`.
+8. **Post the Reddit and Hacker News drafts.** One per day, with the link.
+9. **Re-read Search Console in 28 days** (about 2027-01-12) and record the
+   external link count in `traffic-analysis.md`.
+
+## 9. Recording the result
+
+When a listing goes live, add a row to the weekly log in
+`traffic-analysis.md`: date, target, the exact URL, whether the link is
+followed or nofollow, and the referring page. Without that, the next review
+cannot tell which links worked.

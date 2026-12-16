@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest";
 import { GUIDES } from "@/lib/site";
 import { GuideFaq } from "./GuideFaq";
 
-const WITH_FAQ = [
-  "common-json-errors",
-  "validate-json-schema-ajv",
-  "url-encoding-explained",
-  "jwt-expiration-exp-iat-nbf",
-];
+/**
+ * Every guide publishes its questions. A guide without FAQPage data has no
+ * chance of ranking for a question-shaped query, which is how people search
+ * for an explanation.
+ */
+const WITH_FAQ = GUIDES.map((guide) => guide.slug);
 
 describe("GuideFaq", () => {
   it("renders guide-specific questions and links", () => {

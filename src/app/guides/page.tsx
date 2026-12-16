@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { GuideDirectory } from "@/components/GuideDirectory";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,7 +15,13 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <Breadcrumb
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/guides/" },
+        ]}
+      />
+      <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
         Guides
       </h1>
       <p className="mt-2 text-fg-muted">

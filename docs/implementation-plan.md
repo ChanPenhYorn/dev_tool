@@ -61,6 +61,8 @@ Example input, clear/reset, copy, live validation with specific errors, keyboard
 
 5h. **Two awesome-list pull requests are open (2026-12-15).** `sourcemeta/awesome-jsonschema` [PR #84](https://github.com/sourcemeta/awesome-jsonschema/pull/84) adds DevPenh to Development Tools. That list generates its README from `data.yaml`, so both files are in the commit, the DCO sign-off is present, and all four of the repository's own CI steps — `npm run lint`, `npm test`, `npm start`, and the check that a regenerated README leaves no diff — were run from a clean clone of the pushed branch and passed. Its workflow shows `action_required` until a maintainer approves a fork run. Details in [listing-drafts.md](listing-drafts.md) §2.
 
+5i. **Search, metadata and structured data (2026-12-16).** The search now matches words instead of substrings, so it answers the phrasings people actually type: a plural (`jsons`), a derived form (`validators`), a filler word (`validate json online`) and a phrase that only appears in the keywords (`epoch converter`). A probe of 54 real queries went from 30 answered to 54 answered, and the two ranking faults it found are fixed. Every guide now publishes `FAQPage` data — 22 guides had none — and every guide links its sibling guides, not only the pillar. Nine descriptions and three titles were shortened so no `<title>` is over 60 characters, and the index pages publish a breadcrumb. `npm run check` passed: 47 test files, 699 tests. Details, measurements and the owner actions are in [seo-search-metadata-2026-12-16.md](seo-search-metadata-2026-12-16.md).
+
 ## Risks
 
 - Ranking is uncertain in a crowded niche. Mitigation: measure per-page impressions after 60–90 days before expanding.

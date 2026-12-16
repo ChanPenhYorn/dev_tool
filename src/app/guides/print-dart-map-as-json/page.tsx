@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "print-dart-map-as-json";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -309,6 +304,7 @@ jsonEncode({'users': [User(1, 'Ada', DateTime.utc(2026, 1, 2))]});
         </Link>
         .
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

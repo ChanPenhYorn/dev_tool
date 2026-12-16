@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "json-parse-object-object-not-valid-json";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -304,6 +299,7 @@ parseMaybe({ id: 1 });   // { id: 1 }`}</code>
           walks through status codes, headers and bodies step by step.
         </li>
       </ul>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

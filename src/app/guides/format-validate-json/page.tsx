@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "format-validate-json";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -265,6 +260,7 @@ done`}</code>
         not a single JSON document; format them one line at a time, for example
         with <code>jq -c . events.jsonl</code>.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "convert-local-time-to-utc";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -271,6 +266,7 @@ zonedTimeToUtc(2026, 12, 1, 9, 0, "America/New_York").toISOString();
         To check a timestamp quickly in UTC and your local zone, use the{" "}
         <Link href="/tools/timestamp-converter/">timestamp converter</Link>.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

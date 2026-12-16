@@ -1,19 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "flutter-json-type-errors";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  // The exact error text is what people search for; a site-name suffix
-  // would push it past the length search results show.
-  absoluteTitle: true,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -466,6 +458,7 @@ throw FormatException('Unexpected user JSON: $json');`}</code>
           .
         </li>
       </ul>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

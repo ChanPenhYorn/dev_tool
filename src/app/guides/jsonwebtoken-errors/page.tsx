@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "jsonwebtoken-errors";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -485,6 +480,7 @@ verifyToken(\`Bearer \${expiredToken}\`); // { ok: false, error: 'token_expired'
         </Link>{" "}
         for the difference.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

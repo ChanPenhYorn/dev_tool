@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide, GUIDES } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
+import { GUIDES } from "@/lib/site";
 
 const SLUG = "how-to-debug-api-responses";
-const guide = getGuide(SLUG);
 
 /**
  * The other guides, grouped so the hub page reads as an index of the series
@@ -62,11 +62,7 @@ const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
   },
 ];
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -470,6 +466,7 @@ $ curl -s "https://api.example.com/v1/search?q=caf%25C3%25A9"
           </ul>
         </div>
       ))}
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

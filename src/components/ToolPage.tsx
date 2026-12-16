@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { absoluteUrl, GUIDES, TOOLS, type ToolMeta } from "@/lib/site";
+import {
+  absoluteUrl,
+  GUIDES,
+  SITE_NAME,
+  TOOLS,
+  type ToolMeta,
+} from "@/lib/site";
 import { AdSlot } from "./AdSlot";
 import { JsonLd } from "./JsonLd";
 import { ToolFaq } from "./ToolFaq";
@@ -34,9 +40,19 @@ export function ToolPage({
             url: absoluteUrl(`/tools/${tool.slug}/`),
             description: tool.description,
             applicationCategory: "DeveloperApplication",
+            applicationSubCategory: tool.category,
             operatingSystem: "Any",
             browserRequirements: "Requires JavaScript",
             isAccessibleForFree: true,
+            // The tool runs entirely on the reader's device, which is the
+            // one thing that separates it from the alternatives.
+            featureList:
+              "Runs locally in the browser; no upload and no account",
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: absoluteUrl("/"),
+            },
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           },
           {

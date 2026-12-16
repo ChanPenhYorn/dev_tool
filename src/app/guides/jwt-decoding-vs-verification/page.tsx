@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "jwt-decoding-vs-verification";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -179,6 +174,7 @@ payload = jwt.decode(
         credential until the token expires. Either way, prefer test or expired
         tokens, and revoke a production token if you are unsure where it went.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

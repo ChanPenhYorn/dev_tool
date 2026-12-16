@@ -6,8 +6,10 @@ import {
   getGuide,
   getTool,
   PILLAR_GUIDE,
+  relatedGuides,
   SITE_NAME,
 } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/metadata";
 import { AdSlot } from "./AdSlot";
 import { GuideReadTracker } from "./GuideReadTracker";
 import { JsonLd } from "./JsonLd";
@@ -22,6 +24,7 @@ export function GuideLayout({
 }) {
   const guide = getGuide(slug);
   const url = absoluteUrl(`/guides/${slug}/`);
+  const related = relatedGuides(slug);
   // A guide with four or more sections gets a second unit before its middle
   // section, between sections and never inside a code block.
   const blocks = Children.toArray(children);
@@ -67,6 +70,8 @@ export function GuideLayout({
             datePublished: guide.published,
             dateModified: guide.updated,
             mainEntityOfPage: url,
+            inLanguage: "en",
+            image: absoluteUrl(OG_IMAGE.url),
             author: {
               "@type": "Person",
               name: AUTHOR_NAME,
@@ -77,6 +82,13 @@ export function GuideLayout({
               name: SITE_NAME,
               url: absoluteUrl("/"),
             },
+            // The tools the guide demonstrates, so a reader and a search
+            // engine can see what the article is about.
+            about: guide.relatedTools.map((slug) => ({
+              "@type": "SoftwareApplication",
+              name: getTool(slug).name,
+              url: absoluteUrl(`/tools/${slug}/`),
+            })),
           },
         ]}
       />
@@ -152,6 +164,22 @@ export function GuideLayout({
               </li>
             );
           })}
+        </ul>
+      </aside>
+      <aside className="mt-8">
+        <h2 className="font-semibold">Related guides</h2>
+        <ul className="mt-2 space-y-1.5 text-sm">
+          {related.map((g) => (
+            <li key={g.slug}>
+              <Link
+                href={`/guides/${g.slug}/`}
+                className="text-accent underline underline-offset-2"
+              >
+                {g.title}
+              </Link>{" "}
+              <span className="text-fg-muted">— {g.description}</span>
+            </li>
+          ))}
         </ul>
       </aside>
       <NewsletterBlock source={`guide-${slug}`} className="mt-8" />

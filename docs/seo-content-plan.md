@@ -30,6 +30,39 @@ Date: 2026-11-04. Query targets are qualitative, from [keyword-opportunities.md]
 - Test every code sample on the stated runtime. Do not publish a snippet that was not run.
 - Add a new tutorial only when Search Console shows related impressions or the tool page has no matching guide.
 
+## FAQ coverage (2026-12-16)
+
+Every guide now publishes its questions as `FAQPage` structured data and
+shows them on the page. The 22 guides that had none got four or five
+questions each, written from the guide's own content: the exact error
+message, the exact command, the exact version the example was run on.
+
+| Guide | Questions | Guide | Questions |
+| --- | ---: | --- | ---: |
+| `common-json-errors` | 4 | `jsonwebtoken-errors` | 5 |
+| `validate-json-schema-ajv` | 4 | `json-parse-object-object-not-valid-json` | 5 |
+| `url-encoding-explained` | 4 | `convert-local-time-to-utc` | 5 |
+| `jwt-expiration-exp-iat-nbf` | 4 | `unix-timestamps-explained` | 5 |
+| `how-to-debug-api-responses` | 5 | `compare-json-files` | 5 |
+| `compare-api-responses-staging-production` | 4 | `deep-compare-objects-javascript` | 5 |
+| `javascript-regex-flags` | 5 | `base64-vs-base64url` | 5 |
+| `jwt-decoding-vs-verification` | 5 | `debug-401-unauthorized-jwt` | 5 |
+| `format-validate-json` | 5 | `how-to-monitor-an-api-endpoint` | 5 |
+| `print-dart-map-as-json` | 5 | `flutter-json-type-errors` | 5 |
+| `flutter-datetime-json` | 4 | `json-to-dart-null-safety` | 5 |
+| `flutter-json-serialization` | 5 | `flutter-color-from-hex` | 5 |
+| `css-box-shadow-to-flutter` | 5 | `svg-to-flutter-custompainter-vs-flutter-svg` | 5 |
+
+A guide's questions must answer something the guide does not already say in
+its body, and the answer must be grounded in the guide. A question that
+repeats the body adds nothing, and an answer that invents a limit or a
+version is worse than no question.
+
+The guide index at `/guides/` now searches on these phrasings too, not only
+on the title words, so `type string is not a subtype` finds the Flutter JSON
+type guide. The details are in
+[seo-search-metadata-2026-12-16.md](seo-search-metadata-2026-12-16.md).
+
 ## Next three tutorials
 
 1. **Debug 401 Unauthorized with JWTs** (published 2026-11-05 as `/guides/debug-401-unauthorized-jwt/`) — JWT Decoder + Timestamp Converter. Target `401 unauthorized jwt`, `jwt token expired error`.

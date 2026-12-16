@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
-import { pageMetadata } from "@/lib/metadata";
-import { getGuide } from "@/lib/site";
+import { guideMetadata } from "@/lib/metadata";
 
 const SLUG = "javascript-regex-flags";
-const guide = getGuide(SLUG);
 
-export const metadata = pageMetadata({
-  title: guide.title,
-  description: guide.description,
-  path: `/guides/${SLUG}/`,
-});
+export const metadata = guideMetadata(SLUG);
 
 export default function Page() {
   return (
@@ -425,6 +420,7 @@ re.sub(r"-", "+", "a-b-c", count=1)        # 'a+b-c'               like replace(
         result matches what your JavaScript code will do, and nothing you type
         is sent anywhere.
       </p>
+      <GuideFaq slug={SLUG} />
     </GuideLayout>
   );
 }

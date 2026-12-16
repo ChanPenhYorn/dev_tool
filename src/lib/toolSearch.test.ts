@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  queryTokens,
   rankEntries,
   scoreEntry,
   suggestionsFor,
@@ -79,6 +80,22 @@ describe("tokenize", () => {
   });
 });
 
+describe("queryTokens", () => {
+  it("drops filler words that carry no intent", () => {
+    expect(queryTokens("validate json online")).toEqual(["validate", "json"]);
+    expect(queryTokens("json formatter online")).toEqual(["json", "formatter"]);
+  });
+
+  it("keeps the words of a query made only of filler words", () => {
+    // Otherwise the query would match nothing at all.
+    expect(queryTokens("online")).toEqual(["online"]);
+  });
+
+  it("removes duplicates but keeps the order", () => {
+    expect(queryTokens("json json diff")).toEqual(["json", "diff"]);
+  });
+});
+
 describe("scoreEntry", () => {
   it("gives an exact name match the highest score", () => {
     const exact = scoreEntry(ENTRIES[1], "JSON Diff");
@@ -110,6 +127,34 @@ describe("scoreEntry", () => {
     const b = scoreEntry(ENTRIES[1], "diff json");
     expect(a).toBeGreaterThan(0);
     expect(b).toBeGreaterThan(0);
+  });
+
+  it("ignores filler words that carry no intent", () => {
+    // "online" is in no field, but it must not stop the match.
+    expect(scoreEntry(ENTRIES[0], "validate json online")).toBeGreaterThan(0);
+  });
+
+  it("matches a plural against its singular form", () => {
+    expect(scoreEntry(ENTRIES[2], "models")).toBeGreaterThan(0);
+    expect(scoreEntry(ENTRIES[2], "jsons")).toBeGreaterThan(0);
+  });
+
+  it("matches a derived form against its base word", () => {
+    // "validator" and "validate" are the same word for a search.
+    expect(scoreEntry(ENTRIES[0], "validate")).toBeGreaterThan(0);
+    expect(scoreEntry(ENTRIES[0], "validation")).toBeGreaterThan(0);
+  });
+
+  it("matches a prefix against the longer word", () => {
+    expect(scoreEntry(ENTRIES[0], "form")).toBeGreaterThan(0);
+    expect(scoreEntry(ENTRIES[3], "hex")).toBeGreaterThan(0);
+  });
+
+  it("scores a phrase match above the same words scattered apart", () => {
+    // The keyword holds "json diff" as a phrase; the summary does not.
+    expect(scoreEntry(ENTRIES[1], "json diff")).toBeGreaterThan(
+      scoreEntry(ENTRIES[4], "json diff"),
+    );
   });
 });
 

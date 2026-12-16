@@ -67,10 +67,19 @@ export const TOOLS: ToolMeta[] = [
       "json validator",
       "json beautifier",
       "pretty print json",
+      "pretty print",
       "minify json",
+      "minify",
       "json repair",
       "fix json",
-      "flutter",
+      "fix invalid json",
+      "json parser",
+      "json syntax error",
+      "unexpected token in json",
+      "api response formatter",
+      "format api response",
+      "format json in browser without uploading",
+      "format large json file",
       "dart map to json",
     ],
   },
@@ -88,9 +97,17 @@ export const TOOLS: ToolMeta[] = [
       "compare json",
       "json compare",
       "json difference",
+      "json comparison",
+      "compare two json files",
+      "compare two json",
+      "json diff tool",
+      "semantic json diff",
       "json compare ignore order",
       "json diff ignore array order",
       "compare json ignore array order",
+      "compare api responses",
+      "diff json in javascript",
+      "deep compare objects",
     ],
   },
   {
@@ -107,11 +124,14 @@ export const TOOLS: ToolMeta[] = [
       "json to dart",
       "json to dart converter",
       "flutter json to model",
+      "json to dart model",
       "dart model generator",
-      "json_serializable",
-      "null safety",
       "json to dart freezed",
       "freezed json generator",
+      "json_serializable",
+      "null safety",
+      "dart class from json",
+      "generate dart class from json",
     ],
   },
   {
@@ -131,14 +151,17 @@ export const TOOLS: ToolMeta[] = [
       "generate json schema from json",
       "json schema draft 2020-12",
       "json schema draft-07",
+      "infer json schema",
+      "json schema from example",
+      "validate json schema",
     ],
   },
   {
     slug: "flutter-color",
     name: "Flutter Color Converter",
-    title: "Hex to Flutter Color Converter – Color(0xFF…) and CSS",
+    title: "Hex to Flutter Color Converter – Color(0xFF…)",
     description:
-      "Convert hex, rgb(), hsl() and CSS names to Flutter Color(0xAARRGGBB), fromARGB, fromRGBO and withValues, or Flutter colours back to CSS. Runs in your browser.",
+      "Convert hex, rgb(), hsl() and CSS names to Flutter Color(0xAARRGGBB), fromARGB and withValues, or Flutter colours back to CSS. Runs in your browser.",
     summary: "Convert hex and CSS colours to Flutter Color code and back.",
     category: "Flutter",
     added: "2026-10-30",
@@ -148,7 +171,11 @@ export const TOOLS: ToolMeta[] = [
       "flutter color code",
       "flutter color opacity",
       "withValues alpha",
+      "withOpacity",
       "css to flutter color",
+      "rgb to flutter color",
+      "hsl to flutter color",
+      "flutter color from css",
     ],
   },
   {
@@ -156,7 +183,7 @@ export const TOOLS: ToolMeta[] = [
     name: "SVG to Flutter CustomPainter",
     title: "SVG to Flutter CustomPainter – Path Converter",
     description:
-      "Convert SVG icons or path data to a Flutter CustomPainter with Path code, colours, strokes and transforms. Checked against Chrome's rendering. Runs in your browser.",
+      "Convert SVG icons or path data to a Flutter CustomPainter with Path code, colours and transforms. Checked against Chrome's rendering, in your browser.",
     summary: "Turn an SVG icon or path into Flutter CustomPainter code.",
     category: "Flutter",
     added: "2026-10-30",
@@ -167,12 +194,15 @@ export const TOOLS: ToolMeta[] = [
       "svg to flutter code",
       "svg path converter",
       "flutter custom paint",
+      "flutter_svg alternative",
+      "svg icon to flutter",
+      "custompainter generator",
     ],
   },
   {
     slug: "flutter-box-shadow",
     name: "Flutter BoxShadow Generator",
-    title: "Flutter BoxShadow Generator – CSS box-shadow to Flutter",
+    title: "Flutter BoxShadow Generator – CSS Shadow Import",
     description:
       "Design Flutter BoxShadows with a live preview, use Material elevation presets, or convert CSS box-shadow with the correct blurRadius. Runs in your browser.",
     summary: "Design BoxShadows or convert CSS box-shadow to Flutter.",
@@ -182,9 +212,12 @@ export const TOOLS: ToolMeta[] = [
       "flutter box shadow generator",
       "flutter shadow generator",
       "css box shadow to flutter",
+      "css box-shadow to flutter",
       "boxshadow blurradius",
       "kElevationToShadow",
       "flutter drop shadow",
+      "flutter elevation shadow",
+      "box shadow converter",
     ],
   },
   {
@@ -203,12 +236,19 @@ export const TOOLS: ToolMeta[] = [
       "jwt parser",
       "jwt viewer",
       "json web token",
+      "jwt token decoder",
+      "jwt decode without secret",
+      "is it safe to paste jwt",
+      "jwt exp claim",
+      "jwt expiration time",
+      "jwt expired error",
+      "jwt claims",
     ],
   },
   {
     slug: "regex-tester",
     name: "Regex Tester",
-    title: "Regex Tester & Checker – Test JavaScript Regex Online",
+    title: "Regex Tester & Checker – Test Regex Online",
     description:
       "Free JavaScript regex checker: test regular expressions with live match highlighting, capture groups, flags and a replace preview. Nothing is uploaded.",
     summary:
@@ -222,6 +262,10 @@ export const TOOLS: ToolMeta[] = [
       "regex replace",
       "capture groups",
       "regexp",
+      "regex checker",
+      "regex flags",
+      "test regular expression",
+      "javascript regex flags",
     ],
   },
   {
@@ -236,9 +280,14 @@ export const TOOLS: ToolMeta[] = [
     keywords: [
       "url encode",
       "url decode",
+      "url encoder",
+      "url decoder",
       "percent encoding",
       "urlencode online",
       "query string parser",
+      "encodeuricomponent vs encodeuri",
+      "url encode space",
+      "decode query string parameters",
     ],
   },
   {
@@ -257,6 +306,12 @@ export const TOOLS: ToolMeta[] = [
       "base64 to text",
       "image to base64",
       "data uri",
+      "base64 encoder",
+      "base64 decoder",
+      "base64 string to bytes",
+      "encode base64",
+      "b64",
+      "base64 file to text",
     ],
   },
   {
@@ -271,11 +326,17 @@ export const TOOLS: ToolMeta[] = [
     added: "2026-10-23",
     keywords: [
       "unix timestamp converter",
+      "unix timestamp",
       "posix timestamp",
       "posix time",
       "epoch converter",
+      "epoch to date",
       "timestamp to date",
       "epoch time",
+      "current unix timestamp",
+      "milliseconds to date",
+      "unix time milliseconds",
+      "convert timestamp to utc",
     ],
   },
 ];
@@ -289,12 +350,31 @@ export function getTool(slug: string): ToolMeta {
 export interface GuideMeta {
   slug: string;
   title: string;
+  /**
+   * The <title> when the display title is too long to show in full. The
+   * heading keeps the complete error message, because that is the exact
+   * string a reader searches for, but a truncated <title> would cut the
+   * error message itself.
+   */
+  metaTitle?: string;
+  /**
+   * Whether the <title> is used without the site-name suffix. A page whose
+   * title is an exact error message keeps the whole message, because that is
+   * the string a reader searched for.
+   */
+  absoluteTitle?: boolean;
   description: string;
   /** ISO date the guide was first published. */
   published: string;
   /** ISO date the guide was last reviewed. */
   updated: string;
   relatedTools: string[];
+  /**
+   * Extra search terms for this guide: the phrasings people search for that
+   * the title and description do not contain. These drive the guide search
+   * and nothing else.
+   */
+  keywords: string[];
 }
 
 export const GUIDES: GuideMeta[] = [
@@ -312,6 +392,14 @@ export const GUIDES: GuideMeta[] = [
       "timestamp-converter",
       "url-encoder",
     ],
+    keywords: [
+      "how to debug api response",
+      "debug api responses",
+      "api debugging workflow",
+      "debug api call",
+      "api response debugging",
+      "troubleshoot api errors",
+    ],
   },
   {
     slug: "compare-json-files",
@@ -321,6 +409,13 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-23",
     updated: "2026-10-28",
     relatedTools: ["json-diff", "json-formatter"],
+    keywords: [
+      "compare two json files",
+      "compare json files",
+      "json file comparison",
+      "diff two json files",
+      "compare json online",
+    ],
   },
   {
     slug: "compare-api-responses-staging-production",
@@ -330,24 +425,45 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-09",
     relatedTools: ["json-diff", "json-formatter", "jwt-decoder"],
+    keywords: [
+      "compare api responses staging production",
+      "compare staging and production",
+      "diff api responses between environments",
+      "api response diff",
+      "staging vs production api",
+    ],
   },
   {
     slug: "deep-compare-objects-javascript",
     title: "Deep Compare Objects in JavaScript by Path",
     description:
-      "Why === and JSON.stringify fail, when to use isDeepStrictEqual, assert or lodash isEqual, and a tested 30-line function that lists JSON differences by path.",
+      "Why === and JSON.stringify fail, when to use isDeepStrictEqual, assert or lodash isEqual, and a tested 30-line function that lists differences by path.",
     published: "2026-11-05",
     updated: "2026-11-08",
     relatedTools: ["json-diff", "json-formatter"],
+    keywords: [
+      "deep compare objects javascript",
+      "diff json in javascript",
+      "compare objects javascript",
+      "json diff javascript",
+      "isdeepequal",
+    ],
   },
   {
     slug: "javascript-regex-flags",
     title: "JavaScript Regex Flags: g, i, m, s, u, v, y, d",
     description:
-      "What each JavaScript regex flag changes, with tested examples: g with lastIndex and matchAll, m vs s, u and v for Unicode, sticky y for tokenizers, and d for indices.",
+      "What each JavaScript regex flag changes, with tested examples: g with lastIndex and matchAll, m vs s, u and v for Unicode, sticky y, and d for indices.",
     published: "2026-11-05",
     updated: "2026-11-08",
     relatedTools: ["regex-tester"],
+    keywords: [
+      "javascript regex flags",
+      "regex flags",
+      "regex global multiline",
+      "regex flag g i m s u v y d",
+      "regex lastindex",
+    ],
   },
   {
     slug: "url-encoding-explained",
@@ -357,6 +473,13 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-23",
     updated: "2026-12-15",
     relatedTools: ["url-encoder"],
+    keywords: [
+      "percent encoding",
+      "encodeuricomponent vs encodeuri",
+      "url encode space",
+      "url encoding",
+      "encode url parameter",
+    ],
   },
   {
     slug: "base64-vs-base64url",
@@ -366,6 +489,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["base64-encoder", "jwt-decoder", "url-encoder"],
+    keywords: [
+      "base64 vs base64url",
+      "base64url padding",
+      "base64url alphabet",
+      "url safe base64",
+    ],
   },
   {
     slug: "jwt-decoding-vs-verification",
@@ -375,15 +504,31 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-23",
     updated: "2026-10-23",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
+    keywords: [
+      "jwt decode vs verify",
+      "jwt decoding vs verification",
+      "verify jwt signature",
+      "is decoding a jwt safe",
+      "jwt signature verification",
+      "is it safe to paste jwt",
+      "safe to paste token online",
+    ],
   },
   {
     slug: "jwt-expiration-exp-iat-nbf",
     title: "JWT Expiration Time: How to Check exp, iat and nbf",
     description:
-      "How to get a JWT's expiration time and check if it is expired, why there is no default expiry, what exp, iat and nbf mean, and how to handle TokenExpiredError.",
+      "How to get a JWT's expiration time and check if it is expired, why there is no default expiry, what exp, iat and nbf mean, and how to handle errors.",
     published: "2026-11-04",
     updated: "2026-12-15",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
+    keywords: [
+      "how to get jwt token expiration time",
+      "jwt default expiration time",
+      "check jwt token expiration",
+      "jwt exp claim",
+      "tokenexpirederror",
+    ],
   },
   {
     slug: "debug-401-unauthorized-jwt",
@@ -393,6 +538,13 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-05",
     updated: "2026-11-05",
     relatedTools: ["jwt-decoder", "timestamp-converter"],
+    keywords: [
+      "401 unauthorized jwt",
+      "jwt token expired error",
+      "debug 401",
+      "403 vs 401",
+      "jwt authentication error",
+    ],
   },
   {
     slug: "format-validate-json",
@@ -402,15 +554,29 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-formatter", "json-diff", "json-to-json-schema"],
+    keywords: [
+      "format json online",
+      "validate json online",
+      "pretty print json command",
+      "jq format json",
+      "validate json in ci",
+    ],
   },
   {
     slug: "common-json-errors",
     title: "JSON.parse Errors: Unexpected Character and Fixes",
     description:
-      "Fix JSON.parse unexpected character errors: trailing commas, single quotes, comments and undefined, with the exact Chrome, Safari, Firefox and Python messages.",
+      "Fix JSON.parse unexpected character errors: trailing commas, single quotes, comments and undefined, with the exact Chrome, Safari and Python messages.",
     published: "2026-10-23",
     updated: "2026-12-15",
     relatedTools: ["json-formatter", "json-diff"],
+    keywords: [
+      "json parse unexpected character",
+      "json trailing comma error",
+      "json single quotes invalid",
+      "unexpected end of json input",
+      "json syntax error fix",
+    ],
   },
   {
     slug: "how-to-monitor-an-api-endpoint",
@@ -420,6 +586,13 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-formatter", "json-diff"],
+    keywords: [
+      "api monitoring tools",
+      "monitor api endpoint",
+      "api monitoring free",
+      "uptime monitoring api",
+      "monitor api for free",
+    ],
   },
   {
     slug: "print-dart-map-as-json",
@@ -429,12 +602,21 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-05",
     updated: "2026-11-09",
     relatedTools: ["json-formatter", "json-to-dart"],
+    keywords: [
+      "dart map to json",
+      "flutter print json pretty",
+      "jsonencode error",
+      "dart map to json string",
+      "print dart map as json",
+    ],
   },
   {
     slug: "flutter-json-type-errors",
     title: `Flutter: type 'String' is not a subtype of type 'Map<String, dynamic>'`,
+    metaTitle: `Flutter: 'String' is not a subtype of 'Map<String, dynamic>'`,
+    absoluteTitle: true,
     description:
-      "Why Flutter throws this and the fix: jsonDecode the body before fromJson, or decode twice for double-encoded JSON. Plus List<dynamic>, int vs double and Null errors.",
+      "Why Flutter throws this and the fix: jsonDecode the body before fromJson, or decode twice for double-encoded JSON. Plus List<dynamic> and int errors.",
     published: "2026-10-28",
     updated: "2026-11-09",
     relatedTools: [
@@ -443,15 +625,28 @@ export const GUIDES: GuideMeta[] = [
       "json-diff",
       "flutter-color",
     ],
+    keywords: [
+      "type string is not a subtype of type map string dynamic",
+      "flutter formatexception",
+      "map string dynamic cast error",
+      "flutter json type error",
+      "list dynamic cast error",
+    ],
   },
   {
     slug: "flutter-datetime-json",
     title: "Parse DateTime from JSON in Flutter and Dart",
     description:
-      "Fix FormatException: Invalid date format and time zone bugs when reading JSON dates in Flutter: ISO 8601 with and without offsets, Unix seconds vs milliseconds.",
+      "Fix FormatException: Invalid date format and time zone bugs reading JSON dates in Flutter: ISO 8601 with and without offsets, Unix seconds vs milliseconds.",
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["json-to-dart", "timestamp-converter"],
+    keywords: [
+      "parse datetime from json flutter",
+      "formatexception invalid date format",
+      "flutter date from json",
+      "dart datetime json",
+    ],
   },
   {
     slug: "json-to-dart-null-safety",
@@ -461,6 +656,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["json-to-dart", "json-formatter"],
+    keywords: [
+      "json to dart null safety",
+      "dart fromjson tojson",
+      "flutter model null safety",
+      "required vs nullable dart",
+    ],
   },
   {
     slug: "flutter-json-serialization",
@@ -470,6 +671,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-08",
     relatedTools: ["json-to-dart", "json-formatter", "json-diff"],
+    keywords: [
+      "json_serializable vs freezed",
+      "build_runner error",
+      "freezed vs json_serializable",
+      "flutter json model library",
+    ],
   },
   {
     slug: "flutter-color-from-hex",
@@ -479,6 +686,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["flutter-color", "flutter-box-shadow", "json-to-dart"],
+    keywords: [
+      "flutter color from hex",
+      "color 0xffaarrggbb",
+      "flutter color opacity withvalues",
+      "dart parse hex color",
+    ],
   },
   {
     slug: "svg-to-flutter-custompainter-vs-flutter-svg",
@@ -488,33 +701,60 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-11-04",
     relatedTools: ["svg-to-flutter", "flutter-color", "flutter-box-shadow"],
+    keywords: [
+      "custompainter vs flutter_svg",
+      "flutter_svg package",
+      "svg icon in flutter",
+      "generate custompainter code",
+    ],
   },
   {
     slug: "jsonwebtoken-errors",
-    title: "jsonwebtoken Errors: jwt malformed, invalid signature, jwt expired",
+    title: "jsonwebtoken Errors: jwt malformed, invalid signature",
+    metaTitle: "jsonwebtoken Errors: malformed, invalid signature",
     description:
-      "Every jsonwebtoken verify and sign error with its real cause: jwt malformed, invalid token, invalid signature, invalid algorithm, jwt expired and more, plus the jose equivalents.",
+      "Every jsonwebtoken verify and sign error with its cause: jwt malformed, invalid token, invalid signature, invalid algorithm, jwt expired, plus jose codes.",
     published: "2026-11-11",
     updated: "2026-11-11",
     relatedTools: ["jwt-decoder", "timestamp-converter", "base64-encoder"],
+    keywords: [
+      "jwt malformed",
+      "invalid token",
+      "invalid signature",
+      "invalid algorithm",
+      "jwt expired error",
+    ],
   },
   {
     slug: "json-parse-object-object-not-valid-json",
     title: '"[object Object]" is not valid JSON: Fix "Unexpected token o"',
+    metaTitle: '"[object Object]" is not valid JSON',
     description:
-      'Why JSON.parse throws "[object Object]" is not valid JSON or "Unexpected token o in JSON at position 1", and the fix for fetch, axios, Express and localStorage. Tested in Chrome, Node and Safari\'s engine.',
+      'Why JSON.parse throws "[object Object]" is not valid JSON or "Unexpected token o", and the fix for fetch, axios, Express and localStorage.',
     published: "2026-11-11",
     updated: "2026-11-11",
     relatedTools: ["json-formatter"],
+    keywords: [
+      "json parse unexpected token o",
+      "object object is not valid json",
+      "json.parse unexpected character at line 2 column 1",
+      "axios response data json parse",
+    ],
   },
   {
     slug: "css-box-shadow-to-flutter",
     title: "CSS box-shadow to Flutter BoxShadow",
     description:
-      "Convert CSS box-shadow to Flutter BoxShadow: the blur formula, layered and inset shadows, why ClipRRect hides a shadow, and Material elevation. Tested on Flutter 3.47.9.",
+      "Convert CSS box-shadow to Flutter BoxShadow: the blur formula, layered and inset shadows, why ClipRRect hides a shadow, and Material elevation.",
     published: "2026-11-10",
     updated: "2026-11-10",
     relatedTools: ["flutter-box-shadow", "flutter-color"],
+    keywords: [
+      "css box-shadow to flutter",
+      "boxshadow blurradius formula",
+      "flutter box shadow from css",
+      "material elevation to boxshadow",
+    ],
   },
   {
     slug: "validate-json-schema-ajv",
@@ -524,6 +764,13 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-11-04",
     updated: "2026-12-15",
     relatedTools: ["json-to-json-schema", "json-formatter"],
+    keywords: [
+      "ajv npm",
+      "ajv validate",
+      "ajv format",
+      "validate json schema javascript",
+      "ajv compile schema",
+    ],
   },
   {
     slug: "convert-local-time-to-utc",
@@ -533,6 +780,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-28",
     updated: "2026-10-28",
     relatedTools: ["timestamp-converter"],
+    keywords: [
+      "convert local time to utc",
+      "local time to utc javascript",
+      "local time to utc python",
+      "utc offset vs timezone",
+    ],
   },
   {
     slug: "unix-timestamps-explained",
@@ -542,6 +795,12 @@ export const GUIDES: GuideMeta[] = [
     published: "2026-10-23",
     updated: "2026-11-06",
     relatedTools: ["timestamp-converter", "jwt-decoder"],
+    keywords: [
+      "unix timestamp explained",
+      "posix timestamp seconds vs milliseconds",
+      "how to tell seconds from milliseconds",
+      "epoch time convert",
+    ],
   },
 ];
 
@@ -588,9 +847,9 @@ const SEARCH_STOPWORDS: Record<string, true> = {
 };
 
 /**
- * The guide registry as searchable entries. The keywords come from the guide
- * title and the tools it covers, so a search for "dart" finds the Dart
- * guides even when the word is not in the title.
+ * The guide registry as searchable entries. The keywords come from the guide's
+ * own search terms, its title and the tools it covers, so a search for
+ * "dart" finds the Dart guides even when the word is not in the title.
  */
 export const GUIDE_SEARCH_ENTRIES: GuideSearchEntry[] = GUIDES.map((g) => ({
   slug: g.slug,
@@ -598,6 +857,7 @@ export const GUIDE_SEARCH_ENTRIES: GuideSearchEntry[] = GUIDES.map((g) => ({
   summary: g.description,
   updated: g.updated,
   keywords: [
+    ...g.keywords,
     ...g.title.toLowerCase().split(/\s+/),
     // Tool slugs carry the words a reader would search for, so split them:
     // "json-to-dart" must match a search for "dart".
@@ -606,3 +866,31 @@ export const GUIDE_SEARCH_ENTRIES: GuideSearchEntry[] = GUIDES.map((g) => ({
 }));
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`;
+
+/**
+ * The guides that belong with a guide: the ones that cover the same tools.
+ * The guides that share the most tools come first, so the closest guide is
+ * the first one a reader sees.
+ *
+ * The pillar is the fallback. Every guide already links back to it in the
+ * series line, so it is only listed when the guide has no sibling: the
+ * regex guide covers a tool no other guide uses.
+ */
+export function relatedGuides(slug: string, limit = 4): GuideMeta[] {
+  const guide = getGuide(slug);
+  const shared = GUIDES.filter(
+    (g) => g.slug !== slug && g.slug !== PILLAR_GUIDE,
+  )
+    .map((g) => {
+      const common = g.relatedTools.filter((tool) =>
+        guide.relatedTools.includes(tool),
+      ).length;
+      return { guide: g, common };
+    })
+    .filter((s) => s.common > 0)
+    .sort((a, b) => b.common - a.common)
+    .map((s) => s.guide);
+  if (shared.length > 0) return shared.slice(0, limit);
+  const pillar = getGuide(PILLAR_GUIDE);
+  return pillar.slug === slug ? [] : [pillar];
+}

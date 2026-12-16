@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { pageMetadata } from "@/lib/metadata";
 import { TOOLS } from "@/lib/site";
@@ -13,7 +14,13 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <Breadcrumb
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Tools", path: "/tools/" },
+        ]}
+      />
+      <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
         All tools
       </h1>
       <p className="mt-2 max-w-2xl text-fg-muted">

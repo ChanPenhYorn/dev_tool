@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { JsonLd } from "@/components/JsonLd";
 import { ToolDirectory } from "@/components/ToolDirectory";
+import { toolListSchema } from "@/lib/itemList";
 import { pageMetadata } from "@/lib/metadata";
 import { TOOLS } from "@/lib/site";
 
@@ -14,6 +16,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
+      <JsonLd data={toolListSchema()} />
       <Breadcrumb
         items={[
           { name: "Home", path: "/" },

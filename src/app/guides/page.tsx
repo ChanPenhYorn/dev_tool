@@ -1,7 +1,9 @@
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { GuideDirectory } from "@/components/GuideDirectory";
+import { JsonLd } from "@/components/JsonLd";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
+import { guideListSchema } from "@/lib/itemList";
 import { pageMetadata } from "@/lib/metadata";
 import { GUIDE_SEARCH_ENTRIES } from "@/lib/site";
 
@@ -15,6 +17,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
+      <JsonLd data={guideListSchema()} />
       <Breadcrumb
         items={[
           { name: "Home", path: "/" },

@@ -56,4 +56,21 @@ describe("ToolFaq", () => {
       ).toBeTruthy();
     }
   });
+
+  it("gives every tool at least four questions", () => {
+    // The guides carry four or five questions each. A tool with two has far
+    // less to answer a question-shaped query with, and the pages that get
+    // impressions sit on those queries.
+    for (const tool of TOOLS) {
+      const { container } = render(<ToolFaq slug={tool.slug} />);
+      const script = container.querySelector(
+        'script[type="application/ld+json"]',
+      );
+      const data = JSON.parse(script?.innerHTML ?? "{}");
+      expect(
+        data.mainEntity?.length,
+        `${tool.slug} has only ${data.mainEntity?.length} questions`,
+      ).toBeGreaterThanOrEqual(4);
+    }
+  });
 });

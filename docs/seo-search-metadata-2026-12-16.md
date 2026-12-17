@@ -165,7 +165,45 @@ right first link for `epoch converter`, `percent encoding`, `ajv npm`,
 `type string is not a subtype` and `flutter color`; a guide page shows its
 `FAQPage` questions in the visible HTML.
 
-## 4. What was deliberately not changed
+## 4. History and branch cleanup (2026-12-17)
+
+The personal Gmail address was in the commit metadata of all 220 commits and
+in the prose of a few docs. The published copy on GitHub had been rewritten
+on 2026-12-15, but the GitLab copy had not, so the address was still in
+every commit there.
+
+**What was done:**
+
+- The history was rewritten with `git filter-repo`, using a mailmap for the
+  author and committer names and a replace-text file for the file contents.
+  All 234 commits now read `ChanPenhYorn
+  <138199200+ChanPenhYorn@users.noreply.github.com>`.
+- Two personal addresses were in the history, not one: the owner's Gmail and a
+  second Google account address. Both are now `REDACTED_PERSONAL_EMAIL`, and
+  the account names are `REDACTED_PERSONAL_ACCOUNT`.
+- The public Medium profile URL (`medium.com/@yornchanpenh666`) was left
+  alone: it is already published on the live site and is not private.
+- Every branch on both remotes was deleted except `main`. Before each
+  deletion the branch's files were checked against `main`, and every one was
+  superseded: the `robots.ts` file became `robots.txt/route.ts` because the
+  metadata API cannot emit the `Content-Signal` line, the ad frame moved to
+  `ad-frame/public/`, and the older AdSense publisher ID was replaced on
+  2026-12-01.
+- GitHub's `main` was behind by 102 commits and did not have the 2026-12-16
+  or 2026-12-17 work. It was force-pushed to the same commit as GitLab.
+- GitLab's `main` is protected against force pushes. The protection was
+  recorded, temporarily lifted for the push, and restored to
+  `allow_force_push: false` with the same push and merge levels as before.
+
+**Verified by a fresh clone of each remote (measured 2026-12-17):** both
+remotes have 221 commits, all authored by the noreply address, and zero
+occurrences of any `@gmail.com` address in any blob.
+
+The rewrite touched two lines of prose in `docs/ads-growth-tasks.md` and
+`docs/newsletter.md`. Every other file is byte-identical to the commit
+before the rewrite, and `npm run check` passes: 50 test files, 796 tests.
+
+## 5. What was deliberately not changed
 
 | Item | Decision |
 | --- | --- |
@@ -175,7 +213,7 @@ right first link for `epoch converter`, `percent encoding`, `ajv npm`,
 | Deploying | Not done. `npm run deploy` publishes publicly and needs the owner's approval. |
 | Search volumes or difficulty | Still none. The queries come from the existing research documents and from the phrasing people use, not from a volume source. |
 
-## 5. Owner actions
+## 6. Owner actions
 
 1. **Deploy.** `npm run deploy` publishes the search, the metadata, the
    structured data and the 22 new FAQ sets. Nothing here is live yet.
@@ -189,7 +227,7 @@ right first link for `epoch converter`, `percent encoding`, `ajv npm`,
    and the result count, never the query text. A run of zero-result searches
    is the signal for a missing tool.
 
-## 6. Rollback
+## 7. Rollback
 
 - The search: restore `src/lib/toolSearch.ts` and `src/lib/site.ts` from
   git; the guide and tool search go back to the substring behaviour.

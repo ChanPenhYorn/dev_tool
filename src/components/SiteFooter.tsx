@@ -43,6 +43,12 @@ export function SiteFooter() {
               : []),
             { href: "/contact/", label: "Contact" },
             { href: "/terms/", label: "Terms" },
+            /*
+              The operator's other browser-tools site. It is the same kind of
+              thing — free utilities that run in the visitor's browser — so
+              the link is a genuine recommendation rather than a gesture.
+            */
+            { href: "https://filefitkit.com/", label: "FileFitKit" },
           ]}
         />
       </div>
@@ -69,9 +75,25 @@ function FooterList({
       <ul className="mt-2 space-y-1.5">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} className="text-fg-muted hover:text-fg">
-              {item.label}
-            </Link>
+            {/*
+              An external link is a plain anchor. Next's router would try to
+              prefetch and client-navigate to another origin, which does not
+              work and only adds weight to the footer.
+            */}
+            {item.href.startsWith("http") ? (
+              <a
+                href={item.href}
+                className="text-fg-muted hover:text-fg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link href={item.href} className="text-fg-muted hover:text-fg">
+                {item.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

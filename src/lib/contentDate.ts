@@ -86,13 +86,20 @@ export function pageChangeDate(source: string): string | undefined {
   return gitLastChange([source]);
 }
 
+/**
+ * The files that shape every page's rendered output: the metadata helper
+ * that builds the title, description, canonical and Open Graph fields, and
+ * the registries that hold the tool and guide data.
+ */
+const SHARED_PATHS = ["src/lib/metadata.ts", "src/lib/site.ts"];
+
 /** The files that shape a guide page's rendered output. */
 function guidePaths(slug: string): string[] {
   return [
     `src/app/guides/${slug}`,
     "src/components/GuideFaq.tsx",
     "src/components/GuideLayout.tsx",
-    "src/lib/site.ts",
+    ...SHARED_PATHS,
   ];
 }
 
@@ -104,7 +111,7 @@ function toolPaths(slug: string): string[] {
     ...(component ? [`src/components/tools/${component}.tsx`] : []),
     "src/components/ToolFaq.tsx",
     "src/components/ToolPage.tsx",
-    "src/lib/site.ts",
+    ...SHARED_PATHS,
   ];
 }
 

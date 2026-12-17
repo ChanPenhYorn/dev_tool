@@ -84,4 +84,27 @@ describe("sitemap", () => {
       ).toBeGreaterThanOrEqual(new Date(guide.updated).getTime());
     }
   });
+
+  it.each([
+    ["src/lib/metadata.ts", "the page metadata"],
+    ["src/lib/site.ts", "the registries"],
+  ])("dates every page at or after the change to %s", (source, what) => {
+    // These files shape every page's output, so a change to either one
+    // changes every page and every page must be dated after it.
+    const change = lastCommitDate(source);
+    if (!change) return;
+    const changed = new Date(change).getTime();
+    for (const guide of GUIDES) {
+      expect(
+        dated(`${SITE_URL}/guides/${guide.slug}/`),
+        `${guide.slug} is dated before the change to ${what}`,
+      ).toBeGreaterThanOrEqual(changed);
+    }
+    for (const tool of TOOLS) {
+      expect(
+        dated(`${SITE_URL}/tools/${tool.slug}/`),
+        `${tool.slug} is dated before the change to ${what}`,
+      ).toBeGreaterThanOrEqual(changed);
+    }
+  });
 });

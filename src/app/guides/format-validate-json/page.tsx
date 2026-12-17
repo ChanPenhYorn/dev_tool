@@ -247,7 +247,13 @@ done`}</code>
         <a href="https://json-schema.org/">JSON Schema</a> and run a schema
         validator in the same step. A schema can require fields, restrict types
         and reject unknown keys, which catches the &quot;valid but wrong&quot;
-        cases that a parser accepts.
+        cases that a parser accepts. The{" "}
+        <Link href="/guides/validate-json-schema-ajv/">
+          Ajv validation guide
+        </Link>{" "}
+        shows how to do this with the Ajv package, and the{" "}
+        <Link href="/tools/json-to-json-schema/">JSON Schema generator</Link>{" "}
+        writes the schema for you from a sample response.
       </p>
 
       <h2>Large files</h2>

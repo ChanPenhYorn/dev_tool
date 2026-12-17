@@ -275,7 +275,11 @@ date -u -r 1700000000        # macOS / BSD`}</code>
       <ul>
         <li>
           Store instants as UTC timestamps or timezone-aware types; convert to
-          local time only for display.
+          local time only for display. The{" "}
+          <Link href="/guides/convert-local-time-to-utc/">
+            local time to UTC guide
+          </Link>{" "}
+          covers the offsets and DST cases.
         </li>
         <li>
           Document the unit (seconds or milliseconds) in your API and field

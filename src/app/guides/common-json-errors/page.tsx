@@ -485,7 +485,11 @@ const data = await res.json();`}</code>
         </li>
         <li>
           Use a JSON Schema validator when the structure matters, not only the
-          syntax.
+          syntax. The{" "}
+          <Link href="/guides/validate-json-schema-ajv/">
+            Ajv validation guide
+          </Link>{" "}
+          shows how to validate a document against a schema.
         </li>
         <li>
           When a document parses but behaves differently than expected, compare

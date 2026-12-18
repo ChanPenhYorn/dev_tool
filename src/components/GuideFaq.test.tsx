@@ -62,4 +62,21 @@ describe("GuideFaq", () => {
       ).toBe(WITH_FAQ.includes(guide.slug));
     }
   });
+
+  it("gives every guide at least four questions", () => {
+    // Four was the lowest count on the site, and it was on the four pages
+    // that earn the most impressions. A question-shaped query only reaches
+    // a page that has an answer for it.
+    for (const slug of WITH_FAQ) {
+      const { container } = render(<GuideFaq slug={slug} />);
+      const script = container.querySelector(
+        'script[type="application/ld+json"]',
+      );
+      const data = JSON.parse(script?.innerHTML ?? "{}");
+      expect(
+        data.mainEntity?.length,
+        `${slug} has only ${data.mainEntity?.length} questions`,
+      ).toBeGreaterThanOrEqual(4);
+    }
+  });
 });

@@ -71,6 +71,39 @@ const FAQS: Record<string, FaqItem[]> = {
         </>
       ),
     },
+    {
+      question:
+        "Why does Python accept NaN and Infinity but JSON.parse rejects them?",
+      answer: (
+        <>
+          Python&apos;s <code>json.loads</code> accepts <code>NaN</code>,{" "}
+          <code>Infinity</code> and <code>-Infinity</code> as an extension, so
+          it parses a document that <code>JSON.parse</code> refuses with{" "}
+          <code>Unexpected token &apos;N&apos;</code>. The same is true in the
+          other direction: <code>json.dumps</code> writes them by default,
+          producing output that a browser cannot read. Pass{" "}
+          <code>allow_nan=False</code> to <code>json.dumps</code> to catch it,
+          and <code>parse_constant</code> to <code>json.loads</code> to reject
+          it. See <Link href="/tools/json-formatter/">JSON formatter</Link> for
+          the JavaScript side.
+        </>
+      ),
+    },
+    {
+      question: "How do I find the line and column of a JSON error?",
+      answer: (
+        <>
+          V8 reports a character position and adds the line and column in
+          parentheses, for example <code>at position 8 (line 1 column 9)</code>.
+          The position is a character offset into the whole document, so it
+          counts every character, not just the ones on the failing line. Convert
+          it with <code>text.slice(0, position).split(&quot;\n&quot;)</code> to
+          get the line number, or paste the document into the{" "}
+          <Link href="/tools/json-formatter/">JSON formatter</Link>, which
+          reports the exact line and column of the first problem.
+        </>
+      ),
+    },
   ],
   "validate-json-schema-ajv": [
     {
@@ -119,6 +152,34 @@ const FAQS: Record<string, FaqItem[]> = {
           <Link href="/tools/json-to-json-schema/">JSON to JSON Schema</Link>{" "}
           generator writes schemas, and Ajv checks data against them. Ajv adds
           the compiled validator function and the structured error list.
+        </>
+      ),
+    },
+    {
+      question: "Should I use coerceTypes to accept strings from a form?",
+      answer: (
+        <>
+          Only if you want the string silently changed. With{" "}
+          <code>coerceTypes: true</code>, Ajv converts the value before
+          validating it, so <code>{`{"age": "42"}`}</code> becomes{" "}
+          <code>{`{"age": 42}`}</code> and passes an{" "}
+          <code>{`{"type": "integer"}`}</code> check. It rewrites the data you
+          passed in, so the object you validate is not the object you get back.
+          For a form, validating the raw string and converting it yourself is
+          clearer; for a query string, coercing is often what you want.
+        </>
+      ),
+    },
+    {
+      question: "Why does Ajv throw 'strict mode: unknown keyword'?",
+      answer: (
+        <>
+          Ajv&apos;s strict mode rejects a schema it cannot check, so a typo in
+          a keyword name fails loudly instead of being ignored. It also rejects
+          unknown formats without <code>ajv-formats</code> registered. Fix the
+          keyword if it is a typo, or set <code>strict: false</code> (or{" "}
+          <code>strictSchema: false</code>) when you need to accept a schema
+          that uses keywords Ajv does not implement.
         </>
       ),
     },
@@ -173,6 +234,35 @@ const FAQS: Record<string, FaqItem[]> = {
         </>
       ),
     },
+    {
+      question:
+        "What is the difference between decodeURI and decodeURIComponent?",
+      answer: (
+        <>
+          <code>decodeURI</code> decodes a whole URL and leaves the escape
+          sequences that carry its structure alone:{" "}
+          <code>decodeURI(&quot;%2F&quot;)</code> is still <code>%2F</code>,
+          because a slash separates path segments.
+          <code>decodeURIComponent</code> decodes one value and turns{" "}
+          <code>%2F</code> into <code>/</code>. Use{" "}
+          <code>decodeURIComponent</code> for a query value and{" "}
+          <code>decodeURI</code> for a whole URL.
+        </>
+      ),
+    },
+    {
+      question: "Why is my URL encoded twice?",
+      answer: (
+        <>
+          Something encoded a value that was already encoded.{" "}
+          <code>encodeURIComponent</code> applied twice turns <code>café</code>{" "}
+          into <code>caf%25C3%25A9</code>, because the percent sign of the first
+          pass is encoded again. Encode the raw value once, and decode it once.
+          If a server already decodes the query string, do not decode it a
+          second time in your own code.
+        </>
+      ),
+    },
   ],
   "jwt-expiration-exp-iat-nbf": [
     {
@@ -220,6 +310,38 @@ const FAQS: Record<string, FaqItem[]> = {
           wrong, or <code>expiresIn</code> was given a unitless string such as{" "}
           <code>&quot;15&quot;</code>, which <code>jsonwebtoken</code> reads as
           15 milliseconds. Check <code>exp - iat</code> on a real token first.
+        </>
+      ),
+    },
+    {
+      question: "How do I check a JWT expiry in Python?",
+      answer: (
+        <>
+          PyJWT checks it for you when you verify:{" "}
+          <code>jwt.decode(token, secret, algorithms=[&quot;HS256&quot;])</code>{" "}
+          raises <code>ExpiredSignatureError</code> when the token is past its{" "}
+          <code>exp</code>. To read the claims without verifying, use{" "}
+          <code>{`jwt.decode(token, options={"verify_signature": False})`}</code>
+          , and note that the expiry check is off in that mode too. PyJWT takes
+          <code>exp</code> as a Unix timestamp or a <code>datetime</code>, and
+          it converts the <code>datetime</code> to a timestamp for you.
+        </>
+      ),
+    },
+    {
+      question: "How do I set the expiry when I sign a token in Python?",
+      answer: (
+        <>
+          Pass a <code>datetime</code> in <code>exp</code>.{" "}
+          <code>{`jwt.encode({"sub": "user_123", "exp": datetime.now(timezone.utc) + timedelta(minutes=15)}, secret, algorithm="HS256")`}</code>{" "}
+          produces a token that expires in fifteen minutes, and PyJWT converts
+          the <code>datetime</code> to a Unix timestamp for you. A{" "}
+          <code>timedelta</code> on its own is not accepted: it raises{" "}
+          <code>
+            TypeError: Object of type timedelta is not JSON serializable
+          </code>
+          , so compute the instant first. PyJWT returns the token as a string,
+          so it does not need decoding before you send it.
         </>
       ),
     },

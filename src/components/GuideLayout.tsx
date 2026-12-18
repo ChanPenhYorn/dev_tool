@@ -27,8 +27,14 @@ export function GuideLayout({
   const url = absoluteUrl(`/guides/${slug}/`);
   const related = relatedGuides(slug);
   // The day the page's content last changed. The article data and the
-  // visible line both use it, so they cannot disagree with each other or
-  // with the sitemap's `lastmod`.
+  // sitemap's `lastmod` both use it, so they cannot disagree with each
+  // other.
+  //
+  // The visible line keeps the registry's date, which means something
+  // different: that is the day a human last read the prose. A page can
+  // change after its last review (a link is added, the shared layout
+  // changes), and a reader who is told a guide was last reviewed on the
+  // day a mechanical edit ran has been told something false.
   const modified = guideModifiedDate(slug, guide.updated);
   // A guide with four or more sections gets a second unit before its middle
   // section, between sections and never inside a code block.
@@ -122,7 +128,7 @@ export function GuideLayout({
           <Link href="/about/" className="hover:text-fg">
             {AUTHOR_NAME}
           </Link>{" "}
-          · Last reviewed <time dateTime={modified}>{modified}</time>
+          · Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
         </p>
       </header>
       <AdSlot placement="top" />

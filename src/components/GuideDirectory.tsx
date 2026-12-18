@@ -83,7 +83,7 @@ export function GuideDirectory({
               </Link>
               <p className="mt-1 text-fg-muted">{g.summary}</p>
               <p className="mt-1 text-sm text-fg-muted">
-                Updated <time dateTime={g.updated}>{g.updated}</time>
+                Reviewed <time dateTime={g.updated}>{g.updated}</time>
               </p>
             </li>
           ))}
@@ -106,7 +106,7 @@ export function GuideDirectory({
                     </Link>
                     <p className="mt-1 text-fg-muted">{g.summary}</p>
                     <p className="mt-1 text-sm text-fg-muted">
-                      Updated <time dateTime={g.updated}>{g.updated}</time>
+                      Reviewed <time dateTime={g.updated}>{g.updated}</time>
                     </p>
                   </li>
                 ))}

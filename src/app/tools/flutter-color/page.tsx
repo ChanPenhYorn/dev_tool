@@ -26,6 +26,41 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the Flutter colour converter</h2>
+          <ol>
+            <li>
+              Type or paste the colour. It accepts a hex code, a{" "}
+              <code>rgb()</code> or <code>hsl()</code> value, a CSS colour name,
+              or a Flutter colour such as <code>Color(0xFF1E88E5)</code>. The
+              line under the field says how your input was read, which matters
+              when a hex value could be two things.
+            </li>
+            <li>
+              Set the opacity with the slider. It runs from 0 to 100 % and shows
+              the alpha value and its hex form, so you can see the number
+              Flutter needs.
+            </li>
+            <li>
+              Copy the form you need. The list gives the same colour in several
+              notations: <code>Color(0xAARRGGBB)</code>,{" "}
+              <code>Color.fromARGB</code>, <code>Color.fromRGBO</code>, the
+              Flutter 3.27+ <code>Color.from</code> with named channels, CSS
+              hex, <code>rgb()</code>, <code>hsl()</code> and the Android XML
+              form.
+            </li>
+          </ol>
+          <p>
+            The <strong>Pick</strong> button opens a colour picker, which is the
+            quick way to get a value from a design tool. The{" "}
+            <strong>Example</strong> button fills in <code>#1E88E5</code>.
+          </p>
+          <p>
+            One thing to watch: <code>#1E88E580</code> is read as CSS order,
+            with the alpha last, and the tool says so. Flutter and Android write
+            the alpha first, so the same colour in Flutter is{" "}
+            <code>0x1E88E580</code>.
+          </p>
+
           <h2>Hex to Flutter Color</h2>
           <p>
             Flutter writes a colour as one 32-bit number in the order{" "}

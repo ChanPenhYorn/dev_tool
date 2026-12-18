@@ -27,6 +27,48 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the JSON to Dart generator</h2>
+          <ol>
+            <li>
+              Paste the JSON response into the left box. The{" "}
+              <strong>Example</strong> button fills in a response with nested
+              objects, a list of objects, a <code>null</code> field and a
+              decimal, so you can see the choices before using your own.
+            </li>
+            <li>
+              Set the class name. It becomes the name of the root class, and the
+              name has to be a valid Dart identifier: a letter followed by
+              letters or digits. The box turns red when it is not.
+            </li>
+            <li>
+              Pick the style. <strong>Plain Dart</strong> needs no packages and
+              gives you the classes with <code>fromJson</code> and{" "}
+              <code>toJson</code> written out.{" "}
+              <strong>json_serializable</strong> and <strong>freezed</strong>{" "}
+              generate the same classes with the annotations those packages
+              expect, plus the import and the <code>part</code> line they need.
+            </li>
+            <li>
+              Tick <strong>Make all fields nullable</strong> when the API omits
+              fields or returns them as <code>null</code>. A field that is{" "}
+              <code>null</code> in the sample already comes out nullable without
+              this.
+            </li>
+            <li>
+              Copy the code. The key names are converted to{" "}
+              <code>camelCase</code> fields, and the original key is always used
+              to read the value: the plain style reads{" "}
+              <code>{`json['first-name']`}</code> directly, and the annotated
+              styles record it in a <code>@JsonKey(name: ...)</code>
+              annotation.
+            </li>
+          </ol>
+          <p>
+            The generator reads the JSON as it is written, so a field that holds
+            a number with no decimal point becomes an <code>int</code> and one
+            written as <code>1.0</code> becomes a <code>double</code>.
+          </p>
+
           <h2>How types are chosen</h2>
           <table tabIndex={0}>
             <thead>

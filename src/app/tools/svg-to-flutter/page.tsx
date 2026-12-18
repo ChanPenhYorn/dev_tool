@@ -26,6 +26,40 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the SVG to Flutter converter</h2>
+          <ol>
+            <li>
+              Paste the SVG markup, or just the path data if that is all you
+              have. A file picker is next to the field for an <code>.svg</code>{" "}
+              file. The <strong>Example</strong> button fills in a rounded
+              square with a check mark, which has both a filled shape and a
+              stroked one.
+            </li>
+            <li>
+              Set the class name. It becomes the painter class, and it has to
+              start with a capital letter and use only letters, digits and
+              <code>_</code>. If it does not, the tool warns you and uses{" "}
+              <code>SvgPainter</code> instead.
+            </li>
+            <li>
+              Choose the number of decimals. The default of two keeps the file
+              readable; more decimals are there for a large icon that has to
+              match a design pixel for pixel.
+            </li>
+            <li>
+              Copy the painter and use it with <code>CustomPaint</code>. The
+              line under the field says how many shapes were found and what the{" "}
+              <code>viewBox</code> is, and any feature that could not be
+              converted is listed below it.
+            </li>
+          </ol>
+          <p>
+            The preview under the output is your SVG as the browser draws it,
+            shown as an image so that no script inside the SVG can run. It is
+            there for comparison: a feature listed in the warnings appears in
+            the preview but not in the Flutter code.
+          </p>
+
           <h2>How to use the output</h2>
           <pre tabIndex={0}>
             <code>{`CustomPaint(

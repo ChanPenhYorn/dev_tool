@@ -26,6 +26,43 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the BoxShadow generator</h2>
+          <ol>
+            <li>
+              Set the box first. <strong>Width</strong>, <strong>Height</strong>
+              , <strong>Corner radius</strong> and <strong>Colour</strong>{" "}
+              describe the box the shadow falls on, and the preview is drawn at
+              that size.
+            </li>
+            <li>
+              Choose where to start. The{" "}
+              <strong>Material elevation preset</strong> list gives the shadows
+              Flutter uses for <code>kElevationToShadow</code>, and the
+              generated code refers to that map directly. Pick{" "}
+              <strong>Custom shadows</strong> to edit the numbers yourself.
+            </li>
+            <li>
+              Adjust the shadows. Each one has <strong>X</strong>,{" "}
+              <strong>Y</strong>, <strong>blurRadius</strong>,{" "}
+              <strong>spreadRadius</strong> and a colour with its own opacity.
+              The preview shows what Flutter paints, so you can see a change as
+              you type. <strong>Add shadow</strong> adds another layer and the
+              bin removes one.
+            </li>
+            <li>
+              Copy the code. It is a <code>Container</code> with a{" "}
+              <code>BoxDecoration</code> that already includes the size, the
+              colour, the corner radius and the shadows.
+            </li>
+          </ol>
+          <p>
+            To convert a shadow from CSS instead, paste the{" "}
+            <code>box-shadow</code> value into the field under the preview and
+            press <strong>Convert</strong>. The blur is converted to
+            Flutter&apos;s <code>blurRadius</code>, the shadows replace the
+            custom ones above, and any warning is listed under the field.
+          </p>
+
           <h2>Why a CSS shadow looks different in Flutter</h2>
           <p>
             Copying the numbers from a design tool or CSS into{" "}

@@ -27,6 +27,44 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the JSON diff</h2>
+          <ol>
+            <li>
+              Paste the original document into the left box and the changed one
+              into the right box. Either order works, and the{" "}
+              <strong>Swap sides</strong> button reverses them.
+            </li>
+            <li>
+              Choose how arrays are compared. <strong>By position</strong> is
+              the default and is right when the order of a list is part of the
+              data. <strong>Ignore order</strong> is right when it is not, and{" "}
+              <strong>Match by key</strong> is right when each item has an
+              identifier, such as <code>id</code>, that stays with it.
+            </li>
+            <li>
+              List the keys that change on every request, such as{" "}
+              <code>requestId</code> or <code>updatedAt</code>, in{" "}
+              <strong>Ignore keys</strong>. They are then left out of the
+              comparison instead of being reported as differences.
+            </li>
+            <li>
+              Read the table. Every row gives the change, the path, the original
+              value and the changed value. The chips above the table filter the
+              rows by kind, and <strong>Copy report</strong> puts every
+              difference on the clipboard as text.
+            </li>
+          </ol>
+          <p>
+            The <strong>Load example</strong> button fills in a pair that shows
+            every kind of change at once: a number that became a string, a
+            removed key, a changed and an added array element, and a changed and
+            an added object value. The{" "}
+            <strong>Load staging vs. production example</strong> button fills in
+            a pair where the only real difference is one stock count, and sets
+            the options to match by <code>id</code> and ignore the two volatile
+            keys.
+          </p>
+
           <h2>How the comparison works</h2>
           <p>
             Both inputs are parsed as JSON and compared structurally, value by

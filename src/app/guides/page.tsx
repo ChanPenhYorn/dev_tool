@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { guideListSchema } from "@/lib/itemList";
 import { pageMetadata } from "@/lib/metadata";
-import { GUIDE_SEARCH_ENTRIES } from "@/lib/site";
+import { GUIDE_GROUPS, GUIDE_SEARCH_ENTRIES } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Developer Guides",
@@ -33,7 +33,10 @@ export default function Page() {
       </p>
       <AdSlot placement="top" />
       <div className="mt-8">
-        <GuideDirectory guides={GUIDE_SEARCH_ENTRIES} />
+        <GuideDirectory
+          guides={GUIDE_SEARCH_ENTRIES}
+          groupOrder={GUIDE_GROUPS.map((group) => group.heading)}
+        />
       </div>
       <AdSlot placement="page" />
       <NewsletterBlock source="guides-index" className="mt-8" />

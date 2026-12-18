@@ -16,8 +16,14 @@ import { join } from "node:path";
  * cover those files as well.
  */
 
-/** True when the checkout has no usable history, so no date can be read. */
+/**
+ * True when the checkout has no usable history, so no date can be read.
+ * The answer cannot change during one build, so it is read once.
+ */
+let shallowCheckout: boolean | undefined;
+
 function historyUnavailable(): boolean {
+  if (shallowCheckout !== undefined) return shallowCheckout;
   try {
     // A shallow checkout keeps only the newest commit, so a path-filtered
     // log reports that commit for every path and every date would be wrong.
@@ -26,27 +32,40 @@ function historyUnavailable(): boolean {
       ["rev-parse", "--is-shallow-repository"],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     ).trim();
-    return shallow === "true";
+    shallowCheckout = shallow === "true";
   } catch {
-    return true;
+    shallowCheckout = true;
   }
+  return shallowCheckout;
 }
+
+/**
+ * The date a set of paths last changed, cached per set. The same set is
+ * asked for more than once per build: the sitemap reads it, and the page
+ * that renders the same date reads it again.
+ */
+const lastChangeCache = new Map<string, string | undefined>();
 
 /** The latest commit that touched any of the given paths. */
 function gitLastChange(paths: string[]): string | undefined {
   if (paths.length === 0) return undefined;
+  const key = paths.join(" ");
+  if (lastChangeCache.has(key)) return lastChangeCache.get(key);
+  let result: string | undefined;
   try {
     const out = execFileSync(
       "git",
       ["log", "-1", "--format=%cI", "--", ...paths],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     ).trim();
-    return out || undefined;
+    result = out || undefined;
   } catch {
     // Outside a git checkout there is no history to read, so the date is
     // unknown rather than invented.
-    return undefined;
+    result = undefined;
   }
+  lastChangeCache.set(key, result);
+  return result;
 }
 
 /** The latest of several ISO dates, ignoring the ones that are missing. */
@@ -64,34 +83,60 @@ export function latestDate(
 }
 
 /** The tool component a tool page renders, read from its own source. */
+const toolComponentCache = new Map<string, string | undefined>();
+
 function toolComponent(slug: string): string | undefined {
+  if (toolComponentCache.has(slug)) return toolComponentCache.get(slug);
+  let result: string | undefined;
   try {
     const source = readFileSync(
       join(process.cwd(), `src/app/tools/${slug}/page.tsx`),
       "utf8",
     );
     const match = source.match(/from "@\/components\/tools\/([A-Za-z0-9_]+)"/);
-    return match?.[1];
+    result = match?.[1];
   } catch {
-    return undefined;
+    result = undefined;
   }
+  toolComponentCache.set(slug, result);
+  return result;
 }
 
 /**
- * The last time a page's own source changed, for the standing pages that
- * have no registry date. Undefined outside a git checkout, so the URL is
- * listed without a date rather than with an invented one.
- */
-export function pageChangeDate(source: string): string | undefined {
-  return gitLastChange([source]);
-}
-
-/**
- * The files that shape every page's rendered output: the metadata helper
- * that builds the title, description, canonical and Open Graph fields, and
- * the registries that hold the tool and guide data.
+ * The files that carry every page's content: the metadata helper that builds
+ * the title, description, canonical and Open Graph fields, and the registries
+ * that hold the tool and guide data.
+ *
+ * A change to either one changes the content of every page, so every page
+ * has to be dated after it. The standing pages are dated by them too, which
+ * they were not before: /about/ takes its author and profiles from the
+ * registry, so a change to the registry changes what /about/ says.
  */
 const SHARED_PATHS = ["src/lib/metadata.ts", "src/lib/site.ts"];
+
+/**
+ * The last time a page's content changed, for the standing pages that have
+ * no registry date. Undefined outside a git checkout, so the URL is listed
+ * without a date rather than with an invented one.
+ */
+export function pageChangeDate(source: string): string | undefined {
+  return gitLastChange([source, ...SHARED_PATHS]);
+}
+
+/**
+ * The day an ISO timestamp falls on, in UTC.
+ *
+ * A page's date is published twice: the sitemap's `lastmod` and the article
+ * data that says when the content changed. Both describe the same instant,
+ * so both have to read as the same day. Otherwise the site tells a crawler
+ * two different stories about the same page.
+ */
+export function contentDay(date: string | undefined): string | undefined {
+  if (!date) return undefined;
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed.toISOString().slice(0, 10);
+}
 
 /** The files that shape a guide page's rendered output. */
 function guidePaths(slug: string): string[] {
@@ -124,6 +169,18 @@ function toolPaths(slug: string): string[] {
 export function guideContentDate(slug: string, reviewed: string): string {
   if (historyUnavailable()) return reviewed;
   return latestDate(gitLastChange(guidePaths(slug)), reviewed) ?? reviewed;
+}
+
+/**
+ * The day a guide's content last changed, as the day a reader sees.
+ *
+ * The guide's page publishes this date twice: as the article's modified date
+ * and as the visible "Last reviewed" line. The sitemap publishes the same
+ * instant as its `lastmod`. All three come from here, so they cannot drift
+ * apart and leave the site claiming two different dates for one page.
+ */
+export function guideModifiedDate(slug: string, reviewed: string): string {
+  return contentDay(guideContentDate(slug, reviewed)) ?? reviewed;
 }
 
 /**

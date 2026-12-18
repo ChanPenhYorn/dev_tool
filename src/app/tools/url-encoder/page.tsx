@@ -25,6 +25,39 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the URL encoder</h2>
+          <ol>
+            <li>
+              Pick the direction: <strong>Encode</strong> turns text into its
+              escaped form, <strong>Decode</strong> turns it back.
+            </li>
+            <li>
+              Pick the mode. <strong>Component</strong> is for a single query
+              value or path segment, <strong>Full URI</strong> is for a whole
+              URL, and <strong>Form (+)</strong> matches what an HTML form
+              submits. The table further down shows what each one does to the
+              same text.
+            </li>
+            <li>
+              Paste the text. The result appears as you type, and the
+              <strong>Example</strong> button fills in a sample with a space, an
+              ampersand and a non-ASCII character, which is where the three
+              modes differ.
+            </li>
+            <li>
+              To read a URL instead, paste it into the URL parser below. It
+              splits the URL into its parts and shows every query parameter
+              already decoded, including repeated ones such as{" "}
+              <code>tags=food&amp;tags=coffee</code>.
+            </li>
+          </ol>
+          <p>
+            The rule that solves most bugs: encode each value separately with
+            the component mode, then assemble the URL. Encoding a whole URL with
+            the full-URI mode leaves <code>&amp;</code> and <code>=</code>{" "}
+            alone, which breaks the query string.
+          </p>
+
           <h2>What URL encoding is</h2>
           <p>
             URLs may only contain a limited set of ASCII characters, and some

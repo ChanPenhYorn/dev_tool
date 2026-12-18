@@ -10,6 +10,7 @@ import {
   SITE_NAME,
 } from "@/lib/site";
 import { OG_IMAGE } from "@/lib/metadata";
+import { guideModifiedDate } from "@/lib/contentDate";
 import { AdSlot } from "./AdSlot";
 import { GuideReadTracker } from "./GuideReadTracker";
 import { JsonLd } from "./JsonLd";
@@ -25,6 +26,10 @@ export function GuideLayout({
   const guide = getGuide(slug);
   const url = absoluteUrl(`/guides/${slug}/`);
   const related = relatedGuides(slug);
+  // The day the page's content last changed. The article data and the
+  // visible line both use it, so they cannot disagree with each other or
+  // with the sitemap's `lastmod`.
+  const modified = guideModifiedDate(slug, guide.updated);
   // A guide with four or more sections gets a second unit before its middle
   // section, between sections and never inside a code block.
   const blocks = Children.toArray(children);
@@ -68,7 +73,7 @@ export function GuideLayout({
             headline: guide.title,
             description: guide.description,
             datePublished: guide.published,
-            dateModified: guide.updated,
+            dateModified: modified,
             mainEntityOfPage: url,
             inLanguage: "en",
             image: absoluteUrl(OG_IMAGE.url),
@@ -117,7 +122,7 @@ export function GuideLayout({
           <Link href="/about/" className="hover:text-fg">
             {AUTHOR_NAME}
           </Link>{" "}
-          · Last reviewed <time dateTime={guide.updated}>{guide.updated}</time>
+          · Last reviewed <time dateTime={modified}>{modified}</time>
         </p>
       </header>
       <AdSlot placement="top" />

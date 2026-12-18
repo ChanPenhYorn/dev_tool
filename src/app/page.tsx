@@ -9,6 +9,7 @@ import {
   AUTHOR_NAME,
   getGuide,
   getTool,
+  GUIDE_GROUPS,
   GUIDES,
   PROFILES,
   SITE_DESCRIPTION,
@@ -49,61 +50,6 @@ const HOME_GUIDES = [
   "flutter-json-serialization",
   "json-to-dart-null-safety",
 ].map(getGuide);
-
-/**
- * Every guide, grouped by topic. The homepage listed only six of them, so
- * most guides had a link from the guide index but none from the page a
- * visitor is most likely to land on. Grouping keeps the list readable and
- * gives each guide a path from the homepage.
- */
-const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
-  {
-    heading: "JSON and API responses",
-    slugs: [
-      "how-to-debug-api-responses",
-      "common-json-errors",
-      "json-parse-object-object-not-valid-json",
-      "format-validate-json",
-      "compare-json-files",
-      "deep-compare-objects-javascript",
-      "compare-api-responses-staging-production",
-      "validate-json-schema-ajv",
-      "how-to-monitor-an-api-endpoint",
-    ],
-  },
-  {
-    heading: "Flutter and Dart",
-    slugs: [
-      "flutter-json-type-errors",
-      "flutter-json-serialization",
-      "json-to-dart-null-safety",
-      "flutter-datetime-json",
-      "print-dart-map-as-json",
-      "flutter-color-from-hex",
-      "css-box-shadow-to-flutter",
-      "svg-to-flutter-custompainter-vs-flutter-svg",
-    ],
-  },
-  {
-    heading: "Auth and tokens",
-    slugs: [
-      "jwt-decoding-vs-verification",
-      "jwt-expiration-exp-iat-nbf",
-      "debug-401-unauthorized-jwt",
-      "jsonwebtoken-errors",
-    ],
-  },
-  {
-    heading: "Encoding, time and text",
-    slugs: [
-      "url-encoding-explained",
-      "base64-vs-base64url",
-      "unix-timestamps-explained",
-      "convert-local-time-to-utc",
-      "javascript-regex-flags",
-    ],
-  },
-];
 
 /** Tools and guides for the Flutter section, in display order. */
 const FLUTTER_TOOLS = [

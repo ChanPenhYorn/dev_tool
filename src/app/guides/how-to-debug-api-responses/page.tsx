@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GuideFaq } from "@/components/GuideFaq";
 import { GuideLayout } from "@/components/GuideLayout";
 import { guideMetadata } from "@/lib/metadata";
-import { GUIDES } from "@/lib/site";
+import { GUIDE_GROUPS, GUIDES } from "@/lib/site";
 
 const SLUG = "how-to-debug-api-responses";
 
@@ -10,57 +10,15 @@ const SLUG = "how-to-debug-api-responses";
  * The other guides, grouped so the hub page reads as an index of the series
  * rather than a flat list. Every guide links back here, so this is the page
  * that gives the whole series one path into the site.
+ *
+ * The groups come from the registry, so the hub page and the guides index
+ * cannot drift apart. The hub guide itself is left out: it is the page
+ * being read.
  */
-const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
-  {
-    heading: "JSON",
-    slugs: [
-      "common-json-errors",
-      "json-parse-object-object-not-valid-json",
-      "format-validate-json",
-      "compare-json-files",
-      "deep-compare-objects-javascript",
-      "compare-api-responses-staging-production",
-      "validate-json-schema-ajv",
-    ],
-  },
-  {
-    heading: "Flutter and Dart",
-    slugs: [
-      "flutter-json-type-errors",
-      "flutter-json-serialization",
-      "json-to-dart-null-safety",
-      "flutter-datetime-json",
-      "print-dart-map-as-json",
-      "flutter-color-from-hex",
-      "css-box-shadow-to-flutter",
-      "svg-to-flutter-custompainter-vs-flutter-svg",
-    ],
-  },
-  {
-    heading: "Auth and tokens",
-    slugs: [
-      "jwt-decoding-vs-verification",
-      "jwt-expiration-exp-iat-nbf",
-      "debug-401-unauthorized-jwt",
-      "jsonwebtoken-errors",
-    ],
-  },
-  {
-    heading: "Encoding and time",
-    slugs: [
-      "url-encoding-explained",
-      "base64-vs-base64url",
-      "unix-timestamps-explained",
-      "convert-local-time-to-utc",
-      "javascript-regex-flags",
-    ],
-  },
-  {
-    heading: "Monitoring",
-    slugs: ["how-to-monitor-an-api-endpoint"],
-  },
-];
+const GUIDE_GROUPS_WITHOUT_HUB = GUIDE_GROUPS.map((group) => ({
+  heading: group.heading,
+  slugs: group.slugs.filter((slug) => slug !== SLUG),
+}));
 
 export const metadata = guideMetadata(SLUG);
 
@@ -447,7 +405,7 @@ $ curl -s "https://api.example.com/v1/search?q=caf%25C3%25A9"
         Each guide below goes deeper on one step of this workflow. Pick the one
         that matches the error you are looking at.
       </p>
-      {GUIDE_GROUPS.map((group) => (
+      {GUIDE_GROUPS_WITHOUT_HUB.map((group) => (
         <div key={group.heading}>
           <h3>{group.heading}</h3>
           <ul>

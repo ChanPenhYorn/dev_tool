@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { describe, expect, it } from "vitest";
+import sitemap from "@/app/sitemap";
+import { guideModifiedDate } from "./contentDate";
 import { guideMetadata, toolMetadata } from "./metadata";
-import { GUIDES } from "./site";
+import { GUIDES, SITE_URL } from "./site";
 
 /**
  * The Open Graph type of a page. Next's type is a union, so the discriminant
@@ -10,6 +12,15 @@ import { GUIDES } from "./site";
 function openGraphType(openGraph: Metadata["openGraph"]): string | undefined {
   if (!openGraph || !("type" in openGraph)) return undefined;
   return openGraph.type;
+}
+
+/** The modified date an Open Graph block publishes, if it publishes one. */
+function openGraphModified(
+  openGraph: Metadata["openGraph"],
+): string | undefined {
+  if (!openGraph || !("modifiedTime" in openGraph)) return undefined;
+  const modified = openGraph.modifiedTime;
+  return typeof modified === "string" ? modified : undefined;
 }
 
 /**
@@ -36,10 +47,32 @@ describe("guide metadata", () => {
       const openGraph = guideMetadata(slug).openGraph;
       expect(openGraph).toMatchObject({
         publishedTime: guide.published,
-        modifiedTime: guide.updated,
+        modifiedTime: guideModifiedDate(slug, guide.updated),
       });
       const authors = (openGraph as { authors?: string[] }).authors ?? [];
       expect(authors.length, `${slug} has no author`).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(GUIDES.map((guide) => [guide.slug] as const))(
+    "gives %s the same modified date as the sitemap",
+    (slug) => {
+      // The sitemap says when a page last changed and the article data says
+      // the same thing. Before, they disagreed on every guide, so a crawler
+      // comparing them saw an article that had not been touched for months
+      // on a page it had just re-crawled.
+      const entry = sitemap().find(
+        (item) => item.url === `${SITE_URL}/guides/${slug}/`,
+      );
+      expect(entry, `${slug} is not in the sitemap`).toBeTruthy();
+      const lastModified = new Date(entry!.lastModified as Date)
+        .toISOString()
+        .slice(0, 10);
+      const openGraph = guideMetadata(slug).openGraph;
+      expect(
+        openGraphModified(openGraph),
+        `${slug} claims a different modified date than the sitemap`,
+      ).toBe(lastModified);
     },
   );
 

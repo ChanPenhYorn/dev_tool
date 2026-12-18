@@ -26,6 +26,36 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the timestamp converter</h2>
+          <ol>
+            <li>
+              Paste a timestamp into the field above, or type a date into the
+              other one. Both directions work at once: change either and the
+              other follows.
+            </li>
+            <li>
+              Check the unit. The converter guesses from the number of digits,
+              which is right for dates between roughly 1973 and 5138. Outside
+              that range, or when the guess is wrong, choose the unit yourself.
+            </li>
+            <li>
+              Read the rows. UTC is the same instant everywhere; the local row
+              is the same instant in this device&apos;s time zone. The
+              difference between them is the offset, and it changes with
+              daylight saving.
+            </li>
+            <li>
+              To turn a date back into a number, type the date instead. The
+              seconds value is what a JWT <code>exp</code> claim and most Unix
+              APIs expect; the milliseconds value is what{" "}
+              <code>Date.now()</code> returns.
+            </li>
+          </ol>
+          <p>
+            The <strong>Now</strong> button fills in the current timestamp, so
+            you can see both rows before pasting your own.
+          </p>
+
           <h2>Seconds or milliseconds?</h2>
           <p>
             A Unix timestamp counts time since 1970-01-01 00:00:00 UTC.

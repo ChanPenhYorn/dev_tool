@@ -25,6 +25,37 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the Base64 encoder</h2>
+          <ol>
+            <li>
+              Paste text into the field above. Text is encoded as UTF-8, so{" "}
+              <code>café ✓</code> becomes <code>Y2Fmw6kg4pyT</code>. To encode a
+              file, use the file picker further down the page.
+            </li>
+            <li>
+              Copy the result, or switch to the <strong>Decode</strong> tab and
+              paste a Base64 string back. The decoder accepts standard and
+              URL-safe alphabets, with or without padding, and ignores line
+              breaks.
+            </li>
+            <li>
+              Pick the <strong>URL-safe</strong> alphabet when the result goes
+              into a URL, a JWT or a file name. It swaps <code>+</code> and{" "}
+              <code>/</code> for <code>-</code> and <code>_</code>, which
+              survive a query string. The <strong>Padding (=)</strong> checkbox
+              controls the trailing <code>=</code> characters; both settings
+              apply to text and to files.
+            </li>
+            <li>
+              Decoding bytes that are not valid UTF-8 shows them as hex instead
+              of text, so binary values are readable rather than garbage.
+            </li>
+          </ol>
+          <p>
+            Base64 is an encoding, not encryption. It can be read by anyone, so
+            never use it to hide a password or a token.
+          </p>
+
           <h2>What Base64 is</h2>
           <p>
             Base64 (RFC 4648) writes any bytes using 64 safe characters:{" "}

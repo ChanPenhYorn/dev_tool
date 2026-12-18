@@ -33,6 +33,40 @@ export default function Page() {
       }
       docs={
         <>
+          <h2>How to use the JWT decoder</h2>
+          <ol>
+            <li>
+              Copy the token. A leading <code>Bearer </code> is removed for you,
+              so a value copied out of an <code>Authorization</code> header
+              works as it is.
+            </li>
+            <li>
+              Paste it into the field above. The header and the payload appear
+              immediately, and the time claims are shown in UTC and in your
+              local time.
+            </li>
+            <li>
+              Read the warnings. They name the cases that make a token unusual
+              rather than valid: an unsigned token, an encrypted token, or a
+              payload that is not JSON.
+            </li>
+            <li>
+              Check the expiry against your own clock. The tool compares{" "}
+              <code>exp</code> and <code>nbf</code> with the time on this
+              device, which is what tells you whether the server would consider
+              the token expired.
+            </li>
+          </ol>
+          <p>
+            There is an <strong>Example</strong> button above the field that
+            fills in a throwaway token signed with a secret nobody has. Its
+            payload carries <code>sub</code>, <code>name</code>,{" "}
+            <code>email</code>, <code>roles</code>, <code>iss</code>,{" "}
+            <code>aud</code>, <code>iat</code> and <code>exp</code>, and it is
+            deliberately expired, so you can see what an expired token looks
+            like.
+          </p>
+
           <h2>What this tool does and does not do</h2>
           <p>
             A JWT in compact form has three base64url-encoded parts separated by

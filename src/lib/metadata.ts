@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { guideModifiedDate } from "./contentDate";
 import {
   AUTHOR_NAME,
   getGuide,
@@ -62,6 +63,13 @@ export function toolMetadata(slug: string): Metadata {
  * published and modified dates and its author. The tool pages stay
  * `og:type=website`, because a tool is an application and has no publication
  * date.
+ *
+ * The modified date is the day the page's content last changed, which is
+ * the same day the sitemap's `lastmod` records. Before, this published the
+ * day a human last reviewed the prose while the sitemap published the day
+ * the page changed, so all 26 guides claimed two different dates and the
+ * two were up to 55 days apart. A crawler comparing them saw an article
+ * that had not been touched since October on a page it had just re-crawled.
  */
 export function guideMetadata(slug: string): Metadata {
   const guide = getGuide(slug);
@@ -76,7 +84,7 @@ export function guideMetadata(slug: string): Metadata {
     ...metadata.openGraph,
     type: "article",
     publishedTime: guide.published,
-    modifiedTime: guide.updated,
+    modifiedTime: guideModifiedDate(slug, guide.updated),
     authors: [AUTHOR_NAME],
   };
   return metadata;

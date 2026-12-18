@@ -107,4 +107,42 @@ describe("sitemap", () => {
       ).toBeGreaterThanOrEqual(changed);
     }
   });
+
+  it.each([
+    ["/", "src/app/page.tsx"],
+    ["/tools/", "src/app/tools/page.tsx"],
+    ["/guides/", "src/app/guides/page.tsx"],
+    ["/about/", "src/app/about/page.tsx"],
+    ["/contact/", "src/app/contact/page.tsx"],
+    ["/privacy/", "src/app/privacy/page.tsx"],
+    ["/terms/", "src/app/terms/page.tsx"],
+  ])("dates the standing page %s after its own change", (path, source) => {
+    // The standing pages were dated by their own file only, so a change to
+    // the registry or the metadata left them claiming to be older than they
+    // were: /about/ takes its author and profiles from the registry, so a
+    // change there changes what /about/ says.
+    const change = lastCommitDate(source);
+    if (!change) return;
+    expect(
+      dated(`${SITE_URL}${path}`),
+      `${path} is dated before its own last change`,
+    ).toBeGreaterThanOrEqual(new Date(change).getTime());
+  });
+
+  it.each([
+    ["/", "src/app/page.tsx"],
+    ["/tools/", "src/app/tools/page.tsx"],
+    ["/guides/", "src/app/guides/page.tsx"],
+    ["/about/", "src/app/about/page.tsx"],
+    ["/contact/", "src/app/contact/page.tsx"],
+    ["/privacy/", "src/app/privacy/page.tsx"],
+    ["/terms/", "src/app/terms/page.tsx"],
+  ])("dates the standing page %s after the shared content files", (path) => {
+    const change = lastCommitDate("src/lib/metadata.ts", "src/lib/site.ts");
+    if (!change) return;
+    expect(
+      dated(`${SITE_URL}${path}`),
+      `${path} is dated before the change to the shared content files`,
+    ).toBeGreaterThanOrEqual(new Date(change).getTime());
+  });
 });

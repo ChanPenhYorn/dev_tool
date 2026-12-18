@@ -814,6 +814,65 @@ export function getGuide(slug: string): GuideMeta {
 }
 
 /**
+ * The guides grouped by topic.
+ *
+ * The homepage and the hub guide each held their own copy of this list, so
+ * the three pages could disagree about which guide sits in which topic, and
+ * a new guide had to be added to three places to be reachable. The guides
+ * index had no grouping at all and listed all 26 guides in one flat run.
+ *
+ * The groups live here, so there is one list to keep correct.
+ */
+export const GUIDE_GROUPS: { heading: string; slugs: string[] }[] = [
+  {
+    heading: "JSON and API responses",
+    slugs: [
+      "how-to-debug-api-responses",
+      "common-json-errors",
+      "json-parse-object-object-not-valid-json",
+      "format-validate-json",
+      "compare-json-files",
+      "deep-compare-objects-javascript",
+      "compare-api-responses-staging-production",
+      "validate-json-schema-ajv",
+      "how-to-monitor-an-api-endpoint",
+    ],
+  },
+  {
+    heading: "Flutter and Dart",
+    slugs: [
+      "flutter-json-type-errors",
+      "flutter-json-serialization",
+      "json-to-dart-null-safety",
+      "flutter-datetime-json",
+      "print-dart-map-as-json",
+      "flutter-color-from-hex",
+      "css-box-shadow-to-flutter",
+      "svg-to-flutter-custompainter-vs-flutter-svg",
+    ],
+  },
+  {
+    heading: "Auth and tokens",
+    slugs: [
+      "jwt-decoding-vs-verification",
+      "jwt-expiration-exp-iat-nbf",
+      "debug-401-unauthorized-jwt",
+      "jsonwebtoken-errors",
+    ],
+  },
+  {
+    heading: "Encoding, time and text",
+    slugs: [
+      "url-encoding-explained",
+      "base64-vs-base64url",
+      "unix-timestamps-explained",
+      "convert-local-time-to-utc",
+      "javascript-regex-flags",
+    ],
+  },
+];
+
+/**
  * A guide in the shape the search module expects. Built on the server so the
  * client bundle does not carry the whole registry. `name` is the guide's
  * title and `summary` its description, named as the search module names them.
@@ -823,6 +882,8 @@ export interface GuideSearchEntry {
   name: string;
   summary: string;
   updated: string;
+  /** The topic the guide is listed under on the guides index. */
+  group: string;
   /** Extra search terms derived from the title and the tools it covers. */
   keywords: string[];
 }
@@ -856,6 +917,10 @@ export const GUIDE_SEARCH_ENTRIES: GuideSearchEntry[] = GUIDES.map((g) => ({
   name: g.title,
   summary: g.description,
   updated: g.updated,
+  // The topic the guide is listed under on the guides index. A guide that
+  // is in no group keeps an empty topic and is listed on its own.
+  group:
+    GUIDE_GROUPS.find((group) => group.slugs.includes(g.slug))?.heading ?? "",
   keywords: [
     ...g.keywords,
     ...g.title.toLowerCase().split(/\s+/),
